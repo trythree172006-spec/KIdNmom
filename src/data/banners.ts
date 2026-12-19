@@ -1,0 +1,150 @@
+import type { HeroBanner, HomeContent } from '@/types/store';
+
+export const DEFAULT_HERO_BANNERS: HeroBanner[] = [
+  {
+    id: 'hero-1',
+    eyebrow: 'NEW SEASON CAPSULE',
+    heading: 'Soft Muslin & Maternity Comfort',
+    offerText: 'Use code MOM10 for 10% OFF on ₹1,499+ | Free Shipping Available',
+    ctaText: 'Shop New Arrivals',
+    ctaLink: '/shop?tag=new',
+    image: '/placeholders/banners/hero-1.svg',
+    displayOrder: 1,
+    enabled: true,
+  },
+  {
+    id: 'hero-2',
+    eyebrow: 'MOM & ME TWINNING',
+    heading: 'Coordinated Moments, Crafted in Cotton',
+    offerText: 'Enjoy 15% OFF on ₹2,499+ with code TWIN15',
+    ctaText: 'Explore Twinning',
+    ctaLink: '/collections/mom-and-me',
+    image: '/placeholders/banners/hero-2.svg',
+    displayOrder: 2,
+    enabled: true,
+  },
+  {
+    id: 'hero-3',
+    eyebrow: 'GENTLE BABY ESSENTIALS',
+    heading: 'Pure Breathable Wear for Little Ones',
+    offerText: 'Flat ₹200 OFF on ₹999+ | Code WELCOME200',
+    ctaText: 'Shop Baby & Kids',
+    ctaLink: '/collections/baby-toddler',
+    image: '/placeholders/banners/hero-3.svg',
+    displayOrder: 3,
+    enabled: true,
+  },
+];
+
+export const DEFAULT_HOME_CONTENT: HomeContent = {
+  brandIntroHeading: 'Thoughtfully Made for Motherhood & Childhood',
+  brandIntroText:
+    'Placeholder brand story: Every piece in our studio is designed around gentle natural fibres, easy nursing and dressing details, and timeless pastel palettes that move effortlessly from hospital bag to family celebrations.',
+  newArrivalsHeading: 'New Arrivals',
+  newArrivalsSubheading: 'Freshly stitched organic cotton & muslin silhouettes',
+  bestSellersHeading: 'Best Sellers',
+  bestSellersSubheading: 'Most-loved essentials chosen by mothers & families',
+  twinningHeading: 'Mom & Me Twinning',
+  twinningSubheading: 'Coordinated dresses, ethnic sets & weekend lounge',
+  lifestyleStripImage: '/placeholders/banners/lifestyle-strip.svg',
+  lifestyleStripHeading: 'Natural Fibres. Zero Harsh Dyes. Everyday Ease.',
+  lifestyleStripSubtext:
+    'Pre-washed organic cotton, bamboo muslin, and linen-cotton blends tailored for Indian weather.',
+  collectionTiles: [
+    {
+      id: 'tile-1',
+      title: 'Maternity & Nursing',
+      subtitle: 'Discreet zips & bump-friendly silhouettes',
+      ctaText: 'Shop Now',
+      ctaLink: '/collections/maternity-wear',
+      image: '/placeholders/tiles/tile-maternity.svg',
+      pairGroup: 1,
+    },
+    {
+      id: 'tile-2',
+      title: 'Baby & Toddler',
+      subtitle: 'Feather-light organic muslin & rompers',
+      ctaText: 'Shop Now',
+      ctaLink: '/collections/baby-toddler',
+      image: '/placeholders/tiles/tile-baby.svg',
+      pairGroup: 1,
+    },
+    {
+      id: 'tile-3',
+      title: 'Girls & Boys (4–12Y)',
+      subtitle: 'Breathable cotton dresses, shirts & festive sets',
+      ctaText: 'Shop Now',
+      ctaLink: '/collections/girls',
+      image: '/placeholders/tiles/tile-girls.svg',
+      pairGroup: 2,
+    },
+    {
+      id: 'tile-4',
+      title: 'Mom & Me Twinning',
+      subtitle: 'Curated matching outfits for memorable days',
+      ctaText: 'Shop Now',
+      ctaLink: '/collections/mom-and-me',
+      image: '/placeholders/tiles/tile-twinning.svg',
+      pairGroup: 2,
+    },
+  ],
+  testimonials: [
+    {
+      id: 'test-1',
+      author: 'Sample Customer A.',
+      location: 'Bengaluru',
+      productName: 'Aurelia Nursing Midi Dress',
+      rating: 5,
+      quote:
+        'Sample review: The concealed feeding zips are practically invisible and the cotton feels airy all afternoon.',
+    },
+    {
+      id: 'test-2',
+      author: 'Sample Customer R.',
+      location: 'Mumbai',
+      productName: 'Cloud Muslin Wrap Romper',
+      rating: 5,
+      quote:
+        'Sample review: Super soft on newborn skin even after multiple washes. Love the gentle neutral tones.',
+    },
+    {
+      id: 'test-3',
+      author: 'Sample Customer M.',
+      location: 'Jaipur',
+      productName: 'Meadow Mom & Me Tiered Set',
+      rating: 5,
+      quote:
+        'Sample review: Ordered the twinning set for a family brunch—comfortable fit and true-to-size chart.',
+    },
+  ],
+  instagramPosts: [
+    {
+      id: 'ig-1',
+      image: '/placeholders/ig/ig-1.svg',
+      caption: 'Morning muslin essentials for little ones',
+      handle: '@kidsnmom_placeholder',
+      link: '/collections/baby-toddler',
+    },
+    {
+      id: 'ig-2',
+      image: '/placeholders/ig/ig-2.svg',
+      caption: 'Third-trimester ease in breathable cotton',
+      handle: '@kidsnmom_placeholder',
+      link: '/collections/maternity-wear',
+    },
+    {
+      id: 'ig-3',
+      image: '/placeholders/ig/ig-3.svg',
+      caption: 'Weekend twinning in sage & ivory',
+      handle: '@kidsnmom_placeholder',
+      link: '/collections/mom-and-me',
+    },
+    {
+      id: 'ig-4',
+      image: '/placeholders/ig/ig-4.svg',
+      caption: 'Play-ready linen & cotton separates',
+      handle: '@kidsnmom_placeholder',
+      link: '/collections/boys',
+    },
+  ],
+};

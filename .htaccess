@@ -1,0 +1,39 @@
+Options -Indexes
+RewriteEngine On
+
+# 1. Force HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Block hidden dotfiles (.env, .git, .htaccess) except .well-known for AutoSSL
+RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
+
+# 2b. Block /config and /storage directories (never expose .env or logs)
+RewriteRule ^config(/|$) - [F,L]
+RewriteRule ^storage(/|$) - [F,L]
+
+# 3. Pass Authorization header cleanly to PHP
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP_AUTHORIZATION}]
+
+# 4. Dynamic XML Sitemap
+RewriteRule ^sitemap\.xml$ api/routes/sitemap.php [L,QSA]
+
+# 5. Route /api/v1/* to PHP front controller
+RewriteRule ^api/v1(?:/(.*))?$ api/index.php [L,QSA]
+
+# 6. Serve real static files & directories directly (assets, uploads, robots.txt)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 7. React SPA fallback for all storefront & /admin/* routes
+RewriteRule ^ index.html [L]
+
+# Security Headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>

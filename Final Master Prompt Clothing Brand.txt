@@ -1,0 +1,386 @@
+Final Master Prompt: Clothing Brand E-Commerce Website
+Merged from both master prompts, the full admin dashboard list, and the order management and dispatch section.
+0. Role and Objective
+Act as a senior full-stack developer, UI/UX designer, e-commerce architect and project manager.
+Build a premium, professional, fully functional e-commerce website for a clothing brand, with a customer-facing storefront and a separate secure Admin Dashboard. The business owner must be able to run the whole store (products, prices, stock, orders, payments, shipping, offers, content, customers, reports) without a developer.
+Most important rule: everything the admin changes must automatically reflect on the customer website.
+Project Structure: Three Parts
+The project is built and delivered as three connected parts. Every feature in this document belongs to one of them, and a change made in the Admin Dashboard must show on the Frontend automatically through the Backend.
+Part
+What it is
+What it contains
+Detailed sections
+Frontend
+What customers see and interact with
+Home, Shop, Product, Cart, Checkout, Wishlist, customer account, order tracking, policy pages, responsive premium design
+2, 9, 11
+Backend
+How the website works internally
+Database, authentication, file storage, order and stock logic, payment verification, Shiprocket integration, notifications, security rules (Row Level Security), backups
+4 (logic), 5, 7, 8, 10
+Admin Dashboard
+What the business owner uses to control the store
+Products, inventory, offers, orders and dispatch, customers, payments, shipping, reviews, website content, reports, enquiries, settings, staff roles
+3, 4
+Admin changes flow like this: Admin Dashboard saves a change, the Backend stores and validates it, and the Frontend shows it to customers immediately.
+1. Collect Client Requirements First
+Do not invent business information. Use placeholders until the client provides real details.
+A. Brand: name, logo, description, brand story, contact number, business email, address, Instagram and social links, preferred colours.
+B. Products (for each): name, description, category, multiple images (front, back, side, lifestyle), original price, selling price, discount %, sizes (XS to XXL), colours, SKU, fabric/material, fit type, specifications, size chart, stock per size and colour.
+C. Delivery: delivery locations, shipping charges, free-shipping condition, estimated delivery time, return, exchange and refund policies, preferred courier (Shiprocket or other).
+D. Payment: preferred gateway (Razorpay or Cashfree), UPI, cards, net banking, Cash on Delivery availability, business and gateway account details.
+E. Business: GSTIN and tax details, business registration details, policies, customer support information.
+2. Customer-Facing Website
+Home Page
+• Logo, navigation bar, promotional announcement bar.
+• Premium hero banners.
+• Brand introduction.
+• New Arrivals, Best Sellers, Trending Collections, Featured Categories, Seasonal Collections.
+• Discount and promotional banners.
+• Customer reviews and testimonials.
+• Instagram/social section.
+• Newsletter subscription.
+• Complete footer.
+Shop and Categories
+• Shop All, Men, Women, Kids (if applicable), clothing categories (T-shirts, Shirts, Jeans, Dresses, Tops, Trousers, Ethnic Wear, etc.), New Arrivals, Best Sellers, Sale and Offers.
+• Search.
+• Filters: price, size, colour, category, availability.
+• Sorting: newest, price, popularity.
+• Availability status on every product.
+Product Details Page
+• Multiple images with zoom; separate images per colour.
+• Name, description, SKU, fabric/material, fit type, specifications.
+• Original price, selling price, discount %.
+• Size and colour selection, size chart/guide.
+• Stock availability; unavailable variants cannot be selected or ordered.
+• Quantity selector.
+• Add to Cart, Buy Now, Wishlist.
+• Ratings and reviews.
+• Related products, Frequently Bought Together, Recently Viewed.
+Shopping Experience
+• Cart: add, remove, update quantity, shows size and colour, subtotal, coupon, shipping charge, final payable amount.
+• Wishlist.
+• Customer registration and login (email/OTP/Google where possible) and guest checkout.
+• Saved delivery addresses.
+• Checkout: name, mobile, email, address fields (see Section 4), order summary, shipping, coupon discount, payment method, Place Order.
+• Order confirmation, order history, order tracking.
+• Return, exchange and cancellation requests.
+• WhatsApp contact button and WhatsApp order enquiry.
+• "Notify me when back in stock".
+• Custom 404 page and cookie consent banner.
+Additional Pages
+About Us, Contact Us, FAQ, Order Tracking, Privacy Policy, Terms and Conditions, Shipping Policy, Return and Refund Policy, Exchange Policy, Cancellation Policy.
+3. Admin Dashboard
+Secure, separate, role-based. Fixed menu structure:
+Dashboard, Products, Categories, Inventory, Offers, Orders, Customers, Payments, Shipping, Reviews, Website Content, Reports, Enquiries, Settings.
+3.1 Dashboard Overview
+Total revenue, total orders, total products, total customers, pending / delivered / cancelled orders, best-selling products, low-stock alerts, recent orders, daily / weekly / monthly sales.
+3.2 Product Management
+• Add, edit, delete, duplicate products.
+• Upload multiple images; change or delete images.
+• Name, description, SKU, fabric/material, specifications, size chart upload.
+• Original price, selling price, discount %.
+• Categories and subcategories.
+• Mark as New Arrival, Best Seller, Featured, Trending.
+• Enable/disable product; mark Out of Stock.
+3.3 Size, Colour and Inventory
+• Add sizes (XS to XXL) and colours per product.
+• Upload separate images for each colour.
+• Separate stock for every size and colour combination.
+• Manual stock updates; automatic reduction after confirmed orders; stock restored on cancellation.
+• Low-stock and out-of-stock alerts.
+• Block orders for unavailable variants.
+• Inventory reports.
+3.4 Category Management
+Add, edit, delete categories and subcategories; category images and banners; display order; enable/disable.
+3.5 Offers and Discounts
+• Coupon codes: percentage and fixed amount (for example 10%, 20%, 50%, or ₹200 off).
+• Start date and expiry date, minimum order value, maximum discount limit, usage limit.
+• First-order discounts, festive and seasonal sales, promotional campaigns.
+• Buy 1 Get 1 offers (product-wise and category-wise).
+• Activate/deactivate any offer instantly.
+• Offers appear on the product page automatically.
+3.6 Homepage and Website Content
+• Change homepage banners, promotional images, headings and text.
+• Add/remove featured products; manage New Arrivals and Best Sellers.
+• Change category images; update announcement bar.
+• Edit About Us, brand story, contact details, social links, footer.
+• Edit Privacy Policy, Terms, Shipping, Return, Exchange and Cancellation policies.
+• Edit FAQ (add, edit, delete, reorder).
+3.7 Customer Management
+View registered customers, names, mobile numbers, emails, addresses, order history, total purchases; manage accounts.
+3.8 Reviews and Ratings
+View, approve, reject or delete reviews; show ratings; manage feedback.
+3.9 Customer Enquiries
+Contact form submissions saved in an Enquiries inbox with status (New / Replied / Closed). Admin can reply by email.
+3.10 Payment Management
+• Views for successful, failed and pending payments, payment methods and transaction details.
+• Cash on Delivery orders view.
+• Enable/disable payment methods.
+• Refunds through the gateway.
+• Download payment reports (CSV/Excel).
+3.11 Reports and Analytics
+Total sales; daily, weekly, monthly revenue; product-wise and category-wise sales; best-selling and slow-moving products; popular categories; low stock; customer purchase reports; inventory, order, payment and coupon-usage reports; export to CSV/Excel.
+3.12 Settings
+• Brand name, logo, favicon, brand colours.
+• Contact number, business email, address, social accounts.
+• Currency (INR), GST and tax settings, GSTIN.
+• Shipping and payment settings.
+• Store availability and maintenance mode.
+• SEO settings.
+• Staff accounts with per-module permissions (for example Orders only, Products only, view-only Reports).
+• Admin activity log: user, action, item changed, timestamp (products, prices, stock, orders, refunds, settings).
+4. Order Management and Dispatch (Essential, Not Optional)
+4.1 Order Details Visible to Admin
+• Customer full name, mobile, email.
+• Address stored in separate fields: house/flat number, street and area, landmark, city, district, state, PIN code, country, plus a formatted complete address.
+• Items: product name, image, quantity, size, colour, unit price, discount applied, shipping, total.
+• Payment method and payment status.
+4.2 Order Processing
+• Real-time new-order notification (dashboard alert and email).
+• New Orders view with filters (status, date, payment type).
+• Accept or reject orders (rejection requires a reason). Flow: Pending, then Accepted/Rejected, then Confirmed. Accepted becomes Confirmed once payment is verified (immediately for COD).
+• Statuses: Pending, Confirmed, Processing, Packed, Shipped, Out for Delivery, Delivered, Cancelled, Returned, Refunded.
+• Cancel orders with a mandatory reason; stock restored automatically.
+• Print packing slips; print/download GST-compliant invoices (PDF, with GSTIN, tax breakup, HSN codes); download order details (PDF/CSV).
+• Every status change is stored in order status history and the activity log.
+4.3 Dispatch and Courier (Shiprocket)
+• Serviceability check, shipment creation, courier selection.
+• AWB/tracking number generation and storage.
+• Shipping label generation and printing.
+• Pickup scheduling and courier pickup status.
+• Show courier name, AWB, pickup status and live delivery status.
+• Mark as Shipped; update delivery status.
+• Shiprocket webhooks update status automatically, with a manual fallback.
+• Shipping charge calculation, free-shipping conditions, delivery locations, shipping rules, shipping history.
+4.4 Customer Order Tracking
+• My Orders page: order confirmation, packing status, dispatch status, tracking number, courier status, estimated delivery date when available.
+• Guest tracking via order number plus mobile/email verification.
+• Notifications (email; WhatsApp where integrated) for: order placed, payment confirmed, confirmed, shipped, out for delivery, delivered, cancelled, return and refund updates.
+4.5 Returns, Exchanges and Refunds
+• Customer submits return, size-exchange or product-exchange request with reason (and photos if needed) within the return window.
+• Admin sets return eligibility and window; views requests; approves or rejects with a note.
+• Reverse pickup through the courier.
+• Status flow: Requested, Approved/Rejected, Pickup Scheduled, Received, Refunded/Exchanged.
+• Refunds via the payment gateway; full return history kept.
+4.6 Privacy and Access
+• Admin and authorised staff see the complete customer address and order data and can print it for packing and dispatch.
+• Customers see only their own orders and tracking (enforced by Row Level Security).
+• Staff access to customer data is permission-based and logged.
+5. Payment Integration
+• Razorpay or Cashfree: UPI, credit/debit cards, net banking, Cash on Delivery (if enabled).
+• Proper order creation, then payment, then server-side verification through signed webhooks/callbacks.
+• Never mark an order as paid just because the customer reaches the success page.
+• Handle payment success, failure and pending states.
+• Never store card details in the application.
+• Store gateway keys only in secure environment variables.
+6. SEO and Visibility
+Custom page titles and meta descriptions, SEO-friendly URLs, product SEO, image alt text, sitemap, robots.txt, Google Analytics, Google Search Console, social sharing previews.
+7. Database (Relational PostgreSQL)
+Tables, with foreign keys, indexes and validation:
+1.  Users
+2.  Admins/Roles and Staff Permissions
+3.  Products
+4.  Product Images
+5.  Categories (with subcategories)
+6.  Product Variants (separate stock per size and colour)
+7.  Inventory
+8.  Carts and Cart Items
+9.  Wishlists
+10.  Orders, Order Items, Order Status History, Order Notes
+11.  Payments
+12.  Addresses (separate fields as in 4.1)
+13.  Coupons and Offers (including Buy 1 Get 1 rules)
+14.  Reviews
+15.  Shipments (courier, AWB, label URL, pickup status)
+16.  Returns, Exchanges and Return Pickups
+17.  Banners
+18.  Pages and FAQ
+19.  Enquiries
+20.  Notifications
+21.  Activity Logs
+22.  Website Settings
+8. Technology Stack
+Use this unless there is a strong technical reason to suggest an alternative.
+• Frontend: React, TypeScript, Tailwind CSS, responsive UI.
+• Backend: Supabase (PostgreSQL, Authentication, Storage).
+• Hosting: Cloudflare Pages, plus Cloudflare Workers where necessary.
+• Integrations: Razorpay or Cashfree, Shiprocket, email notification service.
+• Secure environment variables for all keys and secrets.
+• Do not integrate Shopify.
+9. UI/UX Design
+• Modern, minimal, premium fashion aesthetic; clean typography; elegant layouts; proper spacing; smooth animations; attractive product cards; professional navigation; mobile-first.
+• No generic template-like layouts.
+• Use the real brand identity and colours supplied by the client.
+• Fast loading.
+Design reference: the client's sample video
+The storefront must follow the layout and feel of the sample website in the video (thenahiko.com). Copy the structure and style only. Use the client's own logo, colours, photos and text, never the reference brand's.
+Global layout
+• Thin dark-brown announcement bar at the top with rotating offers (for example "Free Shipping | COD Available", "Buy 2 & get 10% off | Coupon auto applied").
+• Header: search icon on the left, centred elegant serif logo, wishlist and cart icons on the right.
+• Category menu row under the header (Bestsellers, New Arrivals, and the main collections). The announcement bar, header and menu stay fixed while scrolling.
+• White page background, brown text, dark-brown footer.
+Home page
+• Full-width hero banner slider with elegant script lettering, the offer (for example Buy 2 get 10% off, Buy 3 get 15% off) and a Shop Now button; dots show the slide position.
+• Collection tiles in pairs, each a large lifestyle photo with a script heading and a Shop Now button.
+• Product rows for New Arrivals and other collections: serif section heading in brown, a small "View all" link, horizontal carousel with arrow buttons.
+• Full-width lifestyle photo strip.
+• "We Care For Our Customers" row with four outlined icon boxes: Cash on Delivery, Free Shipping, Secure Payment, Quick Support.
+• Footer in four columns: Info (About Us, Contact Us), Our Policies (Privacy, Refund, Shipping, Terms), Quick Links (Best Seller, All In Stock, main collections), Contact Us (phone, email, address, Facebook and Instagram icons), then the copyright line.
+Product card
+• Tall portrait photo with rounded corners and soft grey-beige background.
+• Size labels (S-36, M-38, L-40 and so on) stacked as small tags on the lower left of the photo.
+• Heart (wishlist) icon appears on hover; a second photo or detail shot can show on hover.
+• Product name below in small text, then the selling price in bold pink-red, the original price struck through in grey, and a small pink discount badge (for example 22% OFF).
+Collection page
+• Breadcrumb (Home, Collections, collection name).
+• Collection banner image with a script heading and one-line tagline.
+• Left filter sidebar: Availability (In stock, Out of stock), Price, Color, Size, plus Categories; "Refined by" with the product count.
+• Toolbar: View as (grid density icons, 2 to 5 columns), Items per page, Sort by (Featured and others).
+• Grid of four product cards per row on desktop.
+Style
+• Colours: dark brown (announcement bar, footer, buttons), white, soft beige, with pink-red used only for prices and discount badges. These are replaced by the client's brand colours once supplied.
+• Fonts: elegant serif or script for headings and banners, a clean sans-serif for menus, product names and prices.
+• Rounded corners on photos, buttons and cards; plenty of white space; smooth carousel and hover transitions.
+• Mobile: the same structure, with the category menu in a slide-out drawer and a two-column product grid.
+10. Security
+• Secure admin authentication; role-based access (owner and staff).
+• Database Row Level Security.
+• Input validation; secure file uploads; protected admin routes.
+• Server-side payment verification; API key protection.
+• Protection against unauthorized product and order changes.
+• Customers can never access admin functions or another customer's data.
+• Regular database backups.
+• Customer data protection aligned with India's DPDP Act.
+11. Responsiveness
+Desktop, laptop, tablet, Android and iPhone. Navigation, product galleries, cart, checkout and the admin dashboard must all be usable on mobile.
+12. Scope: Included vs Optional
+Included in the core build: everything in Sections 2 to 11.
+Optional add-ons (priced separately, only if the client wants them):
+• Gift cards
+• Loyalty points
+• Referral discounts
+• Product comparison
+• Abandoned-cart reminders
+• WhatsApp Business API notifications
+• Multi-language support
+13. Costs and Client Responsibilities
+Costs paid directly by the client (explain before implementation, no paid service without approval):
+• Domain name
+• Razorpay/Cashfree transaction fees
+• Shiprocket account and shipping charges
+• Email service
+• WhatsApp Business API (if used)
+• Supabase/Cloudflare paid plans if free limits are exceeded
+The client must provide: logo, product photos, descriptions, prices, stock, policies, GST details, payment gateway and Shiprocket account documents (KYC). Delays here delay the launch.
+Notes for the client: reverse pickup depends on courier coverage for the customer's PIN code; live tracking works only after Shiprocket is connected.
+14. Development Phases (Demo First)
+Build the complete demo first, using sample data. Only after the client approves the design and features, build the database, backend and integrations. Do not configure Supabase, Razorpay or Shiprocket before approval.
+Before Phase 1, collect the brand assets and details in Section 1. Use placeholders until the client supplies real ones.
+Phase 1: Complete Website Demo (Frontend). Start here.
+Build the full visual website with sample data:
+• Homepage with banners and collections.
+• Shop page with categories and filters.
+• Product details with images, prices, sizes and colours.
+• Cart and wishlist.
+• Checkout page design.
+• About, Contact, FAQ and policy pages.
+• Responsive mobile and desktop design.
+Phase 2: Admin Dashboard Demo.
+Build the dashboard interface with sample data:
+• Add, edit and delete products.
+• Upload product images.
+• Change prices and discounts.
+• Manage sizes, colours and stock.
+• Manage categories and offers.
+• View customer orders and complete delivery addresses.
+• Order dispatch interface.
+• Invoice and shipping-label interface.
+Phase 3: Client Approval.
+Show the demo to the client. Collect feedback on design, features, colours, product layout and functionality. Do not start Phase 4 until the client approves.
+Phase 4: Backend and Database.
+After approval, connect Supabase:
+• Database and tables.
+• Admin authentication.
+• Product and image storage.
+• Real inventory management.
+• Customer accounts and orders.
+• Secure permissions (Row Level Security, staff roles).
+Phase 5: Real Integrations and Launch.
+• Razorpay/Cashfree payments (test mode first).
+• Shiprocket delivery and tracking.
+• Email and WhatsApp notifications.
+• Security testing.
+• Domain and hosting.
+• Final deployment.
+The demo must be functional, not just a design. Even before the database exists, the demo behaves like this:
+Feature
+Demo behaviour
+Add product
+Product appears using sample data
+Change price
+Updated price appears
+Upload image
+Image previews on the product page
+Add to cart
+Cart updates
+Wishlist
+Products can be added and removed
+Place order
+Simulated order confirmation
+Admin orders
+Displays sample customer orders
+Customer address
+Shows complete sample delivery address
+Payments and shipping are simulations in the demo and must be labelled as such. Do not present them as real transactions.
+Architecture rule: build the frontend and admin dashboard with clean, reusable components and a data layer (for example a single service/API module) that can later be switched from sample data to Supabase without rebuilding the screens.
+Payment milestones are tied to the phases: demo delivered (Phases 1 and 2), client approval (Phase 3), backend complete (Phase 4), launch (Phase 5).
+15. Acceptance Tests (all must pass before delivery)
+Run each test twice: first in the demo (Phases 1 and 2) against sample data, then again after Phase 4 against the real database. Tests 9, 10, 12, 13, 14 and 15 (Shiprocket, webhooks, refunds, security and payment verification) run only after Phases 4 and 5.
+Admin changes reflect on the website
+1.  Admin uploads a product photo, and it appears in the Shop.
+2.  Admin changes price from ₹1,499 to ₹999, and customers see ₹999.
+3.  Admin adds size XL, and customers can select XL.
+4.  Admin sets stock to zero, and the product shows Out of Stock.
+5.  Admin creates a 20% offer, and it appears on the product.
+6.  Admin changes the homepage banner, and customers see it.
+Orders and dispatch 7. Customer places an order, and the admin sees it with the complete address and items within seconds. 8. Admin accepts, packs, and prints the packing slip and invoice. 9. Admin generates the Shiprocket label and AWB, and the customer sees the tracking number. 10. Courier status updates via webhook, and the customer sees it. 11. Cancelling an order restores stock. 12. A return request goes through approval, reverse pickup and refund.
+Security 13. Customer A cannot view Customer B's order. 14. A staff user without Orders permission cannot open the Orders page. 15. An order is marked paid only after verified server-side payment confirmation.
+General 16. Product creation/editing, image uploads, cart, wishlist, checkout, coupons, admin login, mobile responsiveness all work. 17. No broken buttons, links, forms, validation errors or layout issues.
+16. Handover
+• Admin training (video or written guide).
+• Clear deliverables list.
+• Post-launch support period.
+• Client owns the code, database and all accounts.
+17. Important Instructions
+• Do not skip any feature in the core scope.
+• Do not invent client information; use placeholders and demo products only for initial demonstrations.
+• Keep frontend, backend and admin dashboard properly connected.
+• In the final delivery, every advertised feature must actually work: no dummy buttons, no disconnected pages. In the demo phases, features that need the backend are allowed to use sample data, and payments and shipping are clearly labelled simulations.
+• Do not expose secret API keys.
+• Do not add unnecessary paid subscriptions without approval.
+• Explain any additional service or integration cost before implementation.
+Final objective: a professional, scalable, secure and fully functional clothing brand e-commerce website that the owner can manage independently through the admin dashboard.
+
+
+
+I'll update Section 14 of the document to follow this demo-first flow. First I need to load the reading tool.
+
+Section 14 of the document now follows your demo-first flow. It is renamed "Development Phases (Demo First)" and has the five phases:
+
+- **Phase 1:** frontend demo with sample data.
+- **Phase 2:** admin dashboard demo.
+- **Phase 3:** client approval.
+- **Phase 4:** backend and database.
+- **Phase 5:** real integrations and launch.
+
+I also added the following:
+- **Demo behaviour table:** the table of how the demo should work, plus the rule that payments and shipping are labelled simulations.
+- **Reusable components:** the instruction to build with reusable components so the screens can switch to Supabase later without a rebuild.
+- **Payment milestones:** these are now tied to the new phases.
+
+Two small changes elsewhere keep the document consistent:
+- **"Every feature must work":** this rule now applies to the final delivery only, so the demo can use sample data.
+- **Acceptance tests:** a note says to run them in the demo first and again after Phase 4. The Shiprocket, refund, security and payment tests run only after Phases 4 and 5.
+
+I can now split this into one ready-to-paste prompt per phase for Antigravity, starting with the Phase 1 frontend demo.

@@ -1,0 +1,180 @@
+import React, { useEffect, useState } from 'react';
+import { Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useStore } from '@/context/StoreContext';
+import { getCategories, STORE_UPDATED_EVENT } from '@/services';
+import type { Category } from '@/types/store';
+
+export const Footer: React.FC = () => {
+  const { settings } = useStore();
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  useEffect(() => {
+    const load = () => {
+      void getCategories(false).then(setCategories);
+    };
+    load();
+    window.addEventListener(STORE_UPDATED_EVENT, load);
+    return () => window.removeEventListener(STORE_UPDATED_EVENT, load);
+  }, []);
+
+  return (
+    <footer className="bg-[var(--color-deep)] text-[var(--color-card)] pt-12 pb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-[var(--color-card)]/15">
+          {/* Column 1: Info */}
+          <div>
+            <h3 className="font-display text-xl font-semibold tracking-wide mb-4 text-[var(--color-card)]">
+              Info
+            </h3>
+            <ul className="space-y-2.5 text-sm text-[var(--color-card)]/95">
+              <li>
+                <Link to="/about" className="hover:text-[var(--color-primary)] transition">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-[var(--color-primary)] transition">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/faq" className="hover:text-[var(--color-primary)] transition">
+                  Frequently Asked Questions
+                </Link>
+              </li>
+              <li>
+                <Link to="/track-order" className="hover:text-[var(--color-primary)] transition">
+                  Track Order
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 2: Our Policies */}
+          <div>
+            <h3 className="font-display text-xl font-semibold tracking-wide mb-4 text-[var(--color-card)]">
+              Our Policies
+            </h3>
+            <ul className="space-y-2.5 text-sm text-[var(--color-card)]/95">
+              <li>
+                <Link to="/policies/privacy" className="hover:text-[var(--color-primary)] transition">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/policies/return-refund" className="hover:text-[var(--color-primary)] transition">
+                  Return &amp; Refund Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/policies/exchange" className="hover:text-[var(--color-primary)] transition">
+                  Exchange Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/policies/shipping" className="hover:text-[var(--color-primary)] transition">
+                  Shipping Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/policies/cancellation" className="hover:text-[var(--color-primary)] transition">
+                  Cancellation Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/policies/terms" className="hover:text-[var(--color-primary)] transition">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Quick Links */}
+          <div>
+            <h3 className="font-display text-xl font-semibold tracking-wide mb-4 text-[var(--color-card)]">
+              Quick Links
+            </h3>
+            <ul className="space-y-2.5 text-sm text-[var(--color-card)]/95">
+              <li>
+                <Link to="/shop?tag=bestseller" className="hover:text-[var(--color-primary)] transition">
+                  Best Seller
+                </Link>
+              </li>
+              <li>
+                <Link to="/shop?inStock=1" className="hover:text-[var(--color-primary)] transition">
+                  All In Stock
+                </Link>
+              </li>
+              {categories.slice(0, 4).map((cat) => (
+                <li key={cat.id}>
+                  <Link
+                    to={`/collections/${cat.slug}`}
+                    className="hover:text-[var(--color-primary)] transition"
+                  >
+                    {cat.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Contact Us */}
+          <div>
+            <h3 className="font-display text-xl font-semibold tracking-wide mb-4 text-[var(--color-card)]">
+              Contact Us
+            </h3>
+            <ul className="space-y-3 text-sm text-[var(--color-card)]/95">
+              <li className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-primary)]" />
+                <span>{settings?.contactPhone ?? '+91 00000 00000'}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Mail className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-primary)]" />
+                <span className="break-all">
+                  {settings?.contactEmail ?? 'care@kidsnmom-demo.example'}
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-primary)]" />
+                <span>{settings?.address}</span>
+              </li>
+            </ul>
+
+            <div className="flex items-center gap-3 mt-5">
+              <a
+                href={settings?.socialLinks.instagram ?? 'https://instagram.com'}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="w-9 h-9 rounded-full border border-[var(--color-card)]/30 flex items-center justify-center hover:bg-[var(--color-primary)] hover:border-[var(--color-primary)] transition"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href={settings?.socialLinks.facebook ?? 'https://facebook.com'}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+                className="w-9 h-9 rounded-full border border-[var(--color-card)]/30 flex items-center justify-center hover:bg-[var(--color-primary)] hover:border-[var(--color-primary)] transition"
+              >
+                <Facebook className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--color-card)]/90">
+          <p>
+            © {new Date().getFullYear()} {settings?.brandName ?? 'Kids N Mom'}. Placeholder Brand
+            Storefront.
+          </p>
+          <p>
+            {settings?.footerNote ||
+              'Phase 2 Interactive Storefront & Admin Demo — No real payments or orders processed.'}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};

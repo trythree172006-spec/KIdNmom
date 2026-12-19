@@ -1,0 +1,5656 @@
+{
+  "categories": [
+    {
+      "id": "cat-maternity",
+      "name": "Maternity Wear",
+      "slug": "maternity-wear",
+      "tagline": "Breathable, nursing-friendly silhouettes for every trimester & beyond",
+      "description": "Designed with discreet feeding access, gentle waistlines, and 100% breathable cotton & modal blends.",
+      "tileImage": "/placeholders/tiles/tile-maternity.svg",
+      "bannerImage": "/placeholders/banners/cat-maternity.svg",
+      "displayOrder": 1,
+      "subcategories": [
+        "Feeding Kurtas",
+        "Maternity Dresses",
+        "Lounge & Co-ords",
+        "Maternity Bottoms"
+      ],
+      "enabled": true,
+      "createdAt": "2026-11-01T10:00:00.000Z",
+      "updatedAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "cat-baby",
+      "name": "Baby & Toddler",
+      "slug": "baby-toddler",
+      "tagline": "Cloud-soft organic muslin & zero-itch seams for delicate skin",
+      "description": "Thoughtfully crafted rompers, jhablas, and soft knit sets for newborns and toddlers.",
+      "tileImage": "/placeholders/tiles/tile-baby.svg",
+      "bannerImage": "/placeholders/banners/cat-baby.svg",
+      "displayOrder": 2,
+      "subcategories": [
+        "Onesies & Rompers",
+        "Muslin Sets",
+        "Soft Knits",
+        "Sleepwear"
+      ],
+      "enabled": true,
+      "createdAt": "2026-11-01T10:00:00.000Z",
+      "updatedAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "cat-girls",
+      "name": "Girls Collection",
+      "slug": "girls",
+      "tagline": "Twirl-ready cotton dresses, festive sets & everyday comfort",
+      "description": "Lightweight everyday frocks, cotton co-ords, and breathable festive wear for ages 4–12.",
+      "tileImage": "/placeholders/tiles/tile-girls.svg",
+      "bannerImage": "/placeholders/banners/cat-girls.svg",
+      "displayOrder": 3,
+      "subcategories": [
+        "Cotton Dresses",
+        "Festive Ethnic",
+        "Tops & Tees",
+        "Co-ord Sets"
+      ],
+      "enabled": true,
+      "createdAt": "2026-11-01T10:00:00.000Z",
+      "updatedAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "cat-boys",
+      "name": "Boys Collection",
+      "slug": "boys",
+      "tagline": "Easy linen shirts, play-ready tees & breathable festive kurtas",
+      "description": "Durable, soft-washed cottons and linen blends made for curious explorers.",
+      "tileImage": "/placeholders/tiles/tile-boys.svg",
+      "bannerImage": "/placeholders/banners/cat-boys.svg",
+      "displayOrder": 4,
+      "subcategories": [
+        "Linen Shirts",
+        "Everyday Tees",
+        "Shorts & Joggers",
+        "Festive Kurtas"
+      ],
+      "enabled": true,
+      "createdAt": "2026-11-01T10:00:00.000Z",
+      "updatedAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "cat-twinning",
+      "name": "Mom & Me Twinning",
+      "slug": "mom-and-me",
+      "tagline": "Coordinated botanical & pastel sets made for shared moments",
+      "description": "Matching mother-and-child dresses, ethnic sets, and weekend lounge coordinates.",
+      "tileImage": "/placeholders/tiles/tile-twinning.svg",
+      "bannerImage": "/placeholders/banners/cat-twinning.svg",
+      "displayOrder": 5,
+      "subcategories": [
+        "Twin Dresses",
+        "Ethnic Combos",
+        "Weekend Lounge"
+      ],
+      "enabled": true,
+      "createdAt": "2026-11-01T10:00:00.000Z",
+      "updatedAt": "2026-12-01T10:00:00.000Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-01",
+      "slug": "aurelia-nursing-midi-dress",
+      "sku": "KNM-MAT-01",
+      "name": "Aurelia Nursing Midi Dress",
+      "shortTagline": "Concealed dual feeding zips in airy cotton slub",
+      "description": "Designed for every trimester and postpartum nursing, the Aurelia Midi Dress features softly gathered empire pleats, deep side pockets, and two-way vertical concealed feeding zippers.",
+      "categoryId": "cat-maternity",
+      "subcategory": "Maternity Dresses",
+      "originalPrice": 2299,
+      "sellingPrice": 1799,
+      "discountPercent": 22,
+      "fabric": "100% Organic Cotton Slub",
+      "fitType": "Relaxed Empire Maternity Fit",
+      "careInstructions": "Gentle machine wash cold, line dry in shade",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Organic Cotton Slub"
+        },
+        {
+          "label": "Fit",
+          "value": "Relaxed Empire Maternity Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Gentle machine wash cold, line dry in shade"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS-34",
+          "chestOrBust": "34\"",
+          "waist": "28–34\"",
+          "length": "44\"",
+          "ageOrFitNote": "Pre-pregnancy UK 6"
+        },
+        {
+          "size": "S",
+          "label": "S-36",
+          "chestOrBust": "36\"",
+          "waist": "30–36\"",
+          "length": "44.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 8"
+        },
+        {
+          "size": "M",
+          "label": "M-38",
+          "chestOrBust": "38\"",
+          "waist": "32–38\"",
+          "length": "45\"",
+          "ageOrFitNote": "Pre-pregnancy UK 10"
+        },
+        {
+          "size": "L",
+          "label": "L-40",
+          "chestOrBust": "40\"",
+          "waist": "34–40\"",
+          "length": "45.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 12"
+        },
+        {
+          "size": "XL",
+          "label": "XL-42",
+          "chestOrBust": "42\"",
+          "waist": "36–42\"",
+          "length": "46\"",
+          "ageOrFitNote": "Pre-pregnancy UK 14"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL-44",
+          "chestOrBust": "44\"",
+          "waist": "38–44\"",
+          "length": "46.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 16"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Ivory",
+          "hex": "#F3EDE2",
+          "images": [
+            "/placeholders/products/prod-01-ivory-1.svg",
+            "/placeholders/products/prod-01-ivory-2.svg",
+            "/placeholders/products/prod-01-ivory-3.svg",
+            "/placeholders/products/prod-01-ivory-4.svg"
+          ]
+        },
+        {
+          "name": "Sage",
+          "hex": "#9EB09B",
+          "images": [
+            "/placeholders/products/prod-01-sage-1.svg",
+            "/placeholders/products/prod-01-sage-2.svg",
+            "/placeholders/products/prod-01-sage-3.svg",
+            "/placeholders/products/prod-01-sage-4.svg"
+          ]
+        },
+        {
+          "name": "Dusty Rose",
+          "hex": "#D4A5A5",
+          "images": [
+            "/placeholders/products/prod-01-rose-1.svg",
+            "/placeholders/products/prod-01-rose-2.svg",
+            "/placeholders/products/prod-01-rose-3.svg",
+            "/placeholders/products/prod-01-rose-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-MAT-01-IVO-XS",
+          "size": "XS",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-01-IVO-S",
+          "size": "S",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-01-IVO-M",
+          "size": "M",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-01-IVO-L",
+          "size": "L",
+          "colour": "Ivory",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-MAT-01-IVO-XL",
+          "size": "XL",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-01-IVO-XXL",
+          "size": "XXL",
+          "colour": "Ivory",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-MAT-01-SAG-XS",
+          "size": "XS",
+          "colour": "Sage",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-01-SAG-S",
+          "size": "S",
+          "colour": "Sage",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-01-SAG-M",
+          "size": "M",
+          "colour": "Sage",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-MAT-01-SAG-L",
+          "size": "L",
+          "colour": "Sage",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-01-SAG-XL",
+          "size": "XL",
+          "colour": "Sage",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-MAT-01-SAG-XXL",
+          "size": "XXL",
+          "colour": "Sage",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-MAT-01-DUS-XS",
+          "size": "XS",
+          "colour": "Dusty Rose",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-01-DUS-S",
+          "size": "S",
+          "colour": "Dusty Rose",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-MAT-01-DUS-M",
+          "size": "M",
+          "colour": "Dusty Rose",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-01-DUS-L",
+          "size": "L",
+          "colour": "Dusty Rose",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-01-DUS-XL",
+          "size": "XL",
+          "colour": "Dusty Rose",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-01-DUS-XXL",
+          "size": "XXL",
+          "colour": "Dusty Rose",
+          "stock": 0
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-101",
+          "author": "Sample Buyer N.",
+          "rating": 5,
+          "title": "Ideal hospital-to-home dress",
+          "comment": "Zippers are completely hidden and the cotton stays cool all day.",
+          "date": "2026-12-05",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-01"
+        },
+        {
+          "id": "rev-102",
+          "author": "Sample Buyer P.",
+          "rating": 5,
+          "title": "Love the side pockets",
+          "comment": "Flattering drape in third trimester and super soft fabric.",
+          "date": "2026-12-08",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-01"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 98,
+      "isNewArrival": true,
+      "isBestSeller": true,
+      "isFeatured": true,
+      "isTrending": true,
+      "enabled": true,
+      "createdAt": "2026-12-12T10:00:00.000Z",
+      "updatedAt": "2026-12-12T10:00:00.000Z"
+    },
+    {
+      "id": "prod-02",
+      "slug": "kaveri-feeding-kurta-set",
+      "sku": "KNM-MAT-02",
+      "name": "Kaveri Feeding Kurta & Palazzos",
+      "shortTagline": "Breathable handloom cotton kurta with adjustable waist tie",
+      "description": "An everyday ethnic two-piece set featuring concealed bust-line nursing zips, soft elasticated maternity palazzo trousers, and delicate pintuck detailing.",
+      "categoryId": "cat-maternity",
+      "subcategory": "Feeding Kurtas",
+      "originalPrice": 2799,
+      "sellingPrice": 2199,
+      "discountPercent": 21,
+      "fabric": "100% Cambric Cotton",
+      "fitType": "Flared A-Line Maternity Fit",
+      "careInstructions": "Hand wash or gentle cycle with mild detergent",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Cambric Cotton"
+        },
+        {
+          "label": "Fit",
+          "value": "Flared A-Line Maternity Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Hand wash or gentle cycle with mild detergent"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS-34",
+          "chestOrBust": "34\"",
+          "waist": "28–34\"",
+          "length": "44\"",
+          "ageOrFitNote": "Pre-pregnancy UK 6"
+        },
+        {
+          "size": "S",
+          "label": "S-36",
+          "chestOrBust": "36\"",
+          "waist": "30–36\"",
+          "length": "44.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 8"
+        },
+        {
+          "size": "M",
+          "label": "M-38",
+          "chestOrBust": "38\"",
+          "waist": "32–38\"",
+          "length": "45\"",
+          "ageOrFitNote": "Pre-pregnancy UK 10"
+        },
+        {
+          "size": "L",
+          "label": "L-40",
+          "chestOrBust": "40\"",
+          "waist": "34–40\"",
+          "length": "45.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 12"
+        },
+        {
+          "size": "XL",
+          "label": "XL-42",
+          "chestOrBust": "42\"",
+          "waist": "36–42\"",
+          "length": "46\"",
+          "ageOrFitNote": "Pre-pregnancy UK 14"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL-44",
+          "chestOrBust": "44\"",
+          "waist": "38–44\"",
+          "length": "46.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 16"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Terracotta",
+          "hex": "#C67B63",
+          "images": [
+            "/placeholders/products/prod-02-terracotta-1.svg",
+            "/placeholders/products/prod-02-terracotta-2.svg",
+            "/placeholders/products/prod-02-terracotta-3.svg",
+            "/placeholders/products/prod-02-terracotta-4.svg"
+          ]
+        },
+        {
+          "name": "Ivory",
+          "hex": "#F3EDE2",
+          "images": [
+            "/placeholders/products/prod-02-ivory-1.svg",
+            "/placeholders/products/prod-02-ivory-2.svg",
+            "/placeholders/products/prod-02-ivory-3.svg",
+            "/placeholders/products/prod-02-ivory-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-MAT-02-TER-XS",
+          "size": "XS",
+          "colour": "Terracotta",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-02-TER-S",
+          "size": "S",
+          "colour": "Terracotta",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-02-TER-M",
+          "size": "M",
+          "colour": "Terracotta",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-02-TER-L",
+          "size": "L",
+          "colour": "Terracotta",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-MAT-02-TER-XL",
+          "size": "XL",
+          "colour": "Terracotta",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-02-TER-XXL",
+          "size": "XXL",
+          "colour": "Terracotta",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-02-IVO-XS",
+          "size": "XS",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-02-IVO-S",
+          "size": "S",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-02-IVO-M",
+          "size": "M",
+          "colour": "Ivory",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-MAT-02-IVO-L",
+          "size": "L",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-02-IVO-XL",
+          "size": "XL",
+          "colour": "Ivory",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-MAT-02-IVO-XXL",
+          "size": "XXL",
+          "colour": "Ivory",
+          "stock": 5
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-103",
+          "author": "Sample Buyer S.",
+          "rating": 5,
+          "title": "Effortless ethnic wear",
+          "comment": "Wore this for a naming ceremony and felt comfortable for hours.",
+          "date": "2026-12-02",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-02"
+        },
+        {
+          "id": "rev-103-p",
+          "author": "Sample Buyer P.",
+          "rating": 4,
+          "title": "Soft cotton palazzo fit",
+          "comment": "Pending sample review: waistband adjusts easily and pockets are deep.",
+          "date": "2026-12-14",
+          "verified": false,
+          "status": "pending",
+          "productId": "prod-02"
+        }
+      ],
+      "ratingAvg": 4.5,
+      "popularityScore": 94,
+      "isNewArrival": false,
+      "isBestSeller": true,
+      "isFeatured": true,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-12-08T10:00:00.000Z",
+      "updatedAt": "2026-12-08T10:00:00.000Z"
+    },
+    {
+      "id": "prod-03",
+      "slug": "serene-modal-maternity-coord",
+      "sku": "KNM-MAT-03",
+      "name": "Serene Modal Lounge Co-ord",
+      "shortTagline": "Ultra-stretchy beechwood modal top & belly-band joggers",
+      "description": "Crafted from buttery-soft modal jersey with a fold-over belly panel that adapts comfortably from month three through postpartum recovery.",
+      "categoryId": "cat-maternity",
+      "subcategory": "Lounge & Co-ords",
+      "originalPrice": 2499,
+      "sellingPrice": 1899,
+      "discountPercent": 24,
+      "fabric": "95% Beechwood Modal, 5% Elastane",
+      "fitType": "Soft Stretch Lounge Fit",
+      "careInstructions": "Cold wash inside out, do not tumble dry",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "95% Beechwood Modal, 5% Elastane"
+        },
+        {
+          "label": "Fit",
+          "value": "Soft Stretch Lounge Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Cold wash inside out, do not tumble dry"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS-34",
+          "chestOrBust": "34\"",
+          "waist": "28–34\"",
+          "length": "44\"",
+          "ageOrFitNote": "Pre-pregnancy UK 6"
+        },
+        {
+          "size": "S",
+          "label": "S-36",
+          "chestOrBust": "36\"",
+          "waist": "30–36\"",
+          "length": "44.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 8"
+        },
+        {
+          "size": "M",
+          "label": "M-38",
+          "chestOrBust": "38\"",
+          "waist": "32–38\"",
+          "length": "45\"",
+          "ageOrFitNote": "Pre-pregnancy UK 10"
+        },
+        {
+          "size": "L",
+          "label": "L-40",
+          "chestOrBust": "40\"",
+          "waist": "34–40\"",
+          "length": "45.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 12"
+        },
+        {
+          "size": "XL",
+          "label": "XL-42",
+          "chestOrBust": "42\"",
+          "waist": "36–42\"",
+          "length": "46\"",
+          "ageOrFitNote": "Pre-pregnancy UK 14"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL-44",
+          "chestOrBust": "44\"",
+          "waist": "38–44\"",
+          "length": "46.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 16"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Cocoa",
+          "hex": "#8B6F5C",
+          "images": [
+            "/placeholders/products/prod-03-cocoa-1.svg",
+            "/placeholders/products/prod-03-cocoa-2.svg",
+            "/placeholders/products/prod-03-cocoa-3.svg",
+            "/placeholders/products/prod-03-cocoa-4.svg"
+          ]
+        },
+        {
+          "name": "Blush",
+          "hex": "#E8C5C8",
+          "images": [
+            "/placeholders/products/prod-03-blush-1.svg",
+            "/placeholders/products/prod-03-blush-2.svg",
+            "/placeholders/products/prod-03-blush-3.svg",
+            "/placeholders/products/prod-03-blush-4.svg"
+          ]
+        },
+        {
+          "name": "Sage",
+          "hex": "#9EB09B",
+          "images": [
+            "/placeholders/products/prod-03-sage-1.svg",
+            "/placeholders/products/prod-03-sage-2.svg",
+            "/placeholders/products/prod-03-sage-3.svg",
+            "/placeholders/products/prod-03-sage-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-MAT-03-COC-XS",
+          "size": "XS",
+          "colour": "Cocoa",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-MAT-03-COC-S",
+          "size": "S",
+          "colour": "Cocoa",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-03-COC-M",
+          "size": "M",
+          "colour": "Cocoa",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-03-COC-L",
+          "size": "L",
+          "colour": "Cocoa",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-MAT-03-COC-XL",
+          "size": "XL",
+          "colour": "Cocoa",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-03-COC-XXL",
+          "size": "XXL",
+          "colour": "Cocoa",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-03-BLU-XS",
+          "size": "XS",
+          "colour": "Blush",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-MAT-03-BLU-S",
+          "size": "S",
+          "colour": "Blush",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-03-BLU-M",
+          "size": "M",
+          "colour": "Blush",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-MAT-03-BLU-L",
+          "size": "L",
+          "colour": "Blush",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-03-BLU-XL",
+          "size": "XL",
+          "colour": "Blush",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-MAT-03-BLU-XXL",
+          "size": "XXL",
+          "colour": "Blush",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-03-SAG-XS",
+          "size": "XS",
+          "colour": "Sage",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-MAT-03-SAG-S",
+          "size": "S",
+          "colour": "Sage",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-MAT-03-SAG-M",
+          "size": "M",
+          "colour": "Sage",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-03-SAG-L",
+          "size": "L",
+          "colour": "Sage",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-03-SAG-XL",
+          "size": "XL",
+          "colour": "Sage",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-03-SAG-XXL",
+          "size": "XXL",
+          "colour": "Sage",
+          "stock": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-104",
+          "author": "Sample Buyer K.",
+          "rating": 5,
+          "title": "Lives up to the softness",
+          "comment": "The waistband never digs in. Bought a second colour.",
+          "date": "2026-12-09",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-03"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 91,
+      "isNewArrival": true,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "isTrending": true,
+      "enabled": true,
+      "createdAt": "2026-12-11T10:00:00.000Z",
+      "updatedAt": "2026-12-11T10:00:00.000Z"
+    },
+    {
+      "id": "prod-04",
+      "slug": "meadow-tiered-maternity-maxi",
+      "sku": "KNM-MAT-04",
+      "name": "Meadow Tiered Maternity Maxi",
+      "shortTagline": "Flowy three-tier silhouette with nursing button placket",
+      "description": "A breezy ankle-length maternity dress with coconut-shell buttons down the bodice for effortless nursing access and subtle smocked cuffs.",
+      "categoryId": "cat-maternity",
+      "subcategory": "Maternity Dresses",
+      "originalPrice": 2599,
+      "sellingPrice": 1949,
+      "discountPercent": 25,
+      "fabric": "100% Double-Gauze Cotton Muslin",
+      "fitType": "Flowy Relaxed Fit",
+      "careInstructions": "Gentle cold wash, steam iron on low",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Double-Gauze Cotton Muslin"
+        },
+        {
+          "label": "Fit",
+          "value": "Flowy Relaxed Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Gentle cold wash, steam iron on low"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS-34",
+          "chestOrBust": "34\"",
+          "waist": "28–34\"",
+          "length": "44\"",
+          "ageOrFitNote": "Pre-pregnancy UK 6"
+        },
+        {
+          "size": "S",
+          "label": "S-36",
+          "chestOrBust": "36\"",
+          "waist": "30–36\"",
+          "length": "44.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 8"
+        },
+        {
+          "size": "M",
+          "label": "M-38",
+          "chestOrBust": "38\"",
+          "waist": "32–38\"",
+          "length": "45\"",
+          "ageOrFitNote": "Pre-pregnancy UK 10"
+        },
+        {
+          "size": "L",
+          "label": "L-40",
+          "chestOrBust": "40\"",
+          "waist": "34–40\"",
+          "length": "45.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 12"
+        },
+        {
+          "size": "XL",
+          "label": "XL-42",
+          "chestOrBust": "42\"",
+          "waist": "36–42\"",
+          "length": "46\"",
+          "ageOrFitNote": "Pre-pregnancy UK 14"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL-44",
+          "chestOrBust": "44\"",
+          "waist": "38–44\"",
+          "length": "46.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 16"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Warm Sand",
+          "hex": "#D9C8B4",
+          "images": [
+            "/placeholders/products/prod-04-sand-1.svg",
+            "/placeholders/products/prod-04-sand-2.svg",
+            "/placeholders/products/prod-04-sand-3.svg",
+            "/placeholders/products/prod-04-sand-4.svg"
+          ]
+        },
+        {
+          "name": "Powder Blue",
+          "hex": "#A9BFCF",
+          "images": [
+            "/placeholders/products/prod-04-blue-1.svg",
+            "/placeholders/products/prod-04-blue-2.svg",
+            "/placeholders/products/prod-04-blue-3.svg",
+            "/placeholders/products/prod-04-blue-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-MAT-04-WAR-XS",
+          "size": "XS",
+          "colour": "Warm Sand",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-04-WAR-S",
+          "size": "S",
+          "colour": "Warm Sand",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-04-WAR-M",
+          "size": "M",
+          "colour": "Warm Sand",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-04-WAR-L",
+          "size": "L",
+          "colour": "Warm Sand",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-MAT-04-WAR-XL",
+          "size": "XL",
+          "colour": "Warm Sand",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-04-WAR-XXL",
+          "size": "XXL",
+          "colour": "Warm Sand",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-04-POW-XS",
+          "size": "XS",
+          "colour": "Powder Blue",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-04-POW-S",
+          "size": "S",
+          "colour": "Powder Blue",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-04-POW-M",
+          "size": "M",
+          "colour": "Powder Blue",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-MAT-04-POW-L",
+          "size": "L",
+          "colour": "Powder Blue",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-04-POW-XL",
+          "size": "XL",
+          "colour": "Powder Blue",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-MAT-04-POW-XXL",
+          "size": "XXL",
+          "colour": "Powder Blue",
+          "stock": 5
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-105",
+          "author": "Sample Buyer D.",
+          "rating": 4,
+          "title": "Lovely airy gauze",
+          "comment": "Great for warm afternoons and easy to nurse in.",
+          "date": "2026-11-29",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-04"
+        }
+      ],
+      "ratingAvg": 4,
+      "popularityScore": 86,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "isFeatured": true,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-12-03T10:00:00.000Z",
+      "updatedAt": "2026-12-03T10:00:00.000Z"
+    },
+    {
+      "id": "prod-05",
+      "slug": "cloud-overbelly-maternity-denim",
+      "sku": "KNM-MAT-05",
+      "name": "Cloud Over-Belly Stretch Trouser",
+      "shortTagline": "Soft cotton-knit bump band with tailored straight leg",
+      "description": "Everyday maternity trousers built with breathable stretch twill and a supportive soft-jersey belly band that grows with you.",
+      "categoryId": "cat-maternity",
+      "subcategory": "Maternity Bottoms",
+      "originalPrice": 1899,
+      "sellingPrice": 1499,
+      "discountPercent": 21,
+      "fabric": "97% Cotton Twill, 3% Elastane",
+      "fitType": "Straight Tapered Maternity Fit",
+      "careInstructions": "Machine wash cold with like colours",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "97% Cotton Twill, 3% Elastane"
+        },
+        {
+          "label": "Fit",
+          "value": "Straight Tapered Maternity Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Machine wash cold with like colours"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS-34",
+          "chestOrBust": "34\"",
+          "waist": "28–34\"",
+          "length": "44\"",
+          "ageOrFitNote": "Pre-pregnancy UK 6"
+        },
+        {
+          "size": "S",
+          "label": "S-36",
+          "chestOrBust": "36\"",
+          "waist": "30–36\"",
+          "length": "44.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 8"
+        },
+        {
+          "size": "M",
+          "label": "M-38",
+          "chestOrBust": "38\"",
+          "waist": "32–38\"",
+          "length": "45\"",
+          "ageOrFitNote": "Pre-pregnancy UK 10"
+        },
+        {
+          "size": "L",
+          "label": "L-40",
+          "chestOrBust": "40\"",
+          "waist": "34–40\"",
+          "length": "45.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 12"
+        },
+        {
+          "size": "XL",
+          "label": "XL-42",
+          "chestOrBust": "42\"",
+          "waist": "36–42\"",
+          "length": "46\"",
+          "ageOrFitNote": "Pre-pregnancy UK 14"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL-44",
+          "chestOrBust": "44\"",
+          "waist": "38–44\"",
+          "length": "46.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 16"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Cocoa",
+          "hex": "#8B6F5C",
+          "images": [
+            "/placeholders/products/prod-05-cocoa-1.svg",
+            "/placeholders/products/prod-05-cocoa-2.svg",
+            "/placeholders/products/prod-05-cocoa-3.svg",
+            "/placeholders/products/prod-05-cocoa-4.svg"
+          ]
+        },
+        {
+          "name": "Warm Sand",
+          "hex": "#D9C8B4",
+          "images": [
+            "/placeholders/products/prod-05-sand-1.svg",
+            "/placeholders/products/prod-05-sand-2.svg",
+            "/placeholders/products/prod-05-sand-3.svg",
+            "/placeholders/products/prod-05-sand-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-MAT-05-COC-XS",
+          "size": "XS",
+          "colour": "Cocoa",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-05-COC-S",
+          "size": "S",
+          "colour": "Cocoa",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-05-COC-M",
+          "size": "M",
+          "colour": "Cocoa",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-05-COC-L",
+          "size": "L",
+          "colour": "Cocoa",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-MAT-05-COC-XL",
+          "size": "XL",
+          "colour": "Cocoa",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-05-COC-XXL",
+          "size": "XXL",
+          "colour": "Cocoa",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-05-WAR-XS",
+          "size": "XS",
+          "colour": "Warm Sand",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-MAT-05-WAR-S",
+          "size": "S",
+          "colour": "Warm Sand",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-MAT-05-WAR-M",
+          "size": "M",
+          "colour": "Warm Sand",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-MAT-05-WAR-L",
+          "size": "L",
+          "colour": "Warm Sand",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-MAT-05-WAR-XL",
+          "size": "XL",
+          "colour": "Warm Sand",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-MAT-05-WAR-XXL",
+          "size": "XXL",
+          "colour": "Warm Sand",
+          "stock": 5
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-106",
+          "author": "Sample Buyer T.",
+          "rating": 5,
+          "title": "Workwear lifesaver",
+          "comment": "Looks polished with kurtas and shirts without squeezing.",
+          "date": "2026-12-01",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-05"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 79,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-11-28T10:00:00.000Z",
+      "updatedAt": "2026-11-28T10:00:00.000Z"
+    },
+    {
+      "id": "prod-06",
+      "slug": "cloud-muslin-wrap-romper",
+      "sku": "KNM-BAB-06",
+      "name": "Cloud Muslin Wrap Romper",
+      "shortTagline": "Zero-head-pull kimono tie romper for delicate newborn skin",
+      "description": "Tailored from triple-washed organic muslin with flat outer seams, nickel-free snap closures for quick diaper changes, and gentle elasticated leg cuffs.",
+      "categoryId": "cat-baby",
+      "subcategory": "Onesies & Rompers",
+      "originalPrice": 999,
+      "sellingPrice": 799,
+      "discountPercent": 20,
+      "fabric": "100% GOTS Organic Cotton Muslin",
+      "fitType": "Relaxed Newborn & Infant Fit",
+      "careInstructions": "Gentle wash at 30°C with baby-safe detergent",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% GOTS Organic Cotton Muslin"
+        },
+        {
+          "label": "Fit",
+          "value": "Relaxed Newborn & Infant Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Gentle wash at 30°C with baby-safe detergent"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (0–3M)",
+          "chestOrBust": "17\"",
+          "waist": "16\"",
+          "length": "19\"",
+          "ageOrFitNote": "Newborn – 3 Months"
+        },
+        {
+          "size": "S",
+          "label": "S (3–6M)",
+          "chestOrBust": "18\"",
+          "waist": "17\"",
+          "length": "21\"",
+          "ageOrFitNote": "3 – 6 Months"
+        },
+        {
+          "size": "M",
+          "label": "M (6–12M)",
+          "chestOrBust": "19\"",
+          "waist": "18\"",
+          "length": "23\"",
+          "ageOrFitNote": "6 – 12 Months"
+        },
+        {
+          "size": "L",
+          "label": "L (1–2Y)",
+          "chestOrBust": "20.5\"",
+          "waist": "19\"",
+          "length": "25\"",
+          "ageOrFitNote": "1 – 2 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (2–3Y)",
+          "chestOrBust": "21.5\"",
+          "waist": "20\"",
+          "length": "27\"",
+          "ageOrFitNote": "2 – 3 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (3–4Y)",
+          "chestOrBust": "22.5\"",
+          "waist": "21\"",
+          "length": "29\"",
+          "ageOrFitNote": "3 – 4 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Sage",
+          "hex": "#9EB09B",
+          "images": [
+            "/placeholders/products/prod-06-sage-1.svg",
+            "/placeholders/products/prod-06-sage-2.svg",
+            "/placeholders/products/prod-06-sage-3.svg",
+            "/placeholders/products/prod-06-sage-4.svg"
+          ]
+        },
+        {
+          "name": "Ivory",
+          "hex": "#F3EDE2",
+          "images": [
+            "/placeholders/products/prod-06-ivory-1.svg",
+            "/placeholders/products/prod-06-ivory-2.svg",
+            "/placeholders/products/prod-06-ivory-3.svg",
+            "/placeholders/products/prod-06-ivory-4.svg"
+          ]
+        },
+        {
+          "name": "Blush",
+          "hex": "#E8C5C8",
+          "images": [
+            "/placeholders/products/prod-06-blush-1.svg",
+            "/placeholders/products/prod-06-blush-2.svg",
+            "/placeholders/products/prod-06-blush-3.svg",
+            "/placeholders/products/prod-06-blush-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-BAB-06-SAG-XS",
+          "size": "XS",
+          "colour": "Sage",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BAB-06-SAG-S",
+          "size": "S",
+          "colour": "Sage",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-06-SAG-M",
+          "size": "M",
+          "colour": "Sage",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-06-SAG-L",
+          "size": "L",
+          "colour": "Sage",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BAB-06-SAG-XL",
+          "size": "XL",
+          "colour": "Sage",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BAB-06-SAG-XXL",
+          "size": "XXL",
+          "colour": "Sage",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-06-IVO-XS",
+          "size": "XS",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-06-IVO-S",
+          "size": "S",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-06-IVO-M",
+          "size": "M",
+          "colour": "Ivory",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BAB-06-IVO-L",
+          "size": "L",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BAB-06-IVO-XL",
+          "size": "XL",
+          "colour": "Ivory",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-BAB-06-IVO-XXL",
+          "size": "XXL",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-06-BLU-XS",
+          "size": "XS",
+          "colour": "Blush",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-06-BLU-S",
+          "size": "S",
+          "colour": "Blush",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BAB-06-BLU-M",
+          "size": "M",
+          "colour": "Blush",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BAB-06-BLU-L",
+          "size": "L",
+          "colour": "Blush",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-06-BLU-XL",
+          "size": "XL",
+          "colour": "Blush",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-06-BLU-XXL",
+          "size": "XXL",
+          "colour": "Blush",
+          "stock": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-107",
+          "author": "Sample Parent A.",
+          "rating": 5,
+          "title": "So easy for midnight changes",
+          "comment": "Wrap front means no pulling over baby’s head. Gets softer every wash.",
+          "date": "2026-12-10",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-06"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 99,
+      "isNewArrival": true,
+      "isBestSeller": true,
+      "isFeatured": true,
+      "isTrending": true,
+      "enabled": true,
+      "createdAt": "2026-12-13T10:00:00.000Z",
+      "updatedAt": "2026-12-13T10:00:00.000Z"
+    },
+    {
+      "id": "prod-07",
+      "slug": "botanical-jhabla-bloomer-set",
+      "sku": "KNM-BAB-07",
+      "name": "Botanical Jhabla & Bloomer Set",
+      "shortTagline": "Traditional airy tie-up top paired with soft diaper-cover bloomers",
+      "description": "Feather-light mulmul jhabla featuring soft fabric ties and matching elastic-free comfort bloomers designed for warm climates.",
+      "categoryId": "cat-baby",
+      "subcategory": "Muslin Sets",
+      "originalPrice": 899,
+      "sellingPrice": 699,
+      "discountPercent": 22,
+      "fabric": "100% Combed Mulmul Cotton",
+      "fitType": "Breezy Loose Fit",
+      "careInstructions": "Hand wash or delicate cycle",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Combed Mulmul Cotton"
+        },
+        {
+          "label": "Fit",
+          "value": "Breezy Loose Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Hand wash or delicate cycle"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (0–3M)",
+          "chestOrBust": "17\"",
+          "waist": "16\"",
+          "length": "19\"",
+          "ageOrFitNote": "Newborn – 3 Months"
+        },
+        {
+          "size": "S",
+          "label": "S (3–6M)",
+          "chestOrBust": "18\"",
+          "waist": "17\"",
+          "length": "21\"",
+          "ageOrFitNote": "3 – 6 Months"
+        },
+        {
+          "size": "M",
+          "label": "M (6–12M)",
+          "chestOrBust": "19\"",
+          "waist": "18\"",
+          "length": "23\"",
+          "ageOrFitNote": "6 – 12 Months"
+        },
+        {
+          "size": "L",
+          "label": "L (1–2Y)",
+          "chestOrBust": "20.5\"",
+          "waist": "19\"",
+          "length": "25\"",
+          "ageOrFitNote": "1 – 2 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (2–3Y)",
+          "chestOrBust": "21.5\"",
+          "waist": "20\"",
+          "length": "27\"",
+          "ageOrFitNote": "2 – 3 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (3–4Y)",
+          "chestOrBust": "22.5\"",
+          "waist": "21\"",
+          "length": "29\"",
+          "ageOrFitNote": "3 – 4 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Ivory",
+          "hex": "#F3EDE2",
+          "images": [
+            "/placeholders/products/prod-07-ivory-1.svg",
+            "/placeholders/products/prod-07-ivory-2.svg",
+            "/placeholders/products/prod-07-ivory-3.svg",
+            "/placeholders/products/prod-07-ivory-4.svg"
+          ]
+        },
+        {
+          "name": "Powder Blue",
+          "hex": "#A9BFCF",
+          "images": [
+            "/placeholders/products/prod-07-blue-1.svg",
+            "/placeholders/products/prod-07-blue-2.svg",
+            "/placeholders/products/prod-07-blue-3.svg",
+            "/placeholders/products/prod-07-blue-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-BAB-07-IVO-XS",
+          "size": "XS",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BAB-07-IVO-S",
+          "size": "S",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-07-IVO-M",
+          "size": "M",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-07-IVO-L",
+          "size": "L",
+          "colour": "Ivory",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BAB-07-IVO-XL",
+          "size": "XL",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BAB-07-IVO-XXL",
+          "size": "XXL",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-07-POW-XS",
+          "size": "XS",
+          "colour": "Powder Blue",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-07-POW-S",
+          "size": "S",
+          "colour": "Powder Blue",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-07-POW-M",
+          "size": "M",
+          "colour": "Powder Blue",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BAB-07-POW-L",
+          "size": "L",
+          "colour": "Powder Blue",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BAB-07-POW-XL",
+          "size": "XL",
+          "colour": "Powder Blue",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-BAB-07-POW-XXL",
+          "size": "XXL",
+          "colour": "Powder Blue",
+          "stock": 5
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-108",
+          "author": "Sample Parent V.",
+          "rating": 5,
+          "title": "Perfect summer gift",
+          "comment": "Lightweight and breathable, zero rashes.",
+          "date": "2026-12-04",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-07"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 92,
+      "isNewArrival": false,
+      "isBestSeller": true,
+      "isFeatured": false,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-12-06T10:00:00.000Z",
+      "updatedAt": "2026-12-06T10:00:00.000Z"
+    },
+    {
+      "id": "prod-08",
+      "slug": "oatmeal-cotton-cable-cardigan-set",
+      "sku": "KNM-BAB-08",
+      "name": "Oatmeal Knit Cardigan & Legging Set",
+      "shortTagline": "All-cotton breathable fine knit without itchy wool fibres",
+      "description": "Heirloom-inspired fine cotton knit cardigan with wooden buttons and matching footed-optional rib leggings for cool mornings.",
+      "categoryId": "cat-baby",
+      "subcategory": "Soft Knits",
+      "originalPrice": 1699,
+      "sellingPrice": 1349,
+      "discountPercent": 21,
+      "fabric": "100% Combed Cotton Knit",
+      "fitType": "Cosy Regular Fit",
+      "careInstructions": "Flat dry after gentle cold wash",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Combed Cotton Knit"
+        },
+        {
+          "label": "Fit",
+          "value": "Cosy Regular Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Flat dry after gentle cold wash"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (0–3M)",
+          "chestOrBust": "17\"",
+          "waist": "16\"",
+          "length": "19\"",
+          "ageOrFitNote": "Newborn – 3 Months"
+        },
+        {
+          "size": "S",
+          "label": "S (3–6M)",
+          "chestOrBust": "18\"",
+          "waist": "17\"",
+          "length": "21\"",
+          "ageOrFitNote": "3 – 6 Months"
+        },
+        {
+          "size": "M",
+          "label": "M (6–12M)",
+          "chestOrBust": "19\"",
+          "waist": "18\"",
+          "length": "23\"",
+          "ageOrFitNote": "6 – 12 Months"
+        },
+        {
+          "size": "L",
+          "label": "L (1–2Y)",
+          "chestOrBust": "20.5\"",
+          "waist": "19\"",
+          "length": "25\"",
+          "ageOrFitNote": "1 – 2 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (2–3Y)",
+          "chestOrBust": "21.5\"",
+          "waist": "20\"",
+          "length": "27\"",
+          "ageOrFitNote": "2 – 3 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (3–4Y)",
+          "chestOrBust": "22.5\"",
+          "waist": "21\"",
+          "length": "29\"",
+          "ageOrFitNote": "3 – 4 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Warm Sand",
+          "hex": "#D9C8B4",
+          "images": [
+            "/placeholders/products/prod-08-sand-1.svg",
+            "/placeholders/products/prod-08-sand-2.svg",
+            "/placeholders/products/prod-08-sand-3.svg",
+            "/placeholders/products/prod-08-sand-4.svg"
+          ]
+        },
+        {
+          "name": "Cocoa",
+          "hex": "#8B6F5C",
+          "images": [
+            "/placeholders/products/prod-08-cocoa-1.svg",
+            "/placeholders/products/prod-08-cocoa-2.svg",
+            "/placeholders/products/prod-08-cocoa-3.svg",
+            "/placeholders/products/prod-08-cocoa-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-BAB-08-WAR-XS",
+          "size": "XS",
+          "colour": "Warm Sand",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BAB-08-WAR-S",
+          "size": "S",
+          "colour": "Warm Sand",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-08-WAR-M",
+          "size": "M",
+          "colour": "Warm Sand",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-08-WAR-L",
+          "size": "L",
+          "colour": "Warm Sand",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BAB-08-WAR-XL",
+          "size": "XL",
+          "colour": "Warm Sand",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BAB-08-WAR-XXL",
+          "size": "XXL",
+          "colour": "Warm Sand",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-08-COC-XS",
+          "size": "XS",
+          "colour": "Cocoa",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-08-COC-S",
+          "size": "S",
+          "colour": "Cocoa",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-08-COC-M",
+          "size": "M",
+          "colour": "Cocoa",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BAB-08-COC-L",
+          "size": "L",
+          "colour": "Cocoa",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BAB-08-COC-XL",
+          "size": "XL",
+          "colour": "Cocoa",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BAB-08-COC-XXL",
+          "size": "XXL",
+          "colour": "Cocoa",
+          "stock": 5
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-109",
+          "author": "Sample Parent L.",
+          "rating": 5,
+          "title": "Zero itchiness",
+          "comment": "100% cotton knit is hard to find. Looks timeless in photos.",
+          "date": "2026-11-30",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-08"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 88,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "isFeatured": true,
+      "isTrending": true,
+      "enabled": true,
+      "createdAt": "2026-12-04T10:00:00.000Z",
+      "updatedAt": "2026-12-04T10:00:00.000Z"
+    },
+    {
+      "id": "prod-09",
+      "slug": "starlight-two-way-zip-sleepsuit",
+      "sku": "KNM-BAB-09",
+      "name": "Starlight Two-Way Zip Sleepsuit",
+      "shortTagline": "Fold-over mitten cuffs & protective chin tab in organic interlock",
+      "description": "Full-length baby sleepsuit with ankle-to-neck concealed zipper and protective fabric gusset for calm bedtime routines.",
+      "categoryId": "cat-baby",
+      "subcategory": "Sleepwear",
+      "originalPrice": 1099,
+      "sellingPrice": 849,
+      "discountPercent": 23,
+      "fabric": "100% Organic Cotton Interlock",
+      "fitType": "Snug Safe-Sleep Fit",
+      "careInstructions": "Machine wash warm, tumble dry low",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Organic Cotton Interlock"
+        },
+        {
+          "label": "Fit",
+          "value": "Snug Safe-Sleep Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Machine wash warm, tumble dry low"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (0–3M)",
+          "chestOrBust": "17\"",
+          "waist": "16\"",
+          "length": "19\"",
+          "ageOrFitNote": "Newborn – 3 Months"
+        },
+        {
+          "size": "S",
+          "label": "S (3–6M)",
+          "chestOrBust": "18\"",
+          "waist": "17\"",
+          "length": "21\"",
+          "ageOrFitNote": "3 – 6 Months"
+        },
+        {
+          "size": "M",
+          "label": "M (6–12M)",
+          "chestOrBust": "19\"",
+          "waist": "18\"",
+          "length": "23\"",
+          "ageOrFitNote": "6 – 12 Months"
+        },
+        {
+          "size": "L",
+          "label": "L (1–2Y)",
+          "chestOrBust": "20.5\"",
+          "waist": "19\"",
+          "length": "25\"",
+          "ageOrFitNote": "1 – 2 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (2–3Y)",
+          "chestOrBust": "21.5\"",
+          "waist": "20\"",
+          "length": "27\"",
+          "ageOrFitNote": "2 – 3 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (3–4Y)",
+          "chestOrBust": "22.5\"",
+          "waist": "21\"",
+          "length": "29\"",
+          "ageOrFitNote": "3 – 4 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Powder Blue",
+          "hex": "#A9BFCF",
+          "images": [
+            "/placeholders/products/prod-09-blue-1.svg",
+            "/placeholders/products/prod-09-blue-2.svg",
+            "/placeholders/products/prod-09-blue-3.svg",
+            "/placeholders/products/prod-09-blue-4.svg"
+          ]
+        },
+        {
+          "name": "Dusty Rose",
+          "hex": "#D4A5A5",
+          "images": [
+            "/placeholders/products/prod-09-rose-1.svg",
+            "/placeholders/products/prod-09-rose-2.svg",
+            "/placeholders/products/prod-09-rose-3.svg",
+            "/placeholders/products/prod-09-rose-4.svg"
+          ]
+        },
+        {
+          "name": "Ivory",
+          "hex": "#F3EDE2",
+          "images": [
+            "/placeholders/products/prod-09-ivory-1.svg",
+            "/placeholders/products/prod-09-ivory-2.svg",
+            "/placeholders/products/prod-09-ivory-3.svg",
+            "/placeholders/products/prod-09-ivory-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-BAB-09-POW-XS",
+          "size": "XS",
+          "colour": "Powder Blue",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BAB-09-POW-S",
+          "size": "S",
+          "colour": "Powder Blue",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-09-POW-M",
+          "size": "M",
+          "colour": "Powder Blue",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-09-POW-L",
+          "size": "L",
+          "colour": "Powder Blue",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BAB-09-POW-XL",
+          "size": "XL",
+          "colour": "Powder Blue",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BAB-09-POW-XXL",
+          "size": "XXL",
+          "colour": "Powder Blue",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-09-DUS-XS",
+          "size": "XS",
+          "colour": "Dusty Rose",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-09-DUS-S",
+          "size": "S",
+          "colour": "Dusty Rose",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-09-DUS-M",
+          "size": "M",
+          "colour": "Dusty Rose",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BAB-09-DUS-L",
+          "size": "L",
+          "colour": "Dusty Rose",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BAB-09-DUS-XL",
+          "size": "XL",
+          "colour": "Dusty Rose",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-BAB-09-DUS-XXL",
+          "size": "XXL",
+          "colour": "Dusty Rose",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-09-IVO-XS",
+          "size": "XS",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-09-IVO-S",
+          "size": "S",
+          "colour": "Ivory",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BAB-09-IVO-M",
+          "size": "M",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BAB-09-IVO-L",
+          "size": "L",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BAB-09-IVO-XL",
+          "size": "XL",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BAB-09-IVO-XXL",
+          "size": "XXL",
+          "colour": "Ivory",
+          "stock": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-110",
+          "author": "Sample Parent G.",
+          "rating": 5,
+          "title": "Best bedtime sleepsuit",
+          "comment": "Two-way zip makes diaper checks effortless.",
+          "date": "2026-12-07",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-09"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 90,
+      "isNewArrival": true,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-12-10T10:00:00.000Z",
+      "updatedAt": "2026-12-10T10:00:00.000Z"
+    },
+    {
+      "id": "prod-10",
+      "slug": "honeycomb-linen-dungaree-romper",
+      "sku": "KNM-BAB-10",
+      "name": "Honeycomb Linen-Cotton Dungaree",
+      "shortTagline": "Adjustable cross-back straps with inner cotton lining",
+      "description": "Play-ready toddler dungaree romper in textured linen-cotton blend, currently awaiting restock so visitors can test Notify Me.",
+      "categoryId": "cat-baby",
+      "subcategory": "Onesies & Rompers",
+      "originalPrice": 1399,
+      "sellingPrice": 1099,
+      "discountPercent": 21,
+      "fabric": "55% Linen, 45% Organic Cotton",
+      "fitType": "Relaxed Toddler Fit",
+      "careInstructions": "Gentle wash cold",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "55% Linen, 45% Organic Cotton"
+        },
+        {
+          "label": "Fit",
+          "value": "Relaxed Toddler Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Gentle wash cold"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (0–3M)",
+          "chestOrBust": "17\"",
+          "waist": "16\"",
+          "length": "19\"",
+          "ageOrFitNote": "Newborn – 3 Months"
+        },
+        {
+          "size": "S",
+          "label": "S (3–6M)",
+          "chestOrBust": "18\"",
+          "waist": "17\"",
+          "length": "21\"",
+          "ageOrFitNote": "3 – 6 Months"
+        },
+        {
+          "size": "M",
+          "label": "M (6–12M)",
+          "chestOrBust": "19\"",
+          "waist": "18\"",
+          "length": "23\"",
+          "ageOrFitNote": "6 – 12 Months"
+        },
+        {
+          "size": "L",
+          "label": "L (1–2Y)",
+          "chestOrBust": "20.5\"",
+          "waist": "19\"",
+          "length": "25\"",
+          "ageOrFitNote": "1 – 2 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (2–3Y)",
+          "chestOrBust": "21.5\"",
+          "waist": "20\"",
+          "length": "27\"",
+          "ageOrFitNote": "2 – 3 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (3–4Y)",
+          "chestOrBust": "22.5\"",
+          "waist": "21\"",
+          "length": "29\"",
+          "ageOrFitNote": "3 – 4 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Terracotta",
+          "hex": "#C67B63",
+          "images": [
+            "/placeholders/products/prod-10-terracotta-1.svg",
+            "/placeholders/products/prod-10-terracotta-2.svg",
+            "/placeholders/products/prod-10-terracotta-3.svg",
+            "/placeholders/products/prod-10-terracotta-4.svg"
+          ]
+        },
+        {
+          "name": "Warm Sand",
+          "hex": "#D9C8B4",
+          "images": [
+            "/placeholders/products/prod-10-sand-1.svg",
+            "/placeholders/products/prod-10-sand-2.svg",
+            "/placeholders/products/prod-10-sand-3.svg",
+            "/placeholders/products/prod-10-sand-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-BAB-10-TER-XS",
+          "size": "XS",
+          "colour": "Terracotta",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BAB-10-TER-S",
+          "size": "S",
+          "colour": "Terracotta",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BAB-10-TER-M",
+          "size": "M",
+          "colour": "Terracotta",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BAB-10-TER-L",
+          "size": "L",
+          "colour": "Terracotta",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BAB-10-TER-XL",
+          "size": "XL",
+          "colour": "Terracotta",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BAB-10-TER-XXL",
+          "size": "XXL",
+          "colour": "Terracotta",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BAB-10-WAR-XS",
+          "size": "XS",
+          "colour": "Warm Sand",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BAB-10-WAR-S",
+          "size": "S",
+          "colour": "Warm Sand",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BAB-10-WAR-M",
+          "size": "M",
+          "colour": "Warm Sand",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BAB-10-WAR-L",
+          "size": "L",
+          "colour": "Warm Sand",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BAB-10-WAR-XL",
+          "size": "XL",
+          "colour": "Warm Sand",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BAB-10-WAR-XXL",
+          "size": "XXL",
+          "colour": "Warm Sand",
+          "stock": 0
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-111",
+          "author": "Sample Parent M.",
+          "rating": 5,
+          "title": "Adorable structure",
+          "comment": "Waiting for the next size up to restock!",
+          "date": "2026-11-25",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-10"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 76,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-11-20T10:00:00.000Z",
+      "updatedAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "id": "prod-11",
+      "slug": "petal-smocked-cotton-dress",
+      "sku": "KNM-GRL-11",
+      "name": "Petal Smocked Cotton Dress",
+      "shortTagline": "Hand-smocked bodice with flutter sleeves & soft cotton lining",
+      "description": "A twirl-friendly A-line dress crafted in soft-washed cotton poplin with breathable full voile lining for all-day comfort.",
+      "categoryId": "cat-girls",
+      "subcategory": "Cotton Dresses",
+      "originalPrice": 1499,
+      "sellingPrice": 1199,
+      "discountPercent": 20,
+      "fabric": "100% Cotton Poplin with Voile Lining",
+      "fitType": "A-Line Twirl Fit",
+      "careInstructions": "Machine wash cold, warm iron",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Cotton Poplin with Voile Lining"
+        },
+        {
+          "label": "Fit",
+          "value": "A-Line Twirl Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Machine wash cold, warm iron"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (3–4Y)",
+          "chestOrBust": "22\"",
+          "waist": "20.5\"",
+          "length": "22\"",
+          "ageOrFitNote": "3 – 4 Years"
+        },
+        {
+          "size": "S",
+          "label": "S (5–6Y)",
+          "chestOrBust": "24\"",
+          "waist": "22\"",
+          "length": "25\"",
+          "ageOrFitNote": "5 – 6 Years"
+        },
+        {
+          "size": "M",
+          "label": "M (7–8Y)",
+          "chestOrBust": "26\"",
+          "waist": "23.5\"",
+          "length": "28\"",
+          "ageOrFitNote": "7 – 8 Years"
+        },
+        {
+          "size": "L",
+          "label": "L (9–10Y)",
+          "chestOrBust": "28\"",
+          "waist": "25\"",
+          "length": "31\"",
+          "ageOrFitNote": "9 – 10 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (11–12Y)",
+          "chestOrBust": "30\"",
+          "waist": "26.5\"",
+          "length": "34\"",
+          "ageOrFitNote": "11 – 12 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (13–14Y)",
+          "chestOrBust": "32\"",
+          "waist": "28\"",
+          "length": "36\"",
+          "ageOrFitNote": "13 – 14 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Blush",
+          "hex": "#E8C5C8",
+          "images": [
+            "/placeholders/products/prod-11-blush-1.svg",
+            "/placeholders/products/prod-11-blush-2.svg",
+            "/placeholders/products/prod-11-blush-3.svg",
+            "/placeholders/products/prod-11-blush-4.svg"
+          ]
+        },
+        {
+          "name": "Ivory",
+          "hex": "#F3EDE2",
+          "images": [
+            "/placeholders/products/prod-11-ivory-1.svg",
+            "/placeholders/products/prod-11-ivory-2.svg",
+            "/placeholders/products/prod-11-ivory-3.svg",
+            "/placeholders/products/prod-11-ivory-4.svg"
+          ]
+        },
+        {
+          "name": "Sage",
+          "hex": "#9EB09B",
+          "images": [
+            "/placeholders/products/prod-11-sage-1.svg",
+            "/placeholders/products/prod-11-sage-2.svg",
+            "/placeholders/products/prod-11-sage-3.svg",
+            "/placeholders/products/prod-11-sage-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-GRL-11-BLU-XS",
+          "size": "XS",
+          "colour": "Blush",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-11-BLU-S",
+          "size": "S",
+          "colour": "Blush",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-11-BLU-M",
+          "size": "M",
+          "colour": "Blush",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-GRL-11-BLU-L",
+          "size": "L",
+          "colour": "Blush",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-GRL-11-BLU-XL",
+          "size": "XL",
+          "colour": "Blush",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-11-BLU-XXL",
+          "size": "XXL",
+          "colour": "Blush",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-11-IVO-XS",
+          "size": "XS",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-11-IVO-S",
+          "size": "S",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-GRL-11-IVO-M",
+          "size": "M",
+          "colour": "Ivory",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-GRL-11-IVO-L",
+          "size": "L",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-11-IVO-XL",
+          "size": "XL",
+          "colour": "Ivory",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-GRL-11-IVO-XXL",
+          "size": "XXL",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-GRL-11-SAG-XS",
+          "size": "XS",
+          "colour": "Sage",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-GRL-11-SAG-S",
+          "size": "S",
+          "colour": "Sage",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-GRL-11-SAG-M",
+          "size": "M",
+          "colour": "Sage",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-11-SAG-L",
+          "size": "L",
+          "colour": "Sage",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-11-SAG-XL",
+          "size": "XL",
+          "colour": "Sage",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-GRL-11-SAG-XXL",
+          "size": "XXL",
+          "colour": "Sage",
+          "stock": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-112",
+          "author": "Sample Mom H.",
+          "rating": 5,
+          "title": "Favourite weekend dress",
+          "comment": "Lining is soft and doesn’t cling at all.",
+          "date": "2026-12-06",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-11"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 95,
+      "isNewArrival": true,
+      "isBestSeller": true,
+      "isFeatured": true,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-12-12T08:00:00.000Z",
+      "updatedAt": "2026-12-12T08:00:00.000Z"
+    },
+    {
+      "id": "prod-12",
+      "slug": "marigold-chanderi-festive-lehenga",
+      "sku": "KNM-GRL-12",
+      "name": "Marigold Cotton-Silk Festive Set",
+      "shortTagline": "Tasselled sleeveless choli & flared skirt with cotton lining",
+      "description": "Lightweight festive wear designed without scratchy zari—soft cotton-silk outer with 100% mulmul inner lining and elasticated waist.",
+      "categoryId": "cat-girls",
+      "subcategory": "Festive Ethnic",
+      "originalPrice": 2499,
+      "sellingPrice": 1999,
+      "discountPercent": 20,
+      "fabric": "Cotton-Silk Blend with 100% Mulmul Lining",
+      "fitType": "Flared Festive Fit",
+      "careInstructions": "Dry clean or gentle hand wash separately",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "Cotton-Silk Blend with 100% Mulmul Lining"
+        },
+        {
+          "label": "Fit",
+          "value": "Flared Festive Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Dry clean or gentle hand wash separately"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (3–4Y)",
+          "chestOrBust": "22\"",
+          "waist": "20.5\"",
+          "length": "22\"",
+          "ageOrFitNote": "3 – 4 Years"
+        },
+        {
+          "size": "S",
+          "label": "S (5–6Y)",
+          "chestOrBust": "24\"",
+          "waist": "22\"",
+          "length": "25\"",
+          "ageOrFitNote": "5 – 6 Years"
+        },
+        {
+          "size": "M",
+          "label": "M (7–8Y)",
+          "chestOrBust": "26\"",
+          "waist": "23.5\"",
+          "length": "28\"",
+          "ageOrFitNote": "7 – 8 Years"
+        },
+        {
+          "size": "L",
+          "label": "L (9–10Y)",
+          "chestOrBust": "28\"",
+          "waist": "25\"",
+          "length": "31\"",
+          "ageOrFitNote": "9 – 10 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (11–12Y)",
+          "chestOrBust": "30\"",
+          "waist": "26.5\"",
+          "length": "34\"",
+          "ageOrFitNote": "11 – 12 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (13–14Y)",
+          "chestOrBust": "32\"",
+          "waist": "28\"",
+          "length": "36\"",
+          "ageOrFitNote": "13 – 14 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Dusty Rose",
+          "hex": "#D4A5A5",
+          "images": [
+            "/placeholders/products/prod-12-rose-1.svg",
+            "/placeholders/products/prod-12-rose-2.svg",
+            "/placeholders/products/prod-12-rose-3.svg",
+            "/placeholders/products/prod-12-rose-4.svg"
+          ]
+        },
+        {
+          "name": "Terracotta",
+          "hex": "#C67B63",
+          "images": [
+            "/placeholders/products/prod-12-terracotta-1.svg",
+            "/placeholders/products/prod-12-terracotta-2.svg",
+            "/placeholders/products/prod-12-terracotta-3.svg",
+            "/placeholders/products/prod-12-terracotta-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-GRL-12-DUS-XS",
+          "size": "XS",
+          "colour": "Dusty Rose",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-12-DUS-S",
+          "size": "S",
+          "colour": "Dusty Rose",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-12-DUS-M",
+          "size": "M",
+          "colour": "Dusty Rose",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-GRL-12-DUS-L",
+          "size": "L",
+          "colour": "Dusty Rose",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-GRL-12-DUS-XL",
+          "size": "XL",
+          "colour": "Dusty Rose",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-12-DUS-XXL",
+          "size": "XXL",
+          "colour": "Dusty Rose",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-12-TER-XS",
+          "size": "XS",
+          "colour": "Terracotta",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-12-TER-S",
+          "size": "S",
+          "colour": "Terracotta",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-GRL-12-TER-M",
+          "size": "M",
+          "colour": "Terracotta",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-GRL-12-TER-L",
+          "size": "L",
+          "colour": "Terracotta",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-12-TER-XL",
+          "size": "XL",
+          "colour": "Terracotta",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-GRL-12-TER-XXL",
+          "size": "XXL",
+          "colour": "Terracotta",
+          "stock": 5
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-113",
+          "author": "Sample Mom R.",
+          "rating": 5,
+          "title": "No complaints of itchiness",
+          "comment": "My daughter wore it comfortably for a full wedding evening.",
+          "date": "2026-11-28",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-12"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 89,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "isFeatured": true,
+      "isTrending": true,
+      "enabled": true,
+      "createdAt": "2026-12-01T10:00:00.000Z",
+      "updatedAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-13",
+      "slug": "daisy-ruffle-collar-cotton-top",
+      "sku": "KNM-GRL-13",
+      "name": "Daisy Ruffle Collar Cotton Top",
+      "shortTagline": "Peter-pan collar top in breathable double-cloth cotton",
+      "description": "Easy pullover everyday top with delicate picot-edged collar and relaxed cuffs that pair with skirts, shorts, or denim.",
+      "categoryId": "cat-girls",
+      "subcategory": "Tops & Tees",
+      "originalPrice": 999,
+      "sellingPrice": 749,
+      "discountPercent": 25,
+      "fabric": "100% Double-Cloth Cotton",
+      "fitType": "Relaxed Everyday Fit",
+      "careInstructions": "Machine wash cold",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Double-Cloth Cotton"
+        },
+        {
+          "label": "Fit",
+          "value": "Relaxed Everyday Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Machine wash cold"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (3–4Y)",
+          "chestOrBust": "22\"",
+          "waist": "20.5\"",
+          "length": "22\"",
+          "ageOrFitNote": "3 – 4 Years"
+        },
+        {
+          "size": "S",
+          "label": "S (5–6Y)",
+          "chestOrBust": "24\"",
+          "waist": "22\"",
+          "length": "25\"",
+          "ageOrFitNote": "5 – 6 Years"
+        },
+        {
+          "size": "M",
+          "label": "M (7–8Y)",
+          "chestOrBust": "26\"",
+          "waist": "23.5\"",
+          "length": "28\"",
+          "ageOrFitNote": "7 – 8 Years"
+        },
+        {
+          "size": "L",
+          "label": "L (9–10Y)",
+          "chestOrBust": "28\"",
+          "waist": "25\"",
+          "length": "31\"",
+          "ageOrFitNote": "9 – 10 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (11–12Y)",
+          "chestOrBust": "30\"",
+          "waist": "26.5\"",
+          "length": "34\"",
+          "ageOrFitNote": "11 – 12 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (13–14Y)",
+          "chestOrBust": "32\"",
+          "waist": "28\"",
+          "length": "36\"",
+          "ageOrFitNote": "13 – 14 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Ivory",
+          "hex": "#F3EDE2",
+          "images": [
+            "/placeholders/products/prod-13-ivory-1.svg",
+            "/placeholders/products/prod-13-ivory-2.svg",
+            "/placeholders/products/prod-13-ivory-3.svg",
+            "/placeholders/products/prod-13-ivory-4.svg"
+          ]
+        },
+        {
+          "name": "Powder Blue",
+          "hex": "#A9BFCF",
+          "images": [
+            "/placeholders/products/prod-13-blue-1.svg",
+            "/placeholders/products/prod-13-blue-2.svg",
+            "/placeholders/products/prod-13-blue-3.svg",
+            "/placeholders/products/prod-13-blue-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-GRL-13-IVO-XS",
+          "size": "XS",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-13-IVO-S",
+          "size": "S",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-13-IVO-M",
+          "size": "M",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-GRL-13-IVO-L",
+          "size": "L",
+          "colour": "Ivory",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-GRL-13-IVO-XL",
+          "size": "XL",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-13-IVO-XXL",
+          "size": "XXL",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-13-POW-XS",
+          "size": "XS",
+          "colour": "Powder Blue",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-13-POW-S",
+          "size": "S",
+          "colour": "Powder Blue",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-GRL-13-POW-M",
+          "size": "M",
+          "colour": "Powder Blue",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-GRL-13-POW-L",
+          "size": "L",
+          "colour": "Powder Blue",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-13-POW-XL",
+          "size": "XL",
+          "colour": "Powder Blue",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-GRL-13-POW-XXL",
+          "size": "XXL",
+          "colour": "Powder Blue",
+          "stock": 5
+        }
+      ],
+      "reviews": [],
+      "ratingAvg": 4.8,
+      "popularityScore": 82,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-11-29T10:00:00.000Z",
+      "updatedAt": "2026-11-29T10:00:00.000Z"
+    },
+    {
+      "id": "prod-14",
+      "slug": "linen-culotte-play-coord",
+      "sku": "KNM-GRL-14",
+      "name": "Linen Boxy Top & Culotte Co-ord",
+      "shortTagline": "Breezy two-piece linen-cotton set with deep side pockets",
+      "description": "Minimalist warm-weather co-ord with coconut button back closure and wide-leg cropped culottes built for active days.",
+      "categoryId": "cat-girls",
+      "subcategory": "Co-ord Sets",
+      "originalPrice": 1599,
+      "sellingPrice": 1249,
+      "discountPercent": 22,
+      "fabric": "60% Cotton, 40% European Linen",
+      "fitType": "Easy Relaxed Fit",
+      "careInstructions": "Cold gentle wash, air dry",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "60% Cotton, 40% European Linen"
+        },
+        {
+          "label": "Fit",
+          "value": "Easy Relaxed Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Cold gentle wash, air dry"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (3–4Y)",
+          "chestOrBust": "22\"",
+          "waist": "20.5\"",
+          "length": "22\"",
+          "ageOrFitNote": "3 – 4 Years"
+        },
+        {
+          "size": "S",
+          "label": "S (5–6Y)",
+          "chestOrBust": "24\"",
+          "waist": "22\"",
+          "length": "25\"",
+          "ageOrFitNote": "5 – 6 Years"
+        },
+        {
+          "size": "M",
+          "label": "M (7–8Y)",
+          "chestOrBust": "26\"",
+          "waist": "23.5\"",
+          "length": "28\"",
+          "ageOrFitNote": "7 – 8 Years"
+        },
+        {
+          "size": "L",
+          "label": "L (9–10Y)",
+          "chestOrBust": "28\"",
+          "waist": "25\"",
+          "length": "31\"",
+          "ageOrFitNote": "9 – 10 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (11–12Y)",
+          "chestOrBust": "30\"",
+          "waist": "26.5\"",
+          "length": "34\"",
+          "ageOrFitNote": "11 – 12 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (13–14Y)",
+          "chestOrBust": "32\"",
+          "waist": "28\"",
+          "length": "36\"",
+          "ageOrFitNote": "13 – 14 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Sage",
+          "hex": "#9EB09B",
+          "images": [
+            "/placeholders/products/prod-14-sage-1.svg",
+            "/placeholders/products/prod-14-sage-2.svg",
+            "/placeholders/products/prod-14-sage-3.svg",
+            "/placeholders/products/prod-14-sage-4.svg"
+          ]
+        },
+        {
+          "name": "Warm Sand",
+          "hex": "#D9C8B4",
+          "images": [
+            "/placeholders/products/prod-14-sand-1.svg",
+            "/placeholders/products/prod-14-sand-2.svg",
+            "/placeholders/products/prod-14-sand-3.svg",
+            "/placeholders/products/prod-14-sand-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-GRL-14-SAG-XS",
+          "size": "XS",
+          "colour": "Sage",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-14-SAG-S",
+          "size": "S",
+          "colour": "Sage",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-14-SAG-M",
+          "size": "M",
+          "colour": "Sage",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-GRL-14-SAG-L",
+          "size": "L",
+          "colour": "Sage",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-GRL-14-SAG-XL",
+          "size": "XL",
+          "colour": "Sage",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-14-SAG-XXL",
+          "size": "XXL",
+          "colour": "Sage",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-GRL-14-WAR-XS",
+          "size": "XS",
+          "colour": "Warm Sand",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-14-WAR-S",
+          "size": "S",
+          "colour": "Warm Sand",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-GRL-14-WAR-M",
+          "size": "M",
+          "colour": "Warm Sand",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-GRL-14-WAR-L",
+          "size": "L",
+          "colour": "Warm Sand",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-14-WAR-XL",
+          "size": "XL",
+          "colour": "Warm Sand",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-GRL-14-WAR-XXL",
+          "size": "XXL",
+          "colour": "Warm Sand",
+          "stock": 0
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-114",
+          "author": "Sample Mom K.",
+          "rating": 5,
+          "title": "Chic and comfy",
+          "comment": "Great pockets and breathable linen blend.",
+          "date": "2026-12-07",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-14"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 87,
+      "isNewArrival": true,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-12-09T10:00:00.000Z",
+      "updatedAt": "2026-12-09T10:00:00.000Z"
+    },
+    {
+      "id": "prod-15",
+      "slug": "willow-tiered-pinafore-dress",
+      "sku": "KNM-GRL-15",
+      "name": "Willow Tiered Pinafore Dress",
+      "shortTagline": "Layer-ready corduroy-light cotton pinafore for all seasons",
+      "description": "Versatile adjustable-strap pinafore that layers cleanly over tees in winter or wears solo in summer.",
+      "categoryId": "cat-girls",
+      "subcategory": "Cotton Dresses",
+      "originalPrice": 1399,
+      "sellingPrice": 1099,
+      "discountPercent": 21,
+      "fabric": "100% Fine-Wale Baby Corduroy Cotton",
+      "fitType": "Regular A-Line Fit",
+      "careInstructions": "Machine wash cold inside out",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Fine-Wale Baby Corduroy Cotton"
+        },
+        {
+          "label": "Fit",
+          "value": "Regular A-Line Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Machine wash cold inside out"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (3–4Y)",
+          "chestOrBust": "22\"",
+          "waist": "20.5\"",
+          "length": "22\"",
+          "ageOrFitNote": "3 – 4 Years"
+        },
+        {
+          "size": "S",
+          "label": "S (5–6Y)",
+          "chestOrBust": "24\"",
+          "waist": "22\"",
+          "length": "25\"",
+          "ageOrFitNote": "5 – 6 Years"
+        },
+        {
+          "size": "M",
+          "label": "M (7–8Y)",
+          "chestOrBust": "26\"",
+          "waist": "23.5\"",
+          "length": "28\"",
+          "ageOrFitNote": "7 – 8 Years"
+        },
+        {
+          "size": "L",
+          "label": "L (9–10Y)",
+          "chestOrBust": "28\"",
+          "waist": "25\"",
+          "length": "31\"",
+          "ageOrFitNote": "9 – 10 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (11–12Y)",
+          "chestOrBust": "30\"",
+          "waist": "26.5\"",
+          "length": "34\"",
+          "ageOrFitNote": "11 – 12 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (13–14Y)",
+          "chestOrBust": "32\"",
+          "waist": "28\"",
+          "length": "36\"",
+          "ageOrFitNote": "13 – 14 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Cocoa",
+          "hex": "#8B6F5C",
+          "images": [
+            "/placeholders/products/prod-15-cocoa-1.svg",
+            "/placeholders/products/prod-15-cocoa-2.svg",
+            "/placeholders/products/prod-15-cocoa-3.svg",
+            "/placeholders/products/prod-15-cocoa-4.svg"
+          ]
+        },
+        {
+          "name": "Dusty Rose",
+          "hex": "#D4A5A5",
+          "images": [
+            "/placeholders/products/prod-15-rose-1.svg",
+            "/placeholders/products/prod-15-rose-2.svg",
+            "/placeholders/products/prod-15-rose-3.svg",
+            "/placeholders/products/prod-15-rose-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-GRL-15-COC-XS",
+          "size": "XS",
+          "colour": "Cocoa",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-15-COC-S",
+          "size": "S",
+          "colour": "Cocoa",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-15-COC-M",
+          "size": "M",
+          "colour": "Cocoa",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-GRL-15-COC-L",
+          "size": "L",
+          "colour": "Cocoa",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-GRL-15-COC-XL",
+          "size": "XL",
+          "colour": "Cocoa",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-15-COC-XXL",
+          "size": "XXL",
+          "colour": "Cocoa",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-15-DUS-XS",
+          "size": "XS",
+          "colour": "Dusty Rose",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-GRL-15-DUS-S",
+          "size": "S",
+          "colour": "Dusty Rose",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-GRL-15-DUS-M",
+          "size": "M",
+          "colour": "Dusty Rose",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-GRL-15-DUS-L",
+          "size": "L",
+          "colour": "Dusty Rose",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-GRL-15-DUS-XL",
+          "size": "XL",
+          "colour": "Dusty Rose",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-GRL-15-DUS-XXL",
+          "size": "XXL",
+          "colour": "Dusty Rose",
+          "stock": 5
+        }
+      ],
+      "reviews": [],
+      "ratingAvg": 4.8,
+      "popularityScore": 85,
+      "isNewArrival": false,
+      "isBestSeller": true,
+      "isFeatured": false,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-12-02T10:00:00.000Z",
+      "updatedAt": "2026-12-02T10:00:00.000Z"
+    },
+    {
+      "id": "prod-16",
+      "slug": "breeze-mandarin-linen-shirt",
+      "sku": "KNM-BOY-16",
+      "name": "Breeze Mandarin Linen Shirt",
+      "shortTagline": "Pre-washed linen-cotton shirt with roll-up sleeve tabs",
+      "description": "Crisp yet soft mandarin-collar shirt woven from breathable linen-cotton, perfect for birthdays, school events, and family outings.",
+      "categoryId": "cat-boys",
+      "subcategory": "Linen Shirts",
+      "originalPrice": 1299,
+      "sellingPrice": 999,
+      "discountPercent": 23,
+      "fabric": "55% Linen, 45% Cotton",
+      "fitType": "Tailored Comfort Fit",
+      "careInstructions": "Gentle machine wash, warm steam iron",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "55% Linen, 45% Cotton"
+        },
+        {
+          "label": "Fit",
+          "value": "Tailored Comfort Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Gentle machine wash, warm steam iron"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (3–4Y)",
+          "chestOrBust": "22\"",
+          "waist": "20.5\"",
+          "length": "22\"",
+          "ageOrFitNote": "3 – 4 Years"
+        },
+        {
+          "size": "S",
+          "label": "S (5–6Y)",
+          "chestOrBust": "24\"",
+          "waist": "22\"",
+          "length": "25\"",
+          "ageOrFitNote": "5 – 6 Years"
+        },
+        {
+          "size": "M",
+          "label": "M (7–8Y)",
+          "chestOrBust": "26\"",
+          "waist": "23.5\"",
+          "length": "28\"",
+          "ageOrFitNote": "7 – 8 Years"
+        },
+        {
+          "size": "L",
+          "label": "L (9–10Y)",
+          "chestOrBust": "28\"",
+          "waist": "25\"",
+          "length": "31\"",
+          "ageOrFitNote": "9 – 10 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (11–12Y)",
+          "chestOrBust": "30\"",
+          "waist": "26.5\"",
+          "length": "34\"",
+          "ageOrFitNote": "11 – 12 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (13–14Y)",
+          "chestOrBust": "32\"",
+          "waist": "28\"",
+          "length": "36\"",
+          "ageOrFitNote": "13 – 14 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Warm Sand",
+          "hex": "#D9C8B4",
+          "images": [
+            "/placeholders/products/prod-16-sand-1.svg",
+            "/placeholders/products/prod-16-sand-2.svg",
+            "/placeholders/products/prod-16-sand-3.svg",
+            "/placeholders/products/prod-16-sand-4.svg"
+          ]
+        },
+        {
+          "name": "Powder Blue",
+          "hex": "#A9BFCF",
+          "images": [
+            "/placeholders/products/prod-16-blue-1.svg",
+            "/placeholders/products/prod-16-blue-2.svg",
+            "/placeholders/products/prod-16-blue-3.svg",
+            "/placeholders/products/prod-16-blue-4.svg"
+          ]
+        },
+        {
+          "name": "Ivory",
+          "hex": "#F3EDE2",
+          "images": [
+            "/placeholders/products/prod-16-ivory-1.svg",
+            "/placeholders/products/prod-16-ivory-2.svg",
+            "/placeholders/products/prod-16-ivory-3.svg",
+            "/placeholders/products/prod-16-ivory-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-BOY-16-WAR-XS",
+          "size": "XS",
+          "colour": "Warm Sand",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-16-WAR-S",
+          "size": "S",
+          "colour": "Warm Sand",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-16-WAR-M",
+          "size": "M",
+          "colour": "Warm Sand",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-16-WAR-L",
+          "size": "L",
+          "colour": "Warm Sand",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BOY-16-WAR-XL",
+          "size": "XL",
+          "colour": "Warm Sand",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-16-WAR-XXL",
+          "size": "XXL",
+          "colour": "Warm Sand",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-16-POW-XS",
+          "size": "XS",
+          "colour": "Powder Blue",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-16-POW-S",
+          "size": "S",
+          "colour": "Powder Blue",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-16-POW-M",
+          "size": "M",
+          "colour": "Powder Blue",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BOY-16-POW-L",
+          "size": "L",
+          "colour": "Powder Blue",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-16-POW-XL",
+          "size": "XL",
+          "colour": "Powder Blue",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-BOY-16-POW-XXL",
+          "size": "XXL",
+          "colour": "Powder Blue",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-16-IVO-XS",
+          "size": "XS",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-16-IVO-S",
+          "size": "S",
+          "colour": "Ivory",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BOY-16-IVO-M",
+          "size": "M",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-16-IVO-L",
+          "size": "L",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-16-IVO-XL",
+          "size": "XL",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-16-IVO-XXL",
+          "size": "XXL",
+          "colour": "Ivory",
+          "stock": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-115",
+          "author": "Sample Dad S.",
+          "rating": 5,
+          "title": "Not stiff at all",
+          "comment": "Soft linen blend right out of the box.",
+          "date": "2026-12-08",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-16"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 93,
+      "isNewArrival": true,
+      "isBestSeller": true,
+      "isFeatured": true,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-12-11T09:00:00.000Z",
+      "updatedAt": "2026-12-11T09:00:00.000Z"
+    },
+    {
+      "id": "prod-17",
+      "slug": "explorer-slub-pocket-tee",
+      "sku": "KNM-BOY-17",
+      "name": "Explorer Slub Cotton Pocket Tee",
+      "shortTagline": "Tag-free neckline with chest pocket in enzyme-washed jersey",
+      "description": "Everyday breathable crew-neck t-shirt with reinforced shoulder seams and zero-itch printed inner label.",
+      "categoryId": "cat-boys",
+      "subcategory": "Everyday Tees",
+      "originalPrice": 799,
+      "sellingPrice": 599,
+      "discountPercent": 25,
+      "fabric": "100% Organic Slub Jersey (180 GSM)",
+      "fitType": "Relaxed Play Fit",
+      "careInstructions": "Machine wash cold",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Organic Slub Jersey (180 GSM)"
+        },
+        {
+          "label": "Fit",
+          "value": "Relaxed Play Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Machine wash cold"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (3–4Y)",
+          "chestOrBust": "22\"",
+          "waist": "20.5\"",
+          "length": "22\"",
+          "ageOrFitNote": "3 – 4 Years"
+        },
+        {
+          "size": "S",
+          "label": "S (5–6Y)",
+          "chestOrBust": "24\"",
+          "waist": "22\"",
+          "length": "25\"",
+          "ageOrFitNote": "5 – 6 Years"
+        },
+        {
+          "size": "M",
+          "label": "M (7–8Y)",
+          "chestOrBust": "26\"",
+          "waist": "23.5\"",
+          "length": "28\"",
+          "ageOrFitNote": "7 – 8 Years"
+        },
+        {
+          "size": "L",
+          "label": "L (9–10Y)",
+          "chestOrBust": "28\"",
+          "waist": "25\"",
+          "length": "31\"",
+          "ageOrFitNote": "9 – 10 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (11–12Y)",
+          "chestOrBust": "30\"",
+          "waist": "26.5\"",
+          "length": "34\"",
+          "ageOrFitNote": "11 – 12 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (13–14Y)",
+          "chestOrBust": "32\"",
+          "waist": "28\"",
+          "length": "36\"",
+          "ageOrFitNote": "13 – 14 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Sage",
+          "hex": "#9EB09B",
+          "images": [
+            "/placeholders/products/prod-17-sage-1.svg",
+            "/placeholders/products/prod-17-sage-2.svg",
+            "/placeholders/products/prod-17-sage-3.svg",
+            "/placeholders/products/prod-17-sage-4.svg"
+          ]
+        },
+        {
+          "name": "Terracotta",
+          "hex": "#C67B63",
+          "images": [
+            "/placeholders/products/prod-17-terracotta-1.svg",
+            "/placeholders/products/prod-17-terracotta-2.svg",
+            "/placeholders/products/prod-17-terracotta-3.svg",
+            "/placeholders/products/prod-17-terracotta-4.svg"
+          ]
+        },
+        {
+          "name": "Cocoa",
+          "hex": "#8B6F5C",
+          "images": [
+            "/placeholders/products/prod-17-cocoa-1.svg",
+            "/placeholders/products/prod-17-cocoa-2.svg",
+            "/placeholders/products/prod-17-cocoa-3.svg",
+            "/placeholders/products/prod-17-cocoa-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-BOY-17-SAG-XS",
+          "size": "XS",
+          "colour": "Sage",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-17-SAG-S",
+          "size": "S",
+          "colour": "Sage",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-17-SAG-M",
+          "size": "M",
+          "colour": "Sage",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-17-SAG-L",
+          "size": "L",
+          "colour": "Sage",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BOY-17-SAG-XL",
+          "size": "XL",
+          "colour": "Sage",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-17-SAG-XXL",
+          "size": "XXL",
+          "colour": "Sage",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-17-TER-XS",
+          "size": "XS",
+          "colour": "Terracotta",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-17-TER-S",
+          "size": "S",
+          "colour": "Terracotta",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-17-TER-M",
+          "size": "M",
+          "colour": "Terracotta",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BOY-17-TER-L",
+          "size": "L",
+          "colour": "Terracotta",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-17-TER-XL",
+          "size": "XL",
+          "colour": "Terracotta",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-BOY-17-TER-XXL",
+          "size": "XXL",
+          "colour": "Terracotta",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-17-COC-XS",
+          "size": "XS",
+          "colour": "Cocoa",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-17-COC-S",
+          "size": "S",
+          "colour": "Cocoa",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BOY-17-COC-M",
+          "size": "M",
+          "colour": "Cocoa",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-17-COC-L",
+          "size": "L",
+          "colour": "Cocoa",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-17-COC-XL",
+          "size": "XL",
+          "colour": "Cocoa",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-17-COC-XXL",
+          "size": "XXL",
+          "colour": "Cocoa",
+          "stock": 6
+        }
+      ],
+      "reviews": [],
+      "ratingAvg": 4.8,
+      "popularityScore": 90,
+      "isNewArrival": false,
+      "isBestSeller": true,
+      "isFeatured": false,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-12-05T10:00:00.000Z",
+      "updatedAt": "2026-12-05T10:00:00.000Z"
+    },
+    {
+      "id": "prod-18",
+      "slug": "trail-drawstring-cotton-shorts",
+      "sku": "KNM-BOY-18",
+      "name": "Trail Drawstring Chino Shorts",
+      "shortTagline": "Soft-elastic waist with functional tie & four pockets",
+      "description": "Play-proof mid-thigh shorts in breathable stretch twill with an adjustable internal drawstring.",
+      "categoryId": "cat-boys",
+      "subcategory": "Shorts & Joggers",
+      "originalPrice": 999,
+      "sellingPrice": 799,
+      "discountPercent": 20,
+      "fabric": "98% Combed Cotton Twill, 2% Elastane",
+      "fitType": "Regular Active Fit",
+      "careInstructions": "Machine wash cold",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "98% Combed Cotton Twill, 2% Elastane"
+        },
+        {
+          "label": "Fit",
+          "value": "Regular Active Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Machine wash cold"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (3–4Y)",
+          "chestOrBust": "22\"",
+          "waist": "20.5\"",
+          "length": "22\"",
+          "ageOrFitNote": "3 – 4 Years"
+        },
+        {
+          "size": "S",
+          "label": "S (5–6Y)",
+          "chestOrBust": "24\"",
+          "waist": "22\"",
+          "length": "25\"",
+          "ageOrFitNote": "5 – 6 Years"
+        },
+        {
+          "size": "M",
+          "label": "M (7–8Y)",
+          "chestOrBust": "26\"",
+          "waist": "23.5\"",
+          "length": "28\"",
+          "ageOrFitNote": "7 – 8 Years"
+        },
+        {
+          "size": "L",
+          "label": "L (9–10Y)",
+          "chestOrBust": "28\"",
+          "waist": "25\"",
+          "length": "31\"",
+          "ageOrFitNote": "9 – 10 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (11–12Y)",
+          "chestOrBust": "30\"",
+          "waist": "26.5\"",
+          "length": "34\"",
+          "ageOrFitNote": "11 – 12 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (13–14Y)",
+          "chestOrBust": "32\"",
+          "waist": "28\"",
+          "length": "36\"",
+          "ageOrFitNote": "13 – 14 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Cocoa",
+          "hex": "#8B6F5C",
+          "images": [
+            "/placeholders/products/prod-18-cocoa-1.svg",
+            "/placeholders/products/prod-18-cocoa-2.svg",
+            "/placeholders/products/prod-18-cocoa-3.svg",
+            "/placeholders/products/prod-18-cocoa-4.svg"
+          ]
+        },
+        {
+          "name": "Warm Sand",
+          "hex": "#D9C8B4",
+          "images": [
+            "/placeholders/products/prod-18-sand-1.svg",
+            "/placeholders/products/prod-18-sand-2.svg",
+            "/placeholders/products/prod-18-sand-3.svg",
+            "/placeholders/products/prod-18-sand-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-BOY-18-COC-XS",
+          "size": "XS",
+          "colour": "Cocoa",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-18-COC-S",
+          "size": "S",
+          "colour": "Cocoa",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-18-COC-M",
+          "size": "M",
+          "colour": "Cocoa",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-18-COC-L",
+          "size": "L",
+          "colour": "Cocoa",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BOY-18-COC-XL",
+          "size": "XL",
+          "colour": "Cocoa",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-18-COC-XXL",
+          "size": "XXL",
+          "colour": "Cocoa",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-18-WAR-XS",
+          "size": "XS",
+          "colour": "Warm Sand",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-18-WAR-S",
+          "size": "S",
+          "colour": "Warm Sand",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-18-WAR-M",
+          "size": "M",
+          "colour": "Warm Sand",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BOY-18-WAR-L",
+          "size": "L",
+          "colour": "Warm Sand",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-18-WAR-XL",
+          "size": "XL",
+          "colour": "Warm Sand",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-BOY-18-WAR-XXL",
+          "size": "XXL",
+          "colour": "Warm Sand",
+          "stock": 5
+        }
+      ],
+      "reviews": [],
+      "ratingAvg": 4.8,
+      "popularityScore": 81,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-11-30T10:00:00.000Z",
+      "updatedAt": "2026-11-30T10:00:00.000Z"
+    },
+    {
+      "id": "prod-19",
+      "slug": "utsav-handloom-kurta-pyjama",
+      "sku": "KNM-BOY-19",
+      "name": "Utsav Handloom Kurta & Pyjama",
+      "shortTagline": "Soft cotton kurta with wooden buttons & relaxed pyjama",
+      "description": "Festive comfort without stiff collars or synthetic lining—woven in pure breathable cotton.",
+      "categoryId": "cat-boys",
+      "subcategory": "Festive Kurtas",
+      "originalPrice": 1699,
+      "sellingPrice": 1349,
+      "discountPercent": 21,
+      "fabric": "100% Handspun Cotton",
+      "fitType": "Classic Straight Ethnic Fit",
+      "careInstructions": "Gentle wash separately",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Handspun Cotton"
+        },
+        {
+          "label": "Fit",
+          "value": "Classic Straight Ethnic Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Gentle wash separately"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (3–4Y)",
+          "chestOrBust": "22\"",
+          "waist": "20.5\"",
+          "length": "22\"",
+          "ageOrFitNote": "3 – 4 Years"
+        },
+        {
+          "size": "S",
+          "label": "S (5–6Y)",
+          "chestOrBust": "24\"",
+          "waist": "22\"",
+          "length": "25\"",
+          "ageOrFitNote": "5 – 6 Years"
+        },
+        {
+          "size": "M",
+          "label": "M (7–8Y)",
+          "chestOrBust": "26\"",
+          "waist": "23.5\"",
+          "length": "28\"",
+          "ageOrFitNote": "7 – 8 Years"
+        },
+        {
+          "size": "L",
+          "label": "L (9–10Y)",
+          "chestOrBust": "28\"",
+          "waist": "25\"",
+          "length": "31\"",
+          "ageOrFitNote": "9 – 10 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (11–12Y)",
+          "chestOrBust": "30\"",
+          "waist": "26.5\"",
+          "length": "34\"",
+          "ageOrFitNote": "11 – 12 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (13–14Y)",
+          "chestOrBust": "32\"",
+          "waist": "28\"",
+          "length": "36\"",
+          "ageOrFitNote": "13 – 14 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Ivory",
+          "hex": "#F3EDE2",
+          "images": [
+            "/placeholders/products/prod-19-ivory-1.svg",
+            "/placeholders/products/prod-19-ivory-2.svg",
+            "/placeholders/products/prod-19-ivory-3.svg",
+            "/placeholders/products/prod-19-ivory-4.svg"
+          ]
+        },
+        {
+          "name": "Powder Blue",
+          "hex": "#A9BFCF",
+          "images": [
+            "/placeholders/products/prod-19-blue-1.svg",
+            "/placeholders/products/prod-19-blue-2.svg",
+            "/placeholders/products/prod-19-blue-3.svg",
+            "/placeholders/products/prod-19-blue-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-BOY-19-IVO-XS",
+          "size": "XS",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-19-IVO-S",
+          "size": "S",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-19-IVO-M",
+          "size": "M",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-19-IVO-L",
+          "size": "L",
+          "colour": "Ivory",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BOY-19-IVO-XL",
+          "size": "XL",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-19-IVO-XXL",
+          "size": "XXL",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-19-POW-XS",
+          "size": "XS",
+          "colour": "Powder Blue",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-19-POW-S",
+          "size": "S",
+          "colour": "Powder Blue",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-19-POW-M",
+          "size": "M",
+          "colour": "Powder Blue",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BOY-19-POW-L",
+          "size": "L",
+          "colour": "Powder Blue",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-19-POW-XL",
+          "size": "XL",
+          "colour": "Powder Blue",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-BOY-19-POW-XXL",
+          "size": "XXL",
+          "colour": "Powder Blue",
+          "stock": 5
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-116",
+          "author": "Sample Mom A.",
+          "rating": 5,
+          "title": "Classic festive look",
+          "comment": "Easy to wear and stays neat through family functions.",
+          "date": "2026-12-03",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-19"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 88,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "isTrending": true,
+      "enabled": true,
+      "createdAt": "2026-12-07T10:00:00.000Z",
+      "updatedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "prod-20",
+      "slug": "cloud-french-terry-joggers",
+      "sku": "KNM-BOY-20",
+      "name": "Cloud French Terry Joggers",
+      "shortTagline": "Lightweight loopback cotton joggers for travel & play",
+      "description": "Soft unbrushed French terry joggers suited for year-round Indian weather with ribbed ankle cuffs.",
+      "categoryId": "cat-boys",
+      "subcategory": "Shorts & Joggers",
+      "originalPrice": 1099,
+      "sellingPrice": 849,
+      "discountPercent": 23,
+      "fabric": "100% Loopback Cotton French Terry",
+      "fitType": "Tapered Jogger Fit",
+      "careInstructions": "Machine wash cold",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Loopback Cotton French Terry"
+        },
+        {
+          "label": "Fit",
+          "value": "Tapered Jogger Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Machine wash cold"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS (3–4Y)",
+          "chestOrBust": "22\"",
+          "waist": "20.5\"",
+          "length": "22\"",
+          "ageOrFitNote": "3 – 4 Years"
+        },
+        {
+          "size": "S",
+          "label": "S (5–6Y)",
+          "chestOrBust": "24\"",
+          "waist": "22\"",
+          "length": "25\"",
+          "ageOrFitNote": "5 – 6 Years"
+        },
+        {
+          "size": "M",
+          "label": "M (7–8Y)",
+          "chestOrBust": "26\"",
+          "waist": "23.5\"",
+          "length": "28\"",
+          "ageOrFitNote": "7 – 8 Years"
+        },
+        {
+          "size": "L",
+          "label": "L (9–10Y)",
+          "chestOrBust": "28\"",
+          "waist": "25\"",
+          "length": "31\"",
+          "ageOrFitNote": "9 – 10 Years"
+        },
+        {
+          "size": "XL",
+          "label": "XL (11–12Y)",
+          "chestOrBust": "30\"",
+          "waist": "26.5\"",
+          "length": "34\"",
+          "ageOrFitNote": "11 – 12 Years"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL (13–14Y)",
+          "chestOrBust": "32\"",
+          "waist": "28\"",
+          "length": "36\"",
+          "ageOrFitNote": "13 – 14 Years"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Sage",
+          "hex": "#9EB09B",
+          "images": [
+            "/placeholders/products/prod-20-sage-1.svg",
+            "/placeholders/products/prod-20-sage-2.svg",
+            "/placeholders/products/prod-20-sage-3.svg",
+            "/placeholders/products/prod-20-sage-4.svg"
+          ]
+        },
+        {
+          "name": "Cocoa",
+          "hex": "#8B6F5C",
+          "images": [
+            "/placeholders/products/prod-20-cocoa-1.svg",
+            "/placeholders/products/prod-20-cocoa-2.svg",
+            "/placeholders/products/prod-20-cocoa-3.svg",
+            "/placeholders/products/prod-20-cocoa-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-BOY-20-SAG-XS",
+          "size": "XS",
+          "colour": "Sage",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BOY-20-SAG-S",
+          "size": "S",
+          "colour": "Sage",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BOY-20-SAG-M",
+          "size": "M",
+          "colour": "Sage",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-BOY-20-SAG-L",
+          "size": "L",
+          "colour": "Sage",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BOY-20-SAG-XL",
+          "size": "XL",
+          "colour": "Sage",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-20-SAG-XXL",
+          "size": "XXL",
+          "colour": "Sage",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-BOY-20-COC-XS",
+          "size": "XS",
+          "colour": "Cocoa",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BOY-20-COC-S",
+          "size": "S",
+          "colour": "Cocoa",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-BOY-20-COC-M",
+          "size": "M",
+          "colour": "Cocoa",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-BOY-20-COC-L",
+          "size": "L",
+          "colour": "Cocoa",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-BOY-20-COC-XL",
+          "size": "XL",
+          "colour": "Cocoa",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-BOY-20-COC-XXL",
+          "size": "XXL",
+          "colour": "Cocoa",
+          "stock": 5
+        }
+      ],
+      "reviews": [],
+      "ratingAvg": 4.8,
+      "popularityScore": 77,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-11-26T10:00:00.000Z",
+      "updatedAt": "2026-11-26T10:00:00.000Z"
+    },
+    {
+      "id": "prod-21",
+      "slug": "meadow-mom-and-me-tiered-set",
+      "sku": "KNM-TWN-21",
+      "name": "Meadow Mom & Me Tiered Set",
+      "shortTagline": "Includes 1 nursing-friendly mom dress & 1 matching kids dress",
+      "description": "Our signature twinning combo crafted in soft double-gauze cotton. Mom’s dress includes concealed nursing zippers; child’s dress features a soft voile lining.",
+      "categoryId": "cat-twinning",
+      "subcategory": "Twin Dresses",
+      "originalPrice": 3299,
+      "sellingPrice": 2699,
+      "discountPercent": 18,
+      "fabric": "100% Cotton Double Gauze",
+      "fitType": "Relaxed Tiered Twinning Fit",
+      "careInstructions": "Gentle cold wash, air dry",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Cotton Double Gauze"
+        },
+        {
+          "label": "Fit",
+          "value": "Relaxed Tiered Twinning Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Gentle cold wash, air dry"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS-34",
+          "chestOrBust": "34\"",
+          "waist": "28–34\"",
+          "length": "44\"",
+          "ageOrFitNote": "Pre-pregnancy UK 6"
+        },
+        {
+          "size": "S",
+          "label": "S-36",
+          "chestOrBust": "36\"",
+          "waist": "30–36\"",
+          "length": "44.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 8"
+        },
+        {
+          "size": "M",
+          "label": "M-38",
+          "chestOrBust": "38\"",
+          "waist": "32–38\"",
+          "length": "45\"",
+          "ageOrFitNote": "Pre-pregnancy UK 10"
+        },
+        {
+          "size": "L",
+          "label": "L-40",
+          "chestOrBust": "40\"",
+          "waist": "34–40\"",
+          "length": "45.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 12"
+        },
+        {
+          "size": "XL",
+          "label": "XL-42",
+          "chestOrBust": "42\"",
+          "waist": "36–42\"",
+          "length": "46\"",
+          "ageOrFitNote": "Pre-pregnancy UK 14"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL-44",
+          "chestOrBust": "44\"",
+          "waist": "38–44\"",
+          "length": "46.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 16"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Dusty Rose",
+          "hex": "#D4A5A5",
+          "images": [
+            "/placeholders/products/prod-21-rose-1.svg",
+            "/placeholders/products/prod-21-rose-2.svg",
+            "/placeholders/products/prod-21-rose-3.svg",
+            "/placeholders/products/prod-21-rose-4.svg"
+          ]
+        },
+        {
+          "name": "Sage",
+          "hex": "#9EB09B",
+          "images": [
+            "/placeholders/products/prod-21-sage-1.svg",
+            "/placeholders/products/prod-21-sage-2.svg",
+            "/placeholders/products/prod-21-sage-3.svg",
+            "/placeholders/products/prod-21-sage-4.svg"
+          ]
+        },
+        {
+          "name": "Ivory",
+          "hex": "#F3EDE2",
+          "images": [
+            "/placeholders/products/prod-21-ivory-1.svg",
+            "/placeholders/products/prod-21-ivory-2.svg",
+            "/placeholders/products/prod-21-ivory-3.svg",
+            "/placeholders/products/prod-21-ivory-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-TWN-21-DUS-XS",
+          "size": "XS",
+          "colour": "Dusty Rose",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-21-DUS-S",
+          "size": "S",
+          "colour": "Dusty Rose",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-21-DUS-M",
+          "size": "M",
+          "colour": "Dusty Rose",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-TWN-21-DUS-L",
+          "size": "L",
+          "colour": "Dusty Rose",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-TWN-21-DUS-XL",
+          "size": "XL",
+          "colour": "Dusty Rose",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-21-DUS-XXL",
+          "size": "XXL",
+          "colour": "Dusty Rose",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-21-SAG-XS",
+          "size": "XS",
+          "colour": "Sage",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-21-SAG-S",
+          "size": "S",
+          "colour": "Sage",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-TWN-21-SAG-M",
+          "size": "M",
+          "colour": "Sage",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-TWN-21-SAG-L",
+          "size": "L",
+          "colour": "Sage",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-21-SAG-XL",
+          "size": "XL",
+          "colour": "Sage",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-TWN-21-SAG-XXL",
+          "size": "XXL",
+          "colour": "Sage",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-TWN-21-IVO-XS",
+          "size": "XS",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-TWN-21-IVO-S",
+          "size": "S",
+          "colour": "Ivory",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-TWN-21-IVO-M",
+          "size": "M",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-21-IVO-L",
+          "size": "L",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-21-IVO-XL",
+          "size": "XL",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-TWN-21-IVO-XXL",
+          "size": "XXL",
+          "colour": "Ivory",
+          "stock": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-117",
+          "author": "Sample Mom M.",
+          "rating": 5,
+          "title": "Picture-perfect twinning",
+          "comment": "Matching colours without feeling overly dressy. Super comfy.",
+          "date": "2026-12-11",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-21"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 97,
+      "isNewArrival": true,
+      "isBestSeller": true,
+      "isFeatured": true,
+      "isTrending": true,
+      "enabled": true,
+      "createdAt": "2026-12-14T10:00:00.000Z",
+      "updatedAt": "2026-12-14T10:00:00.000Z"
+    },
+    {
+      "id": "prod-22",
+      "slug": "gulab-mom-and-baby-ethnic-combo",
+      "sku": "KNM-TWN-22",
+      "name": "Gulab Mom & Kid Ethnic Combo",
+      "shortTagline": "Matching feeding kurta & child ethnic set in handblock cotton",
+      "description": "Coordinated festive combo featuring a nursing-ready cotton kurta for mom and matching breathable kurta/dress for your little one.",
+      "categoryId": "cat-twinning",
+      "subcategory": "Ethnic Combos",
+      "originalPrice": 3699,
+      "sellingPrice": 2999,
+      "discountPercent": 19,
+      "fabric": "100% Handblock Cambric Cotton",
+      "fitType": "Relaxed Festive Fit",
+      "careInstructions": "Wash separately in cold water",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Handblock Cambric Cotton"
+        },
+        {
+          "label": "Fit",
+          "value": "Relaxed Festive Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Wash separately in cold water"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS-34",
+          "chestOrBust": "34\"",
+          "waist": "28–34\"",
+          "length": "44\"",
+          "ageOrFitNote": "Pre-pregnancy UK 6"
+        },
+        {
+          "size": "S",
+          "label": "S-36",
+          "chestOrBust": "36\"",
+          "waist": "30–36\"",
+          "length": "44.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 8"
+        },
+        {
+          "size": "M",
+          "label": "M-38",
+          "chestOrBust": "38\"",
+          "waist": "32–38\"",
+          "length": "45\"",
+          "ageOrFitNote": "Pre-pregnancy UK 10"
+        },
+        {
+          "size": "L",
+          "label": "L-40",
+          "chestOrBust": "40\"",
+          "waist": "34–40\"",
+          "length": "45.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 12"
+        },
+        {
+          "size": "XL",
+          "label": "XL-42",
+          "chestOrBust": "42\"",
+          "waist": "36–42\"",
+          "length": "46\"",
+          "ageOrFitNote": "Pre-pregnancy UK 14"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL-44",
+          "chestOrBust": "44\"",
+          "waist": "38–44\"",
+          "length": "46.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 16"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Terracotta",
+          "hex": "#C67B63",
+          "images": [
+            "/placeholders/products/prod-22-terracotta-1.svg",
+            "/placeholders/products/prod-22-terracotta-2.svg",
+            "/placeholders/products/prod-22-terracotta-3.svg",
+            "/placeholders/products/prod-22-terracotta-4.svg"
+          ]
+        },
+        {
+          "name": "Ivory",
+          "hex": "#F3EDE2",
+          "images": [
+            "/placeholders/products/prod-22-ivory-1.svg",
+            "/placeholders/products/prod-22-ivory-2.svg",
+            "/placeholders/products/prod-22-ivory-3.svg",
+            "/placeholders/products/prod-22-ivory-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-TWN-22-TER-XS",
+          "size": "XS",
+          "colour": "Terracotta",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-22-TER-S",
+          "size": "S",
+          "colour": "Terracotta",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-22-TER-M",
+          "size": "M",
+          "colour": "Terracotta",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-TWN-22-TER-L",
+          "size": "L",
+          "colour": "Terracotta",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-TWN-22-TER-XL",
+          "size": "XL",
+          "colour": "Terracotta",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-22-TER-XXL",
+          "size": "XXL",
+          "colour": "Terracotta",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-22-IVO-XS",
+          "size": "XS",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-22-IVO-S",
+          "size": "S",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-TWN-22-IVO-M",
+          "size": "M",
+          "colour": "Ivory",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-TWN-22-IVO-L",
+          "size": "L",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-22-IVO-XL",
+          "size": "XL",
+          "colour": "Ivory",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-TWN-22-IVO-XXL",
+          "size": "XXL",
+          "colour": "Ivory",
+          "stock": 5
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-118",
+          "author": "Sample Mom J.",
+          "rating": 5,
+          "title": "Loved by the whole family",
+          "comment": "Great quality handblock cotton and convenient feeding zips.",
+          "date": "2026-12-04",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-22"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 91,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "isFeatured": true,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-12-09T09:00:00.000Z",
+      "updatedAt": "2026-12-09T09:00:00.000Z"
+    },
+    {
+      "id": "prod-23",
+      "slug": "sunday-linen-mom-and-son-duo",
+      "sku": "KNM-TWN-23",
+      "name": "Sunday Linen Mom & Son Duo",
+      "shortTagline": "Mom’s relaxed nursing shirt-dress + Boy’s mandarin linen shirt",
+      "description": "Coordinated neutral linen-cotton set designed for family brunches, travel days, and milestone photoshoots.",
+      "categoryId": "cat-twinning",
+      "subcategory": "Weekend Lounge",
+      "originalPrice": 2999,
+      "sellingPrice": 2399,
+      "discountPercent": 20,
+      "fabric": "55% Linen, 45% Organic Cotton",
+      "fitType": "Breezy Shirt Fit",
+      "careInstructions": "Cold gentle wash, steam press",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "55% Linen, 45% Organic Cotton"
+        },
+        {
+          "label": "Fit",
+          "value": "Breezy Shirt Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Cold gentle wash, steam press"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS-34",
+          "chestOrBust": "34\"",
+          "waist": "28–34\"",
+          "length": "44\"",
+          "ageOrFitNote": "Pre-pregnancy UK 6"
+        },
+        {
+          "size": "S",
+          "label": "S-36",
+          "chestOrBust": "36\"",
+          "waist": "30–36\"",
+          "length": "44.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 8"
+        },
+        {
+          "size": "M",
+          "label": "M-38",
+          "chestOrBust": "38\"",
+          "waist": "32–38\"",
+          "length": "45\"",
+          "ageOrFitNote": "Pre-pregnancy UK 10"
+        },
+        {
+          "size": "L",
+          "label": "L-40",
+          "chestOrBust": "40\"",
+          "waist": "34–40\"",
+          "length": "45.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 12"
+        },
+        {
+          "size": "XL",
+          "label": "XL-42",
+          "chestOrBust": "42\"",
+          "waist": "36–42\"",
+          "length": "46\"",
+          "ageOrFitNote": "Pre-pregnancy UK 14"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL-44",
+          "chestOrBust": "44\"",
+          "waist": "38–44\"",
+          "length": "46.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 16"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Warm Sand",
+          "hex": "#D9C8B4",
+          "images": [
+            "/placeholders/products/prod-23-sand-1.svg",
+            "/placeholders/products/prod-23-sand-2.svg",
+            "/placeholders/products/prod-23-sand-3.svg",
+            "/placeholders/products/prod-23-sand-4.svg"
+          ]
+        },
+        {
+          "name": "Powder Blue",
+          "hex": "#A9BFCF",
+          "images": [
+            "/placeholders/products/prod-23-blue-1.svg",
+            "/placeholders/products/prod-23-blue-2.svg",
+            "/placeholders/products/prod-23-blue-3.svg",
+            "/placeholders/products/prod-23-blue-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-TWN-23-WAR-XS",
+          "size": "XS",
+          "colour": "Warm Sand",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-23-WAR-S",
+          "size": "S",
+          "colour": "Warm Sand",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-23-WAR-M",
+          "size": "M",
+          "colour": "Warm Sand",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-TWN-23-WAR-L",
+          "size": "L",
+          "colour": "Warm Sand",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-TWN-23-WAR-XL",
+          "size": "XL",
+          "colour": "Warm Sand",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-23-WAR-XXL",
+          "size": "XXL",
+          "colour": "Warm Sand",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-23-POW-XS",
+          "size": "XS",
+          "colour": "Powder Blue",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-23-POW-S",
+          "size": "S",
+          "colour": "Powder Blue",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-TWN-23-POW-M",
+          "size": "M",
+          "colour": "Powder Blue",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-TWN-23-POW-L",
+          "size": "L",
+          "colour": "Powder Blue",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-23-POW-XL",
+          "size": "XL",
+          "colour": "Powder Blue",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-TWN-23-POW-XXL",
+          "size": "XXL",
+          "colour": "Powder Blue",
+          "stock": 5
+        }
+      ],
+      "reviews": [],
+      "ratingAvg": 4.8,
+      "popularityScore": 89,
+      "isNewArrival": true,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "isTrending": true,
+      "enabled": true,
+      "createdAt": "2026-12-10T11:00:00.000Z",
+      "updatedAt": "2026-12-10T11:00:00.000Z"
+    },
+    {
+      "id": "prod-24",
+      "slug": "solstice-cotton-lounge-twin-pyjamas",
+      "sku": "KNM-TWN-24",
+      "name": "Solstice Cotton Lounge Twin Set",
+      "shortTagline": "Coordinated button-down pyjama sets for Mom & Child",
+      "description": "Soft brushed cotton-modal sleep & lounge set with maternity-friendly drawstring waist for mom and comfy elastic waist for kids.",
+      "categoryId": "cat-twinning",
+      "subcategory": "Weekend Lounge",
+      "originalPrice": 2699,
+      "sellingPrice": 2099,
+      "discountPercent": 22,
+      "fabric": "60% Cotton, 40% Modal",
+      "fitType": "Relaxed Sleep & Lounge Fit",
+      "careInstructions": "Machine wash cold",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "60% Cotton, 40% Modal"
+        },
+        {
+          "label": "Fit",
+          "value": "Relaxed Sleep & Lounge Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Machine wash cold"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS-34",
+          "chestOrBust": "34\"",
+          "waist": "28–34\"",
+          "length": "44\"",
+          "ageOrFitNote": "Pre-pregnancy UK 6"
+        },
+        {
+          "size": "S",
+          "label": "S-36",
+          "chestOrBust": "36\"",
+          "waist": "30–36\"",
+          "length": "44.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 8"
+        },
+        {
+          "size": "M",
+          "label": "M-38",
+          "chestOrBust": "38\"",
+          "waist": "32–38\"",
+          "length": "45\"",
+          "ageOrFitNote": "Pre-pregnancy UK 10"
+        },
+        {
+          "size": "L",
+          "label": "L-40",
+          "chestOrBust": "40\"",
+          "waist": "34–40\"",
+          "length": "45.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 12"
+        },
+        {
+          "size": "XL",
+          "label": "XL-42",
+          "chestOrBust": "42\"",
+          "waist": "36–42\"",
+          "length": "46\"",
+          "ageOrFitNote": "Pre-pregnancy UK 14"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL-44",
+          "chestOrBust": "44\"",
+          "waist": "38–44\"",
+          "length": "46.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 16"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Blush",
+          "hex": "#E8C5C8",
+          "images": [
+            "/placeholders/products/prod-24-blush-1.svg",
+            "/placeholders/products/prod-24-blush-2.svg",
+            "/placeholders/products/prod-24-blush-3.svg",
+            "/placeholders/products/prod-24-blush-4.svg"
+          ]
+        },
+        {
+          "name": "Sage",
+          "hex": "#9EB09B",
+          "images": [
+            "/placeholders/products/prod-24-sage-1.svg",
+            "/placeholders/products/prod-24-sage-2.svg",
+            "/placeholders/products/prod-24-sage-3.svg",
+            "/placeholders/products/prod-24-sage-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-TWN-24-BLU-XS",
+          "size": "XS",
+          "colour": "Blush",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-24-BLU-S",
+          "size": "S",
+          "colour": "Blush",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-24-BLU-M",
+          "size": "M",
+          "colour": "Blush",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-TWN-24-BLU-L",
+          "size": "L",
+          "colour": "Blush",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-TWN-24-BLU-XL",
+          "size": "XL",
+          "colour": "Blush",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-24-BLU-XXL",
+          "size": "XXL",
+          "colour": "Blush",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-24-SAG-XS",
+          "size": "XS",
+          "colour": "Sage",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-24-SAG-S",
+          "size": "S",
+          "colour": "Sage",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-TWN-24-SAG-M",
+          "size": "M",
+          "colour": "Sage",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-TWN-24-SAG-L",
+          "size": "L",
+          "colour": "Sage",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-24-SAG-XL",
+          "size": "XL",
+          "colour": "Sage",
+          "stock": 2
+        },
+        {
+          "sku": "KNM-TWN-24-SAG-XXL",
+          "size": "XXL",
+          "colour": "Sage",
+          "stock": 5
+        }
+      ],
+      "reviews": [],
+      "ratingAvg": 4.8,
+      "popularityScore": 84,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-12-03T12:00:00.000Z",
+      "updatedAt": "2026-12-03T12:00:00.000Z"
+    },
+    {
+      "id": "prod-25",
+      "slug": "iris-embroidered-mom-and-daughter-midi",
+      "sku": "KNM-TWN-25",
+      "name": "Iris Embroidered Twinning Midi Duo",
+      "shortTagline": "Delicate tonal yoke embroidery in soft organic poplin",
+      "description": "Elegant matched midi dresses with tonal floral embroidery at the yoke, side pockets, and nursing-friendly front button placket.",
+      "categoryId": "cat-twinning",
+      "subcategory": "Twin Dresses",
+      "originalPrice": 3499,
+      "sellingPrice": 2799,
+      "discountPercent": 20,
+      "fabric": "100% Organic Cotton Poplin",
+      "fitType": "Flared Midi Fit",
+      "careInstructions": "Gentle wash inside out",
+      "specifications": [
+        {
+          "label": "Fabric",
+          "value": "100% Organic Cotton Poplin"
+        },
+        {
+          "label": "Fit",
+          "value": "Flared Midi Fit"
+        },
+        {
+          "label": "Wash Care",
+          "value": "Gentle wash inside out"
+        },
+        {
+          "label": "Origin",
+          "value": "Made in India (Demo Spec)"
+        }
+      ],
+      "sizeChart": [
+        {
+          "size": "XS",
+          "label": "XS-34",
+          "chestOrBust": "34\"",
+          "waist": "28–34\"",
+          "length": "44\"",
+          "ageOrFitNote": "Pre-pregnancy UK 6"
+        },
+        {
+          "size": "S",
+          "label": "S-36",
+          "chestOrBust": "36\"",
+          "waist": "30–36\"",
+          "length": "44.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 8"
+        },
+        {
+          "size": "M",
+          "label": "M-38",
+          "chestOrBust": "38\"",
+          "waist": "32–38\"",
+          "length": "45\"",
+          "ageOrFitNote": "Pre-pregnancy UK 10"
+        },
+        {
+          "size": "L",
+          "label": "L-40",
+          "chestOrBust": "40\"",
+          "waist": "34–40\"",
+          "length": "45.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 12"
+        },
+        {
+          "size": "XL",
+          "label": "XL-42",
+          "chestOrBust": "42\"",
+          "waist": "36–42\"",
+          "length": "46\"",
+          "ageOrFitNote": "Pre-pregnancy UK 14"
+        },
+        {
+          "size": "XXL",
+          "label": "XXL-44",
+          "chestOrBust": "44\"",
+          "waist": "38–44\"",
+          "length": "46.5\"",
+          "ageOrFitNote": "Pre-pregnancy UK 16"
+        }
+      ],
+      "colours": [
+        {
+          "name": "Ivory",
+          "hex": "#F3EDE2",
+          "images": [
+            "/placeholders/products/prod-25-ivory-1.svg",
+            "/placeholders/products/prod-25-ivory-2.svg",
+            "/placeholders/products/prod-25-ivory-3.svg",
+            "/placeholders/products/prod-25-ivory-4.svg"
+          ]
+        },
+        {
+          "name": "Cocoa",
+          "hex": "#8B6F5C",
+          "images": [
+            "/placeholders/products/prod-25-cocoa-1.svg",
+            "/placeholders/products/prod-25-cocoa-2.svg",
+            "/placeholders/products/prod-25-cocoa-3.svg",
+            "/placeholders/products/prod-25-cocoa-4.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "KNM-TWN-25-IVO-XS",
+          "size": "XS",
+          "colour": "Ivory",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-25-IVO-S",
+          "size": "S",
+          "colour": "Ivory",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-25-IVO-M",
+          "size": "M",
+          "colour": "Ivory",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-TWN-25-IVO-L",
+          "size": "L",
+          "colour": "Ivory",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-TWN-25-IVO-XL",
+          "size": "XL",
+          "colour": "Ivory",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-TWN-25-IVO-XXL",
+          "size": "XXL",
+          "colour": "Ivory",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-TWN-25-COC-XS",
+          "size": "XS",
+          "colour": "Cocoa",
+          "stock": 4
+        },
+        {
+          "sku": "KNM-TWN-25-COC-S",
+          "size": "S",
+          "colour": "Cocoa",
+          "stock": 5
+        },
+        {
+          "sku": "KNM-TWN-25-COC-M",
+          "size": "M",
+          "colour": "Cocoa",
+          "stock": 6
+        },
+        {
+          "sku": "KNM-TWN-25-COC-L",
+          "size": "L",
+          "colour": "Cocoa",
+          "stock": 3
+        },
+        {
+          "sku": "KNM-TWN-25-COC-XL",
+          "size": "XL",
+          "colour": "Cocoa",
+          "stock": 0
+        },
+        {
+          "sku": "KNM-TWN-25-COC-XXL",
+          "size": "XXL",
+          "colour": "Cocoa",
+          "stock": 0
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-119",
+          "author": "Sample Mom E.",
+          "rating": 5,
+          "title": "Subtle & elegant embroidery",
+          "comment": "Not loud at all—looks refined and wears comfortably.",
+          "date": "2026-12-01",
+          "verified": true,
+          "status": "approved",
+          "productId": "prod-25"
+        }
+      ],
+      "ratingAvg": 5,
+      "popularityScore": 92,
+      "isNewArrival": false,
+      "isBestSeller": true,
+      "isFeatured": false,
+      "isTrending": false,
+      "enabled": true,
+      "createdAt": "2026-12-06T12:00:00.000Z",
+      "updatedAt": "2026-12-06T12:00:00.000Z"
+    }
+  ]
+}
