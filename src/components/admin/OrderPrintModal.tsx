@@ -62,7 +62,7 @@ export const OrderPrintModal: React.FC<OrderPrintModalProps> = ({
 
   const activeOrder = docData?.order ?? order;
   const seller = docData?.seller ?? {
-    brandName: settings?.brandName ?? 'Kids N Mom',
+    brandName: settings?.brandName ?? 'Kid N Mom',
     address: settings?.address ?? '',
     contactPhone: settings?.contactPhone ?? '',
     contactEmail: settings?.contactEmail ?? '',

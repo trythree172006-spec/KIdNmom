@@ -17,7 +17,7 @@ export const NewsletterBar: React.FC = () => {
     const result = await subscribeNewsletter(trimmed);
     const msg = result.alreadySubscribed
       ? 'You are already subscribed to demo updates.'
-      : 'Subscribed! Welcome to Kids N Mom updates (Demo).';
+      : 'Subscribed! Welcome to Kid N Mom updates (Demo).';
     setStatusMessage(msg);
     showToast(msg, 'success');
     setEmail('');
@@ -27,7 +27,7 @@ export const NewsletterBar: React.FC = () => {
     <section className="py-10 sm:py-12 bg-[var(--color-soft)] border-t border-[var(--color-border)]">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
         <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--color-deep)]">
-          Join the Kids N Mom Circle
+          Join the Kid N Mom Circle
         </h2>
         <p className="text-xs sm:text-sm text-[var(--color-deep-muted)] mt-2 mb-5">
           Be the first to hear about new muslin drops, restocks, and festive Mom &amp; Me launches.

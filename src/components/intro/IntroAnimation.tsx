@@ -705,7 +705,7 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) => {
         const y = q.y + (p >= 1 ? bob : 0);
         const a = p > 0 ? 1 : 0;
         word(
-          'KID',
+          'Kid',
           q.x,
           y,
           F_KID,
@@ -733,7 +733,7 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) => {
         const a = p > 0 ? 1 : 0;
         const r = (1 - eOutC(p)) * 40 * DEG;
         word(
-          'n',
+          'N',
           L.n.x,
           y0,
           F_MOM,
@@ -759,7 +759,7 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) => {
         const y = q.y + (p >= 1 ? bob : 0);
         const a = p > 0 ? 1 : 0;
         word(
-          'mom',
+          'Mom',
           q.x,
           y,
           F_MOM,
@@ -990,7 +990,7 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) => {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Intro animation"
+      aria-label="Kid N Mom intro animation"
       onClick={triggerExit}
       style={{
         background: 'radial-gradient(circle at 50% 42%, #fdfdfd 0%, #e6e6e6 55%, #bdbdbd 100%)',

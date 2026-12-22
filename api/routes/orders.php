@@ -451,7 +451,7 @@ function transitionOrderStatusTx(
         'order_status_' . strtolower(str_replace(' ', '_', $nextStatus)),
         (string) $fresh['customer']['email'],
         "Order {$updatedNum} — {$nextStatus}",
-        "Hi {$fresh['customer']['name']},\n\nYour order {$updatedNum} is now {$nextStatus}." . ($reason ? "\nNote: {$reason}" : '') . "\n\nKids N Mom"
+        "Hi {$fresh['customer']['name']},\n\nYour order {$updatedNum} is now {$nextStatus}." . ($reason ? "\nNote: {$reason}" : '') . "\n\nKid N Mom"
     );
 
     return $fresh;
@@ -720,7 +720,7 @@ function handlePublicOrderRoutes(string $method, string $subPath): never
                 'order_placed',
                 (string) $created['customer']['email'],
                 "Order Received — {$orderNumber}",
-                "Hi {$created['customer']['name']},\n\nThank you for shopping with Kids N Mom! Your order {$orderNumber} for ₹{$created['total']} has been placed.\nStatus: {$created['status']} ({$created['paymentStatus']}).\n\nKids N Mom"
+                "Hi {$created['customer']['name']},\n\nThank you for shopping with Kid N Mom! Your order {$orderNumber} for ₹{$created['total']} has been placed.\nStatus: {$created['status']} ({$created['paymentStatus']}).\n\nKid N Mom"
             );
         }
 
@@ -931,7 +931,7 @@ function handleAdminOrderRoutes(string $method, string $subPath, array $admin): 
         Response::ok([
             'order' => $order,
             'seller' => [
-                'brandName' => (string) ($s['brand_name'] ?? 'Kids N Mom'),
+                'brandName' => (string) ($s['brand_name'] ?? 'Kid N Mom'),
                 'address' => (string) ($s['address'] ?? ''),
                 'contactPhone' => (string) ($s['contact_phone'] ?? ''),
                 'contactEmail' => (string) ($s['contact_email'] ?? ''),
@@ -1078,7 +1078,7 @@ function handleAdminReturnRoutes(string $method, string $subPath, array $admin):
                 'return_' . strtolower(str_replace(' ', '_', $nextStatus)),
                 (string) $updated['customer']['email'],
                 "Return Update for {$ordNum} — {$nextStatus}",
-                "Hi {$updated['customer']['name']},\n\nYour return/exchange request for order {$ordNum} is now {$nextStatus}." . ($adminNote ? "\nNote: {$adminNote}" : '') . "\n\nKids N Mom"
+                "Hi {$updated['customer']['name']},\n\nYour return/exchange request for order {$ordNum} is now {$nextStatus}." . ($adminNote ? "\nNote: {$adminNote}" : '') . "\n\nKid N Mom"
             );
         }
 

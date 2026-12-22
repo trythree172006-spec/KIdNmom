@@ -12,7 +12,7 @@ import { usePageMeta } from '@/utils/usePageMeta';
 export const AboutPage: React.FC = () => {
   usePageMeta(
     'About Us',
-    'Learn about Kids N Mom — gentle organic fabrics for little ones and thoughtful maternity wear.'
+    'Learn about Kid N Mom — gentle organic fabrics for little ones and thoughtful maternity wear.'
   );
 
   const { settings } = useStore();

@@ -121,7 +121,7 @@ for (const block of prodBlocks) {
 
 // Soft cool-neutral & warm-taupe palette banners
 const banners = [
-  ['banners/hero-1.svg', 1440, 620, '#F2F2F4', '#E7DFDA', '#B39180', 'KIDS N MOM STUDIO', 'Soft Organic Muslin'],
+  ['banners/hero-1.svg', 1440, 620, '#F2F2F4', '#E7DFDA', '#B39180', 'KID N MOM STUDIO', 'Soft Organic Muslin'],
   ['banners/hero-2.svg', 1440, 620, '#F2F2F4', '#E5E3E6', '#B39180', 'MOM & ME CAPSULE', 'Coordinated Cotton Sets'],
   ['banners/hero-3.svg', 1440, 620, '#F2F2F4', '#EAE2DF', '#B39180', 'BABY ESSENTIALS', 'Zero-Itch Gentle Wear'],
   ['banners/cat-maternity.svg', 1440, 380, '#F2F2F4', '#E8DFDA', '#B39180', 'COLLECTION', 'Maternity Wear'],

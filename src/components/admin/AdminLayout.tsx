@@ -130,9 +130,16 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ pageTitle, children })
   ].filter((item) => item.visible);
 
   const handleLogout = async () => {
-    await signOut();
-    showToast('Signed out of Admin Dashboard', 'info');
-    navigate('/admin/login');
+    try {
+      await signOut();
+      showToast('Signed out of Admin Dashboard', 'info');
+      navigate('/admin/login', { replace: true });
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : 'Unable to sign out. Please try again.',
+        'error'
+      );
+    }
   };
 
   const renderNavContent = (onItemClick?: () => void) => (
@@ -142,16 +149,16 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ pageTitle, children })
           {settings?.logoUrl ? (
             <img
               src={settings.logoUrl}
-              alt={settings.brandName || 'Kids N Mom'}
+              alt={settings.brandName || 'Kid N Mom'}
               className="h-7 w-auto object-contain max-w-[160px]"
             />
           ) : (
             <p className="font-display text-2xl font-semibold tracking-wide text-[var(--color-card)] leading-none truncate">
-              {settings?.brandName ?? 'Kids N Mom'}
+              {settings?.brandName ?? 'Kid N Mom'}
             </p>
           )}
           <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--color-primary)] mt-1 font-semibold">
-            Kids N Mom Admin
+            Kid N Mom Admin
           </p>
         </div>
         {onItemClick && (

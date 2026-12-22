@@ -38,7 +38,7 @@ export const OrderConfirmationPage: React.FC<{ forceFailed?: boolean }> = ({
     isFailed ? 'Payment Failed' : orderNumber ? `Order ${orderNumber}` : 'Order Confirmation',
     isFailed
       ? 'Simulated payment failure screen. Your shopping bag remains saved.'
-      : 'Thank you for your simulated demo order at Kids N Mom.'
+      : 'Thank you for your simulated demo order at Kid N Mom.'
   );
 
   const [order, setOrder] = useState<Order | null>(null);

@@ -7,7 +7,7 @@ import { ADMIN_MODULES, canAccessModule } from '@/services';
 import { usePageMeta } from '@/utils/usePageMeta';
 
 export const AdminLoginPage: React.FC = () => {
-  usePageMeta('Admin Login', 'Demo Admin Dashboard login for Kids N Mom.');
+  usePageMeta('Admin Login', 'Admin Dashboard login for Kid N Mom.');
 
   const navigate = useNavigate();
   const { adminUser, loading, signIn } = useAdminAuth();
@@ -58,7 +58,7 @@ export const AdminLoginPage: React.FC = () => {
             <span>Back to Storefront</span>
           </Link>
           <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--color-deep)]">
-            {settings?.brandName ?? 'Kids N Mom'} Admin
+            {settings?.brandName ?? 'Kid N Mom'} Admin
           </h1>
           <p className="text-xs sm:text-sm text-[var(--color-deep-muted)]">
             Store Management Dashboard

@@ -33,9 +33,9 @@ export function normalizeThemeColors(
 }
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
-  brandName: 'Kids N Mom',
+  brandName: 'Kid N Mom',
   tagline: 'Gentle Fabrics for Little Ones & Thoughtful Maternity Wear',
-  logoText: 'Kids N Mom',
+  logoText: 'Kid N Mom',
   description:
     'Placeholder brand description: Comfort-first organic cotton clothing for babies, kids, and expectant or nursing mothers.',
   contactPhone: '+91 00000 00000',
@@ -69,7 +69,7 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   maintenanceMode: false,
   maintenanceMessage:
     'We are refreshing our collection and preparing new arrivals. Please check back shortly.',
-  seoTitle: 'Kids N Mom — Thoughtful Clothing for Little Ones & Mothers',
+  seoTitle: 'Kid N Mom — Thoughtful Clothing for Little Ones & Mothers',
   seoDescription:
     'Boutique maternity wear, organic baby & kids clothing, and Mom & Me twinning collections.',
   socialLinks: {

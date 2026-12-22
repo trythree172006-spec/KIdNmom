@@ -1,4 +1,4 @@
--- Kids N Mom Production Initial Seed Data
+-- Kid N Mom Production Initial Seed Data
 -- Run AFTER database/schema.sql in phpMyAdmin.
 -- IMPORTANT: Replace __OWNER_EMAIL__ and __OWNER_PASSWORD_HASH__ BEFORE importing!
 -- Generate a secure Argon2id/Bcrypt hash locally with PHP:
@@ -70,9 +70,9 @@ INSERT INTO settings (
 )
 VALUES (
   1,
-  'Kids N Mom',
+  'Kid N Mom',
   'Thoughtful Everyday Wear for Mothers & Little Ones',
-  'Kids N Mom',
+  'Kid N Mom',
   'Boutique maternity wear, nursing silhouettes, and breathable kids essentials crafted for comfort.',
   '[Client Contact Number]',
   '[Client WhatsApp Number]',
@@ -94,10 +94,10 @@ VALUES (
   1,
   0,
   'We are refreshing our seasonal collection and will reopen shortly.',
-  'Kids N Mom — Maternity, Nursing & Organic Kids Clothing',
+  'Kid N Mom — Maternity, Nursing & Organic Kids Clothing',
   'Shop breathable maternity dresses, nursing wear, organic babywear, and Mom & Me outfits.',
   JSON_OBJECT('instagram', 'https://instagram.com/', 'facebook', 'https://facebook.com/', 'pinterest', ''),
-  '© Kids N Mom. All rights reserved.',
+  '© Kid N Mom. All rights reserved.',
   JSON_ARRAY(
     JSON_OBJECT('id', 'ann-1', 'text', 'Free Shipping above ₹1,499 | Cash on Delivery Available', 'link', '/shop'),
     JSON_OBJECT('id', 'ann-2', 'text', 'Buy 2 & Get 10% Off | Buy 3 & Get 15% Off — Applied Automatically in Bag', 'link', '/collections/sale')

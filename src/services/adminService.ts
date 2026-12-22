@@ -153,8 +153,15 @@ export async function getCurrentAdminUser(): Promise<AdminUser | null> {
   if (typeof window === 'undefined') return null;
   try {
     const res = await apiGet<{ admin: AdminUser | null; csrfToken?: string }>('/admin/auth/me');
-    if (res.csrfToken) {
-      setCsrfToken('admin', res.csrfToken);
+    if (res.admin) {
+      if (res.csrfToken) {
+        setCsrfToken('admin', res.csrfToken);
+      }
+    } else {
+      setCsrfToken('admin', null);
+      if (res.csrfToken) {
+        setCsrfToken('anon', res.csrfToken);
+      }
     }
     return res.admin ?? null;
   } catch {
@@ -301,7 +308,7 @@ export async function importDemoBackupJson(jsonText: string): Promise<number> {
   try {
     parsed = JSON.parse(jsonText) as { version?: string; data?: Record<string, unknown> };
   } catch {
-    throw new Error('Invalid JSON file. Please select a valid Kids N Mom demo backup.');
+    throw new Error('Invalid JSON file. Please select a valid Kid N Mom demo backup.');
   }
 
   if (!parsed || typeof parsed.data !== 'object' || parsed.data === null) {
@@ -317,7 +324,7 @@ export async function importDemoBackupJson(jsonText: string): Promise<number> {
     }
   }
   if (restoredKeys === 0) {
-    throw new Error('No Kids N Mom demo keys were found in this backup file.');
+    throw new Error('No Kid N Mom demo keys were found in this backup file.');
   }
   emitStoreUpdate('import');
   return asyncResult(restoredKeys);

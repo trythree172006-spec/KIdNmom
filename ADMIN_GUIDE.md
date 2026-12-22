@@ -1,6 +1,6 @@
-# Kids N Mom — Store Owner Admin Guide (Demo)
+# Kid N Mom — Store Owner Admin Guide (Demo)
 
-Welcome to the **Kids N Mom** Store Admin Dashboard (`/admin`). Everything you update here updates the customer storefront immediately inside your browser demo (no rebuild required).
+Welcome to the **Kid N Mom** Store Admin Dashboard (`/admin`). Everything you update here updates the customer storefront immediately inside your browser demo (no rebuild required).
 
 > **Demo Notice:** In Phases 1 & 2, data is stored locally in your browser (`localStorage`), and payments, Shiprocket dispatches, and email replies run in **Demo Mode**. Real Supabase authentication, PostgreSQL storage, Razorpay/Cashfree, and Shiprocket connect in Phases 4 & 5.
 

@@ -1,4 +1,4 @@
--- Kids N Mom E-Commerce Production Database Schema
+-- Kid N Mom E-Commerce Production Database Schema
 -- Target: MySQL 8.0+ / MariaDB 10.4+ (InnoDB, utf8mb4_unicode_ci)
 -- Aligned with frontend/admin entities in src/types/store.ts
 
@@ -785,9 +785,9 @@ CREATE TABLE IF NOT EXISTS faqs (
 
 CREATE TABLE IF NOT EXISTS settings (
   id                       TINYINT UNSIGNED NOT NULL DEFAULT 1,
-  brand_name               VARCHAR(140) NOT NULL DEFAULT 'Kids N Mom',
+  brand_name               VARCHAR(140) NOT NULL DEFAULT 'Kid N Mom',
   tagline                  VARCHAR(255) NOT NULL DEFAULT '',
-  logo_text                VARCHAR(140) NOT NULL DEFAULT 'Kids N Mom',
+  logo_text                VARCHAR(140) NOT NULL DEFAULT 'Kid N Mom',
   logo_url                 VARCHAR(500) NULL,
   favicon_url              VARCHAR(500) NULL,
   description              TEXT NOT NULL,

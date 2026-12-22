@@ -14,9 +14,9 @@ use KNM\Validator;
 function fetchStoreSettingsFromDb(): array
 {
     $defaults = [
-        'brandName' => 'Kids N Mom',
+        'brandName' => 'Kid N Mom',
         'tagline' => 'Gentle Fabrics for Little Ones & Thoughtful Maternity Wear',
-        'logoText' => 'Kids N Mom',
+        'logoText' => 'Kid N Mom',
         'logoUrl' => null,
         'faviconUrl' => null,
         'description' => 'Comfort-first organic cotton clothing for babies, kids, and expectant or nursing mothers.',
@@ -40,10 +40,10 @@ function fetchStoreSettingsFromDb(): array
         'storeAvailable' => true,
         'maintenanceMode' => false,
         'maintenanceMessage' => 'We are refreshing our collection and preparing new arrivals. Please check back shortly.',
-        'seoTitle' => 'Kids N Mom',
+        'seoTitle' => 'Kid N Mom',
         'seoDescription' => '',
         'socialLinks' => ['instagram' => '', 'facebook' => '', 'pinterest' => ''],
-        'footerNote' => '© Kids N Mom. All rights reserved.',
+        'footerNote' => '© Kid N Mom. All rights reserved.',
         'announcements' => [],
         'colors' => [
             'bg' => '#FAF7F5',
@@ -175,7 +175,7 @@ function handleAdminSettingsRoutes(string $method, string $subPath, array $admin
         }
         Validator::assertValid($errors);
 
-        $brandName = Validator::cleanString($pick('brandName', 'brand_name', $cur['brandName']), 140) ?: 'Kids N Mom';
+        $brandName = Validator::cleanString($pick('brandName', 'brand_name', $cur['brandName']), 140) ?: 'Kid N Mom';
         $tagline = Validator::cleanString($pick('tagline', 'tagline', $cur['tagline']), 255);
         $logoText = Validator::cleanString($pick('logoText', 'logo_text', $cur['logoText']), 140) ?: $brandName;
         $logoUrlRaw = $pick('logoUrl', 'logo_url', $cur['logoUrl']);

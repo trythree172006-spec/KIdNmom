@@ -8,7 +8,7 @@ import { usePageMeta } from '@/utils/usePageMeta';
 export const ContactPage: React.FC = () => {
   usePageMeta(
     'Contact Us',
-    'Get in touch with Kids N Mom for sizing help, custom orders, or demo enquiries.'
+    'Get in touch with Kid N Mom for sizing help, custom orders, or demo enquiries.'
   );
 
   const { settings, showToast } = useStore();
@@ -23,7 +23,7 @@ export const ContactPage: React.FC = () => {
 
   const whatsappDigits = (settings?.whatsappNumber ?? '910000000000').replace(/\D/g, '');
   const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-    `Hi ${settings?.brandName ?? 'Kids N Mom'}! I have an enquiry from your website.`
+    `Hi ${settings?.brandName ?? 'Kid N Mom'}! I have an enquiry from your website.`
   )}`;
 
   const handleSubmit = async (e: React.FormEvent) => {

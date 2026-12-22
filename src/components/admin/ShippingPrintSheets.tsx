@@ -21,7 +21,7 @@ export function resolveSellerPrintInfo(
   override?: Partial<SellerPrintInfo>
 ): SellerPrintInfo {
   return {
-    brandName: override?.brandName ?? settings?.brandName ?? 'Kids N Mom',
+    brandName: override?.brandName ?? settings?.brandName ?? 'Kid N Mom',
     logoUrl: override?.logoUrl ?? settings?.logoUrl,
     address: override?.address ?? settings?.address ?? '',
     contactPhone: override?.contactPhone ?? settings?.contactPhone ?? '',
@@ -410,7 +410,7 @@ export const BulkPrintModal: React.FC<BulkPrintModalProps> = ({
       const dateStr = new Date().toISOString().slice(0, 10);
       const label = docType === 'shipping-label' ? 'Shipping-Labels' : 'Packing-Slips';
       const suffix = orders.length === 1 ? orders[0].orderNumber : `${orders.length}-Orders-${dateStr}`;
-      document.title = `KidsNMom-${label}-${suffix}`;
+      document.title = `KidNMom-${label}-${suffix}`;
       if (asPdf) {
         showToast('Choose "Save as PDF" as the destination in the print dialog.', 'info');
       }

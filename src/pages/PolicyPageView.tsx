@@ -40,7 +40,7 @@ export const PolicyPageView: React.FC = () => {
 
   usePageMeta(
     policy?.title ?? 'Store Policy',
-    policy ? `${policy.title} for Kids N Mom (placeholder demo policy text).` : undefined
+    policy ? `${policy.title} for Kid N Mom (placeholder demo policy text).` : undefined
   );
 
   if (loading) {

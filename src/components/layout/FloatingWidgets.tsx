@@ -18,7 +18,7 @@ export const FloatingWidgets: React.FC = () => {
   }, []);
 
   const whatsappDigits = (settings?.whatsappNumber ?? '910000000000').replace(/\D/g, '');
-  const brandName = settings?.brandName ?? 'Kids N Mom';
+  const brandName = settings?.brandName ?? 'Kid N Mom';
   const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
     `Hi ${brandName}! I would like assistance with an item on your store.`
   )}`;

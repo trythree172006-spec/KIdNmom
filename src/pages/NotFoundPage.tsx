@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { usePageMeta } from '@/utils/usePageMeta';
 
 export const NotFoundPage: React.FC<{ message?: string }> = ({ message }) => {
-  usePageMeta('404 Not Found', 'The requested page could not be found on Kids N Mom.');
+  usePageMeta('404 Not Found', 'The requested page could not be found on Kid N Mom.');
   return (
     <section className="py-16 sm:py-24 px-4 sm:px-6">
       <div className="max-w-lg mx-auto bg-[var(--color-card)] rounded-2xl border border-[var(--color-border)] p-8 sm:p-12 text-center shadow-xs">

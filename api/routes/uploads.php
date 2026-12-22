@@ -15,6 +15,10 @@ use KNM\Validator;
  */
 function handleAdminUploadRoute(): never
 {
+    if (Auth::currentAdminSession() === null) {
+        throw new HttpException('ADMIN_UNAUTHORIZED', 'Admin authentication required.', 401);
+    }
+
     $bucket = Validator::cleanString($_POST['bucket'] ?? 'products', 40);
 
     $bucketModuleMap = [

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react';
+import { Facebook, Instagram, Lock, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useStore } from '@/context/StoreContext';
 import { getSections, STORE_UPDATED_EVENT } from '@/services';
@@ -49,6 +49,16 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
             </ul>
+            <div className="mt-4">
+              <Link
+                to="/admin/login"
+                rel="nofollow"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-card)]/35 px-3 py-1.5 text-xs font-medium text-[var(--color-card)] hover:border-[var(--color-soft)] hover:bg-[var(--color-card)]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-deep)] transition max-w-full"
+              >
+                <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Admin Login</span>
+              </Link>
+            </div>
           </div>
 
           {/* Column 2: Our Policies */}
@@ -166,7 +176,7 @@ export const Footer: React.FC = () => {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--color-card)]/90">
           <p>
-            © {new Date().getFullYear()} {settings?.brandName ?? 'Kids N Mom'}. Placeholder Brand
+            © {new Date().getFullYear()} {settings?.brandName ?? 'Kid N Mom'}. Placeholder Brand
             Storefront.
           </p>
           <p>

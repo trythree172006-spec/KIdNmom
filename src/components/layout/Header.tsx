@@ -73,7 +73,7 @@ export const Header: React.FC = () => {
                   className="h-8 sm:h-10 w-auto object-contain max-w-[160px]"
                 />
               ) : (
-                <span>{settings?.logoText ?? 'Kids N Mom'}</span>
+                <span>{settings?.logoText ?? 'Kid N Mom'}</span>
               )}
             </Link>
           </div>

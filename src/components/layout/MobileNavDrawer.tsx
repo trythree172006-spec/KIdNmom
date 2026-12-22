@@ -48,7 +48,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--color-border)]">
           <span className="font-display text-2xl font-semibold tracking-wide text-[var(--color-deep)]">
-            {settings?.logoText ?? 'Kids N Mom'}
+            {settings?.logoText ?? 'Kid N Mom'}
           </span>
           <button
             type="button"

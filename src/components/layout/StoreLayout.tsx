@@ -24,7 +24,7 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
             Store Maintenance Mode
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--color-deep)]">
-            {settings?.brandName ?? 'Kids N Mom'}
+            {settings?.brandName ?? 'Kid N Mom'}
           </h1>
           <p className="text-sm text-[var(--color-deep-muted)] leading-relaxed">
             {settings?.maintenanceMessage ||

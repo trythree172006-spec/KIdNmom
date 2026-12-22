@@ -1291,7 +1291,7 @@ export const AdminSettingsPage: React.FC = () => {
       <ConfirmDialog
         open={resetConfirmOpen}
         title="Reset All Demo Data"
-        message="This will erase all local edits, uploaded demo images, new orders, and custom coupons, and re-seed the original Kids N Mom demo dataset."
+        message="This will erase all local edits, uploaded demo images, new orders, and custom coupons, and re-seed the original Kid N Mom demo dataset."
         confirmLabel="Reset Demo Data"
         onConfirm={() => void handleResetDemo()}
         onCancel={() => setResetConfirmOpen(false)}

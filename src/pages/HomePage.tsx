@@ -91,7 +91,7 @@ export const HomePage: React.FC = () => {
       >
         <div className="text-center mb-6 sm:mb-8">
           <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-deep-muted)]">
-            {settings?.brandName ?? 'Kids N Mom'}
+            {settings?.brandName ?? 'Kid N Mom'}
           </p>
           <h1 className="font-display text-2xl sm:text-4xl font-semibold text-[var(--color-deep)] mt-1">
             Shop by Section

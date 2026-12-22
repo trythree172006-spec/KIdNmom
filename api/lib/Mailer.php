@@ -84,7 +84,7 @@ final class Mailer
             }
 
             $fromEmail = Env::get('SMTP_FROM_EMAIL', $smtpUser ?? 'no-reply@example.com') ?? 'no-reply@example.com';
-            $fromName = Env::get('SMTP_FROM_NAME', 'Kids N Mom') ?? 'Kids N Mom';
+            $fromName = Env::get('SMTP_FROM_NAME', 'Kid N Mom') ?? 'Kid N Mom';
             $mail->CharSet = 'UTF-8';
             $mail->setFrom($fromEmail, $fromName);
             $mail->addAddress($to);

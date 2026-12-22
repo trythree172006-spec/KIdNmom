@@ -99,8 +99,8 @@ function handleCustomerAuthRoutes(string $method, string $subPath): never
         Mailer::queueAndTrySend(
             'customer_welcome',
             (string) $email,
-            'Welcome to Kids N Mom',
-            "Hi {$name},\n\nThank you for creating your Kids N Mom account. You can now manage delivery addresses and track orders anytime.\n\nWarm regards,\nKids N Mom"
+            'Welcome to Kid N Mom',
+            "Hi {$name},\n\nThank you for creating your Kid N Mom account. You can now manage delivery addresses and track orders anytime.\n\nWarm regards,\nKid N Mom"
         );
 
         $userRow = [
@@ -325,7 +325,7 @@ function handleCustomerAuthRoutes(string $method, string $subPath): never
 
             $appUrl = rtrim((string) Env::get('APP_URL', 'https://yourdomain.com'), '/');
             $resetUrl = $appUrl . '/account?resetEmail=' . urlencode($email) . '&resetToken=' . urlencode($rawToken);
-            $bodyText = "Hi {$user['name']},\n\nWe received a request to reset your Kids N Mom password.\n\n"
+            $bodyText = "Hi {$user['name']},\n\nWe received a request to reset your Kid N Mom password.\n\n"
                 . "Reset Token: {$rawToken}\n"
                 . "Direct Link: {$resetUrl}\n\n"
                 . "This token expires in 30 minutes. If you did not request a reset, you can safely ignore this email.";
@@ -333,7 +333,7 @@ function handleCustomerAuthRoutes(string $method, string $subPath): never
             Mailer::queueAndTrySend(
                 'password_reset',
                 $email,
-                'Reset Your Kids N Mom Password',
+                'Reset Your Kid N Mom Password',
                 $bodyText
             );
         }

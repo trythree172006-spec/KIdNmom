@@ -32,7 +32,7 @@ const TERMINAL_EXCEPTION_STATUSES: OrderStatus[] = ['Cancelled', 'Returned', 'Re
 export const TrackOrderPage: React.FC = () => {
   usePageMeta(
     'Track Order',
-    'Track your Kids N Mom demo order status, simulated courier AWB, and delivery timeline.'
+    'Track your Kid N Mom demo order status, simulated courier AWB, and delivery timeline.'
   );
 
   const { settings } = useStore();

@@ -51,7 +51,7 @@ export const DEFAULT_POLICY_PAGES: Record<string, PolicyPage> = {
     sections: [
       {
         heading: 'Our Story (Placeholder)',
-        body: 'Kids N Mom was envisioned to bring calm, breathable, thoughtfully tailored clothing to both expectant or nursing mothers and growing children. Replace this copy with the client’s authentic founder story and studio journey.',
+        body: 'Kid N Mom was envisioned to bring calm, breathable, thoughtfully tailored clothing to both expectant or nursing mothers and growing children. Replace this copy with the client’s authentic founder story and studio journey.',
       },
       {
         heading: 'Thoughtful Fabrics & Nursing Ease',

@@ -11,7 +11,7 @@ import { usePageMeta } from '@/utils/usePageMeta';
 export const FaqPage: React.FC = () => {
   usePageMeta(
     'Frequently Asked Questions',
-    'Answers on sizing, organic fabrics, shipping, COD, returns, and exchanges at Kids N Mom.'
+    'Answers on sizing, organic fabrics, shipping, COD, returns, and exchanges at Kid N Mom.'
   );
 
   const [faqs, setFaqs] = useState<FaqItem[]>([]);
