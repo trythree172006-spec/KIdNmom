@@ -172,12 +172,31 @@ CREATE TABLE IF NOT EXISTS activity_logs (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================================================
--- 3. CATEGORIES, PRODUCTS, IMAGES & VARIANTS (SIZE x COLOUR)
+-- 3. SECTIONS, CATEGORIES (COLLECTIONS), PRODUCTS, IMAGES & VARIANTS (SIZE x COLOUR)
 -- ============================================================================
+
+CREATE TABLE IF NOT EXISTS sections (
+  id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  public_id     CHAR(36) NOT NULL,
+  name          VARCHAR(120) NOT NULL,
+  slug          VARCHAR(140) NOT NULL,
+  description   TEXT NOT NULL,
+  image         VARCHAR(500) NOT NULL DEFAULT '',
+  banner        VARCHAR(500) NOT NULL DEFAULT '',
+  display_order INT NOT NULL DEFAULT 0,
+  enabled       TINYINT(1) NOT NULL DEFAULT 1,
+  created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_sec_public_id (public_id),
+  UNIQUE KEY uq_sec_slug (slug),
+  KEY idx_sec_enabled_order (enabled, display_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS categories (
   id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   public_id     CHAR(36) NOT NULL,
+  section_id    BIGINT UNSIGNED NULL,
   name          VARCHAR(120) NOT NULL,
   slug          VARCHAR(140) NOT NULL,
   tagline       VARCHAR(255) NOT NULL DEFAULT '',
@@ -191,7 +210,9 @@ CREATE TABLE IF NOT EXISTS categories (
   PRIMARY KEY (id),
   UNIQUE KEY uq_cat_public_id (public_id),
   UNIQUE KEY uq_cat_slug (slug),
-  KEY idx_cat_enabled_order (enabled, display_order)
+  KEY idx_cat_enabled_order (enabled, display_order),
+  KEY idx_cat_section_order (section_id, enabled, display_order),
+  CONSTRAINT fk_cat_section FOREIGN KEY (section_id) REFERENCES sections (id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS subcategories (
@@ -211,6 +232,7 @@ CREATE TABLE IF NOT EXISTS products (
   public_id          CHAR(36) NOT NULL,
   slug               VARCHAR(160) NOT NULL,
   sku                VARCHAR(80) NOT NULL,
+  product_code       VARCHAR(40) NULL,
   name               VARCHAR(180) NOT NULL,
   short_tagline      VARCHAR(255) NOT NULL DEFAULT '',
   description        TEXT NOT NULL,
@@ -240,6 +262,7 @@ CREATE TABLE IF NOT EXISTS products (
   UNIQUE KEY uq_prod_public_id (public_id),
   UNIQUE KEY uq_prod_slug (slug),
   UNIQUE KEY uq_prod_sku (sku),
+  KEY idx_prod_code (product_code),
   KEY idx_prod_cat_enabled (category_id, enabled),
   KEY idx_prod_flags (enabled, is_new_arrival, is_best_seller, is_featured, is_trending),
   KEY idx_prod_price (selling_price),
@@ -793,8 +816,12 @@ CREATE TABLE IF NOT EXISTS settings (
   social_links_json        JSON NULL,
   footer_note              VARCHAR(300) NULL,
   announcements_json       JSON NULL,
-  theme_colors_json        JSON NULL,
-  updated_at               DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  theme_colors_json           JSON NULL,
+  low_stock_message_threshold INT UNSIGNED NOT NULL DEFAULT 10,
+  free_shipping_label         VARCHAR(160) NOT NULL DEFAULT 'All India Free Shipping',
+  tax_note                    VARCHAR(160) NOT NULL DEFAULT 'Taxes included.',
+  intro_enabled               TINYINT(1) NOT NULL DEFAULT 1,
+  updated_at                  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -826,5 +853,32 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   PRIMARY KEY (bucket_key),
   KEY idx_rl_window (window_start)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================================================
+-- DEFAULT SECTIONS & COLLECTIONS (idempotent for fresh installs)
+-- ============================================================================
+
+INSERT IGNORE INTO sections (public_id, name, slug, description, image, banner, display_order, enabled)
+VALUES
+  ('sec-newborn-baby-clothes', 'Newborn Baby Clothes', 'newborn-baby-clothes', 'Cloud-soft organic muslin rompers, jhablas, and gentle essentials for newborns and infants.', '/placeholders/tiles/tile-baby.svg', '/placeholders/banners/cat-baby.svg', 1, 1),
+  ('sec-kids-clothing', 'Kids'' Clothing (Boys & Girls)', 'kids-clothing', 'Play-ready cotton dresses, linen shirts, co-ords, and breathable festive wear for boys and girls.', '/placeholders/tiles/tile-girls.svg', '/placeholders/banners/cat-girls.svg', 2, 1),
+  ('sec-maternity-wear', 'Maternity Wear (Pregnancy Clothing)', 'maternity-wear', 'Breathable, nursing-friendly silhouettes crafted for every trimester and postpartum comfort.', '/placeholders/tiles/tile-maternity.svg', '/placeholders/banners/cat-maternity.svg', 3, 1),
+  ('sec-ladies-clothing', 'Ladies'' Clothing (Women''s Wear)', 'ladies-clothing', 'Effortless everyday silhouettes, lounge coordinates, and coordinated Mom & Me styles.', '/placeholders/tiles/tile-twinning.svg', '/placeholders/banners/cat-twinning.svg', 4, 1);
+
+INSERT IGNORE INTO categories (public_id, section_id, name, slug, tagline, description, tile_image, banner_image, display_order, enabled)
+SELECT 'cat-all-newborn-baby-clothes', s.id, 'All Newborn Baby Clothes', 'all-newborn-baby-clothes', 'Every newborn essential in one collection', 'All products in Newborn Baby Clothes.', '/placeholders/tiles/tile-baby.svg', '/placeholders/banners/cat-baby.svg', 0, 1
+FROM sections s WHERE s.slug = 'newborn-baby-clothes';
+
+INSERT IGNORE INTO categories (public_id, section_id, name, slug, tagline, description, tile_image, banner_image, display_order, enabled)
+SELECT 'cat-all-kids-clothing', s.id, 'All Kids'' Clothing', 'all-kids-clothing', 'Every kids style for boys and girls', 'All products in Kids'' Clothing (Boys & Girls).', '/placeholders/tiles/tile-girls.svg', '/placeholders/banners/cat-girls.svg', 0, 1
+FROM sections s WHERE s.slug = 'kids-clothing';
+
+INSERT IGNORE INTO categories (public_id, section_id, name, slug, tagline, description, tile_image, banner_image, display_order, enabled)
+SELECT 'cat-all-maternity-wear', s.id, 'All Maternity Wear', 'all-maternity-wear', 'Every pregnancy and nursing silhouette', 'All products in Maternity Wear (Pregnancy Clothing).', '/placeholders/tiles/tile-maternity.svg', '/placeholders/banners/cat-maternity.svg', 0, 1
+FROM sections s WHERE s.slug = 'maternity-wear';
+
+INSERT IGNORE INTO categories (public_id, section_id, name, slug, tagline, description, tile_image, banner_image, display_order, enabled)
+SELECT 'cat-all-ladies-clothing', s.id, 'All Ladies'' Clothing', 'all-ladies-clothing', 'Every women''s wear style in one collection', 'All products in Ladies'' Clothing (Women''s Wear).', '/placeholders/tiles/tile-twinning.svg', '/placeholders/banners/cat-twinning.svg', 0, 1
+FROM sections s WHERE s.slug = 'ladies-clothing';
 
 SET FOREIGN_KEY_CHECKS = 1;

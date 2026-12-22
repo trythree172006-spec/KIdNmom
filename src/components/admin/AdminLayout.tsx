@@ -1,84 +1,45 @@
 import React, { useEffect, useState } from 'react';
 import {
-  BarChart3,
-  Boxes,
   ChevronRight,
   CreditCard,
   ExternalLink,
-  FileText,
-  FolderTree,
   LayoutDashboard,
   LogOut,
   Menu,
-  MessageSquare,
   Package,
+  PlusCircle,
   Settings,
   ShoppingBag,
-  Star,
   Tag,
   Truck,
   Users,
   X,
 } from 'lucide-react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAdminAuth } from '@/context/AdminAuthContext';
 import { useStore } from '@/context/StoreContext';
-import {
-  ADMIN_MODULES,
-  canAccessModule,
-  getBackInStockRequests,
-  getEnquiries,
-  STORE_UPDATED_EVENT,
-} from '@/services';
-import type { AdminModuleKey } from '@/types/store';
-
-const MODULE_ICONS: Record<AdminModuleKey, React.ReactNode> = {
-  dashboard: <LayoutDashboard className="w-4 h-4 shrink-0" />,
-  products: <ShoppingBag className="w-4 h-4 shrink-0" />,
-  categories: <FolderTree className="w-4 h-4 shrink-0" />,
-  inventory: <Boxes className="w-4 h-4 shrink-0" />,
-  offers: <Tag className="w-4 h-4 shrink-0" />,
-  orders: <Package className="w-4 h-4 shrink-0" />,
-  customers: <Users className="w-4 h-4 shrink-0" />,
-  payments: <CreditCard className="w-4 h-4 shrink-0" />,
-  shipping: <Truck className="w-4 h-4 shrink-0" />,
-  reviews: <Star className="w-4 h-4 shrink-0" />,
-  content: <FileText className="w-4 h-4 shrink-0" />,
-  reports: <BarChart3 className="w-4 h-4 shrink-0" />,
-  enquiries: <MessageSquare className="w-4 h-4 shrink-0" />,
-  settings: <Settings className="w-4 h-4 shrink-0" />,
-};
+import { canAccessModule, canEditModule } from '@/services';
 
 interface AdminLayoutProps {
   pageTitle: string;
   children: React.ReactNode;
 }
 
+interface SidebarNavItem {
+  key: string;
+  label: string;
+  to: string;
+  icon: React.ReactNode;
+  visible: boolean;
+  isActive: boolean;
+}
+
 export const AdminLayout: React.FC<AdminLayoutProps> = ({ pageTitle, children }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { adminUser, signOut } = useAdminAuth();
   const { settings, toasts, showToast } = useStore();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [newEnquiriesCount, setNewEnquiriesCount] = useState(0);
-
-  useEffect(() => {
-    const loadCounts = () => {
-      void Promise.all([getEnquiries(), getBackInStockRequests()]).then(
-        ([enqs, bis]) => {
-          const openEnqs = enqs.filter((e) => e.status === 'New').length;
-          const openBis = bis.filter((b) => (b.status ?? 'New') === 'New').length;
-          setNewEnquiriesCount(openEnqs + openBis);
-        }
-      );
-    };
-    loadCounts();
-    window.addEventListener(STORE_UPDATED_EVENT, loadCounts);
-    window.addEventListener('storage', loadCounts);
-    return () => {
-      window.removeEventListener(STORE_UPDATED_EVENT, loadCounts);
-      window.removeEventListener('storage', loadCounts);
-    };
-  }, []);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -89,11 +50,84 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ pageTitle, children })
     return () => window.removeEventListener('keydown', onKey);
   }, [drawerOpen]);
 
-  const visibleModules = ADMIN_MODULES.filter(
-    (mod) =>
-      canAccessModule(adminUser, mod.key) &&
-      (mod.key !== 'settings' || adminUser?.role === 'owner')
-  );
+  const isAddingProduct =
+    location.pathname === '/admin/products' &&
+    new URLSearchParams(location.search).get('new') === '1';
+
+  const navItems: SidebarNavItem[] = [
+    {
+      key: 'dashboard',
+      label: 'Dashboard',
+      to: '/admin/dashboard',
+      icon: <LayoutDashboard className="w-4 h-4 shrink-0" />,
+      visible: canAccessModule(adminUser, 'dashboard'),
+      isActive: location.pathname === '/admin/dashboard',
+    },
+    {
+      key: 'add-product',
+      label: 'Add Product',
+      to: '/admin/products?new=1',
+      icon: <PlusCircle className="w-4 h-4 shrink-0" />,
+      visible: canEditModule(adminUser, 'products'),
+      isActive: isAddingProduct,
+    },
+    {
+      key: 'all-products',
+      label: 'All Products',
+      to: '/admin/products',
+      icon: <ShoppingBag className="w-4 h-4 shrink-0" />,
+      visible: canAccessModule(adminUser, 'products'),
+      isActive: location.pathname === '/admin/products' && !isAddingProduct,
+    },
+    {
+      key: 'offers',
+      label: 'Offers & Discounts',
+      to: '/admin/offers',
+      icon: <Tag className="w-4 h-4 shrink-0" />,
+      visible: canAccessModule(adminUser, 'offers'),
+      isActive: location.pathname === '/admin/offers',
+    },
+    {
+      key: 'orders',
+      label: 'Orders',
+      to: '/admin/orders',
+      icon: <Package className="w-4 h-4 shrink-0" />,
+      visible: canAccessModule(adminUser, 'orders'),
+      isActive: location.pathname === '/admin/orders',
+    },
+    {
+      key: 'customers',
+      label: 'Customers',
+      to: '/admin/customers',
+      icon: <Users className="w-4 h-4 shrink-0" />,
+      visible: canAccessModule(adminUser, 'customers'),
+      isActive: location.pathname === '/admin/customers',
+    },
+    {
+      key: 'payments',
+      label: 'Payments',
+      to: '/admin/payments',
+      icon: <CreditCard className="w-4 h-4 shrink-0" />,
+      visible: canAccessModule(adminUser, 'payments'),
+      isActive: location.pathname === '/admin/payments',
+    },
+    {
+      key: 'shipping',
+      label: 'Shipping & Print Labels',
+      to: '/admin/shipping',
+      icon: <Truck className="w-4 h-4 shrink-0" />,
+      visible: canAccessModule(adminUser, 'shipping'),
+      isActive: location.pathname === '/admin/shipping',
+    },
+    {
+      key: 'settings',
+      label: 'Settings',
+      to: '/admin/settings',
+      icon: <Settings className="w-4 h-4 shrink-0" />,
+      visible: adminUser?.role === 'owner' && canAccessModule(adminUser, 'settings'),
+      isActive: location.pathname === '/admin/settings',
+    },
+  ].filter((item) => item.visible);
 
   const handleLogout = async () => {
     await signOut();
@@ -101,22 +135,23 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ pageTitle, children })
     navigate('/admin/login');
   };
 
-  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition ${
-      isActive
-        ? 'bg-[var(--color-primary)] text-[var(--color-card)] font-semibold shadow-xs'
-        : 'text-[var(--color-card)]/85 hover:bg-[var(--color-card)]/10 hover:text-[var(--color-card)]'
-    }`;
-
   const renderNavContent = (onItemClick?: () => void) => (
     <div className="flex flex-col h-full bg-[var(--color-deep)] text-[var(--color-card)]">
       <div className="px-5 py-4 border-b border-[var(--color-card)]/15 flex items-center justify-between gap-2">
-        <div>
-          <p className="font-display text-2xl font-semibold tracking-wide text-[var(--color-card)] leading-none">
-            {settings?.brandName ?? 'Kids N Mom'}
-          </p>
+        <div className="min-w-0">
+          {settings?.logoUrl ? (
+            <img
+              src={settings.logoUrl}
+              alt={settings.brandName || 'Kids N Mom'}
+              className="h-7 w-auto object-contain max-w-[160px]"
+            />
+          ) : (
+            <p className="font-display text-2xl font-semibold tracking-wide text-[var(--color-card)] leading-none truncate">
+              {settings?.brandName ?? 'Kids N Mom'}
+            </p>
+          )}
           <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--color-primary)] mt-1 font-semibold">
-            Admin Demo · Phase 2
+            Kids N Mom Admin
           </p>
         </div>
         {onItemClick && (
@@ -135,22 +170,34 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ pageTitle, children })
         aria-label="Admin sidebar navigation"
         className="flex-1 overflow-y-auto px-3 py-4 space-y-1 no-scrollbar"
       >
-        {visibleModules.map((mod) => (
-          <NavLink
-            key={mod.key}
-            to={mod.path}
+        {navItems.map((item) => (
+          <Link
+            key={item.key}
+            to={item.to}
             onClick={onItemClick}
-            className={navLinkClass}
+            aria-current={item.isActive ? 'page' : undefined}
+            className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition ${
+              item.isActive
+                ? 'bg-[var(--color-primary)] text-[var(--color-card)] font-semibold shadow-xs'
+                : 'text-[var(--color-card)]/85 hover:bg-[var(--color-card)]/10 hover:text-[var(--color-card)]'
+            }`}
           >
-            {MODULE_ICONS[mod.key]}
-            <span className="flex-1">{mod.label}</span>
-            {mod.key === 'enquiries' && newEnquiriesCount > 0 && (
-              <span className="px-2 py-0.5 rounded-full bg-[var(--color-accent)] text-[var(--color-card)] text-[10px] font-bold">
-                {newEnquiriesCount}
-              </span>
-            )}
-          </NavLink>
+            {item.icon}
+            <span className="flex-1 truncate">{item.label}</span>
+          </Link>
         ))}
+
+        <button
+          type="button"
+          onClick={() => {
+            onItemClick?.();
+            void handleLogout();
+          }}
+          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[var(--color-card)]/85 hover:bg-[var(--color-accent)]/25 hover:text-[var(--color-card)] transition cursor-pointer mt-2"
+        >
+          <LogOut className="w-4 h-4 shrink-0" />
+          <span className="flex-1 text-left">Logout</span>
+        </button>
       </nav>
 
       <div className="p-4 border-t border-[var(--color-card)]/15 text-[11px] text-[var(--color-card)]/90 space-y-2">
@@ -161,8 +208,9 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ pageTitle, children })
           <span>Open Storefront</span>
           <ExternalLink className="w-3.5 h-3.5" />
         </Link>
-        <p className="leading-relaxed">
-          Changes save to shared localStorage services and reflect on the storefront immediately.
+        <p className="leading-relaxed opacity-85">
+          Sections, Collections, Inventory, Reviews, Content, Reports &amp; Enquiries live under
+          Settings.
         </p>
       </div>
     </div>
@@ -178,7 +226,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ pageTitle, children })
       {/* Mobile / Tablet Drawer */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-50 bg-[var(--color-deep)]/50 backdrop-blur-[2px] lg:hidden"
+          className="no-print fixed inset-0 z-50 bg-[var(--color-deep)]/50 backdrop-blur-[2px] lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Admin navigation drawer"
@@ -261,14 +309,14 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ pageTitle, children })
         </header>
 
         {/* Page Workspace */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 print:p-0">{children}</main>
       </div>
 
       {/* Toast Stack */}
       {toasts.length > 0 && (
         <div
           aria-live="polite"
-          className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm"
+          className="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm"
         >
           {toasts.map((toast) => (
             <div

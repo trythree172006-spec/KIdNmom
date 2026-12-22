@@ -24,7 +24,7 @@ export const NewsletterBar: React.FC = () => {
   };
 
   return (
-    <section className="py-10 sm:py-12 bg-[var(--color-bg)] border-t border-[var(--color-border)]">
+    <section className="py-10 sm:py-12 bg-[var(--color-soft)] border-t border-[var(--color-border)]">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
         <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--color-deep)]">
           Join the Kids N Mom Circle

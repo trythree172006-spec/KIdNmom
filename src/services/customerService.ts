@@ -7,7 +7,6 @@ import type {
   ProductSize,
 } from '@/types/store';
 import { apiDelete, apiGet, apiPatch, apiPost, apiPut, setCsrfToken } from '@/api/client';
-import { DEFAULT_ORDERS } from '@/data/orders';
 import {
   asyncResult,
   emitStoreUpdate,
@@ -67,10 +66,6 @@ function readDemoAccounts(): StoredDemoAccount[] {
     ];
   }
   return normalized;
-}
-
-function writeDemoAccounts(accounts: StoredDemoAccount[]): void {
-  writeStore(ACCOUNTS_KEY, accounts);
 }
 
 export async function getRecentlyViewed(): Promise<string[]> {
@@ -306,95 +301,32 @@ export interface CustomerSummary {
   active: boolean;
   orderCount: number;
   totalSpent: number;
+  primaryAddress?: string;
   addresses: AddressFields[];
   orders: Order[];
   createdAt: string;
+  lastLoginAt?: string | null;
 }
 
-export async function getAllCustomerSummaries(): Promise<CustomerSummary[]> {
-  const registered = readDemoAccounts().map((a) => a.profile);
-  const orders = readStore<Order[]>(STORE_KEYS.orders, DEFAULT_ORDERS);
-
-  const byKey = new Map<string, CustomerSummary>();
-
-  for (const reg of registered) {
-    const key = reg.email.trim().toLowerCase();
-    byKey.set(key, {
-      id: reg.id,
-      name: reg.name,
-      email: reg.email,
-      mobile: reg.mobile,
-      isRegistered: true,
-      active: reg.active !== false,
-      orderCount: 0,
-      totalSpent: 0,
-      addresses: reg.addresses,
-      orders: [],
-      createdAt: reg.createdAt,
-    });
-  }
-
-  for (const ord of orders) {
-    const key = ord.customer.email.trim().toLowerCase();
-    const existing = byKey.get(key);
-    const isCountableRevenue = ord.status !== 'Cancelled' && ord.status !== 'Refunded';
-    if (existing) {
-      existing.orders.push(ord);
-      existing.orderCount += 1;
-      if (isCountableRevenue) existing.totalSpent += ord.total;
-      if (
-        !existing.addresses.some(
-          (a) => a.formatted === ord.shippingAddress.formatted
-        )
-      ) {
-        existing.addresses.push(ord.shippingAddress);
-      }
-    } else {
-      byKey.set(key, {
-        id: ord.customerId || `guest-${key}`,
-        name: ord.customer.name,
-        email: ord.customer.email,
-        mobile: ord.customer.mobile,
-        isRegistered: false,
-        active: true,
-        orderCount: 1,
-        totalSpent: isCountableRevenue ? ord.total : 0,
-        addresses: [ord.shippingAddress],
-        orders: [ord],
-        createdAt: ord.createdAt,
-      });
-    }
-  }
-
-  return asyncResult(
-    Array.from(byKey.values()).sort((a, b) => b.totalSpent - a.totalSpent)
-  );
+export async function getAllCustomerSummaries(filters?: {
+  search?: string;
+  type?: 'all' | 'registered' | 'guest';
+}): Promise<CustomerSummary[]> {
+  const params = new URLSearchParams();
+  if (filters?.search?.trim()) params.set('search', filters.search.trim());
+  if (filters?.type && filters.type !== 'all') params.set('type', filters.type);
+  const qs = params.toString() ? `?${params.toString()}` : '';
+  const res = await apiGet<{ customers: CustomerSummary[] }>(`/admin/customers${qs}`);
+  return res.customers;
 }
 
 export async function toggleCustomerActive(customerId: string): Promise<CustomerProfile> {
-  const accounts = readDemoAccounts();
-  const idx = accounts.findIndex((a) => a.profile.id === customerId);
-  if (idx === -1) {
-    throw new Error('Only registered customer accounts can be activated or deactivated.');
-  }
-  const current = accounts[idx];
-  const nextActive = current.profile.active === false;
-  const updatedProfile: CustomerProfile = { ...current.profile, active: nextActive };
-  const nextAccounts = [...accounts];
-  nextAccounts[idx] = { ...current, profile: updatedProfile };
-  writeDemoAccounts(nextAccounts);
-
-  const activeSession = readStore<CustomerProfile | null>(STORE_KEYS.customer, null);
-  if (activeSession && activeSession.id === customerId) {
-    if (!nextActive && typeof window !== 'undefined') {
-      window.localStorage.removeItem(STORE_KEYS.customer);
-      emitStoreUpdate(STORE_KEYS.customer);
-    } else if (nextActive) {
-      writeStore(STORE_KEYS.customer, updatedProfile);
-    }
-  }
-
-  return asyncResult(updatedProfile);
+  const res = await apiPatch<{ customer: CustomerProfile }>(
+    `/admin/customers/${encodeURIComponent(customerId)}/status`,
+    {}
+  );
+  emitStoreUpdate(STORE_KEYS.customer);
+  return res.customer;
 }
 
 export async function resetDemoData(): Promise<void> {

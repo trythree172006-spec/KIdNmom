@@ -43,19 +43,56 @@ if (!is_array($payload) || empty($payload['categories']) || empty($payload['prod
 }
 
 $pdo = Database::pdo();
+$secCount = 0;
 $catCount = 0;
 $prodCount = 0;
 $varCount = 0;
 $revCount = 0;
 
-Database::transaction(function (\PDO $db) use ($payload, &$catCount, &$prodCount, &$varCount, &$revCount): void {
+Database::transaction(function (\PDO $db) use ($payload, &$secCount, &$catCount, &$prodCount, &$varCount, &$revCount): void {
+    $secIdMap = [];
     $catIdMap = [];
 
-    // 1. Categories & Subcategories
-    $catUpsert = $db->prepare(
-        'INSERT INTO categories (public_id, name, slug, tagline, description, tile_image, banner_image, display_order, enabled)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    // 0. Sections
+    $secUpsert = $db->prepare(
+        'INSERT INTO sections (public_id, name, slug, description, image, banner, display_order, enabled)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
          ON DUPLICATE KEY UPDATE
+           name = VALUES(name),
+           description = VALUES(description),
+           image = VALUES(image),
+           banner = VALUES(banner),
+           display_order = VALUES(display_order),
+           enabled = VALUES(enabled)'
+    );
+    $secLookup = $db->prepare('SELECT id FROM sections WHERE slug = ? OR public_id = ? LIMIT 1');
+
+    foreach (($payload['sections'] ?? []) as $sec) {
+        $secSlug = strtolower((string) $sec['slug']);
+        $secPubId = (string) ($sec['id'] ?? ('sec-' . $secSlug));
+        $secUpsert->execute([
+            $secPubId,
+            (string) $sec['name'],
+            $secSlug,
+            (string) ($sec['description'] ?? ''),
+            (string) ($sec['image'] ?? ''),
+            (string) ($sec['banner'] ?? ''),
+            (int) ($sec['displayOrder'] ?? 1),
+            array_key_exists('enabled', $sec) ? (!empty($sec['enabled']) ? 1 : 0) : 1,
+        ]);
+        $secLookup->execute([$secSlug, $secPubId]);
+        $secDbId = (int) $secLookup->fetchColumn();
+        $secIdMap[$secSlug] = $secDbId;
+        $secIdMap[$secPubId] = $secDbId;
+        $secCount++;
+    }
+
+    // 1. Categories (Collections) & Subcategories
+    $catUpsert = $db->prepare(
+        'INSERT INTO categories (public_id, section_id, name, slug, tagline, description, tile_image, banner_image, display_order, enabled)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE
+           section_id = VALUES(section_id),
            name = VALUES(name),
            tagline = VALUES(tagline),
            description = VALUES(description),
@@ -69,8 +106,17 @@ Database::transaction(function (\PDO $db) use ($payload, &$catCount, &$prodCount
     $subIns = $db->prepare('INSERT INTO subcategories (category_id, name, slug, display_order) VALUES (?, ?, ?, ?)');
 
     foreach ($payload['categories'] as $cat) {
+        $secKey = strtolower((string) ($cat['sectionSlug'] ?? $cat['sectionId'] ?? ''));
+        $sectionDbId = $secKey !== '' ? ($secIdMap[$secKey] ?? null) : null;
+        if ($sectionDbId === null && $secKey !== '') {
+            $secLookup->execute([$secKey, $secKey]);
+            $found = $secLookup->fetchColumn();
+            $sectionDbId = $found !== false ? (int) $found : null;
+        }
+
         $catUpsert->execute([
             (string) $cat['id'],
+            $sectionDbId,
             (string) $cat['name'],
             strtolower((string) $cat['slug']),
             (string) ($cat['tagline'] ?? ''),
@@ -99,12 +145,13 @@ Database::transaction(function (\PDO $db) use ($payload, &$catCount, &$prodCount
     // 2. Products, Colours, Images, Variants & Seeded Reviews
     $prodUpsert = $db->prepare(
         'INSERT INTO products (
-            public_id, slug, sku, name, short_tagline, description, category_id, subcategory,
+            public_id, slug, sku, product_code, name, short_tagline, description, category_id, subcategory,
             original_price, selling_price, discount_percent, fabric, fit_type, care_instructions,
             specifications_json, size_chart_json, size_chart_image, size_labels_json,
             popularity_score, is_new_arrival, is_best_seller, is_featured, is_trending, enabled
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
+            product_code = VALUES(product_code),
             name = VALUES(name),
             short_tagline = VALUES(short_tagline),
             description = VALUES(description),
@@ -141,10 +188,15 @@ Database::transaction(function (\PDO $db) use ($payload, &$catCount, &$prodCount
         }
         $disc = $orig > 0 ? (int) max(0, min(99, round((($orig - $sell) / $orig) * 100))) : 0;
 
+        $productCode = isset($p['productCode']) && trim((string) $p['productCode']) !== ''
+            ? Validator::cleanString($p['productCode'], 40)
+            : null;
+
         $prodUpsert->execute([
             (string) $p['id'],
             strtolower((string) $p['slug']),
             strtoupper((string) $p['sku']),
+            $productCode,
             (string) $p['name'],
             (string) ($p['shortTagline'] ?? ''),
             (string) ($p['description'] ?? ''),
@@ -244,4 +296,4 @@ Database::transaction(function (\PDO $db) use ($payload, &$catCount, &$prodCount
     }
 });
 
-fwrite(STDOUT, "[OK] Imported {$catCount} categories, {$prodCount} products, {$varCount} variants, {$revCount} reviews.\n");
+fwrite(STDOUT, "[OK] Imported {$secCount} sections, {$catCount} collections, {$prodCount} products, {$varCount} variants, {$revCount} reviews.\n");

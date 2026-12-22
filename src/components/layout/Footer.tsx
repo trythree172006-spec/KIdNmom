@@ -2,16 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useStore } from '@/context/StoreContext';
-import { getCategories, STORE_UPDATED_EVENT } from '@/services';
-import type { Category } from '@/types/store';
+import { getSections, STORE_UPDATED_EVENT } from '@/services';
+import type { Section } from '@/types/store';
 
 export const Footer: React.FC = () => {
   const { settings } = useStore();
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [sections, setSections] = useState<Section[]>([]);
 
   useEffect(() => {
     const load = () => {
-      void getCategories(false).then(setCategories);
+      void getSections(false).then(setSections);
     };
     load();
     window.addEventListener(STORE_UPDATED_EVENT, load);
@@ -29,22 +29,22 @@ export const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-2.5 text-sm text-[var(--color-card)]/95">
               <li>
-                <Link to="/about" className="hover:text-[var(--color-primary)] transition">
+                <Link to="/about" className="hover:text-[var(--color-soft)] hover:underline underline-offset-2 transition">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[var(--color-primary)] transition">
+                <Link to="/contact" className="hover:text-[var(--color-soft)] hover:underline underline-offset-2 transition">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link to="/faq" className="hover:text-[var(--color-primary)] transition">
+                <Link to="/faq" className="hover:text-[var(--color-soft)] hover:underline underline-offset-2 transition">
                   Frequently Asked Questions
                 </Link>
               </li>
               <li>
-                <Link to="/track-order" className="hover:text-[var(--color-primary)] transition">
+                <Link to="/track-order" className="hover:text-[var(--color-soft)] hover:underline underline-offset-2 transition">
                   Track Order
                 </Link>
               </li>
@@ -58,32 +58,32 @@ export const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-2.5 text-sm text-[var(--color-card)]/95">
               <li>
-                <Link to="/policies/privacy" className="hover:text-[var(--color-primary)] transition">
+                <Link to="/policies/privacy" className="hover:text-[var(--color-soft)] hover:underline underline-offset-2 transition">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link to="/policies/return-refund" className="hover:text-[var(--color-primary)] transition">
+                <Link to="/policies/return-refund" className="hover:text-[var(--color-soft)] hover:underline underline-offset-2 transition">
                   Return &amp; Refund Policy
                 </Link>
               </li>
               <li>
-                <Link to="/policies/exchange" className="hover:text-[var(--color-primary)] transition">
+                <Link to="/policies/exchange" className="hover:text-[var(--color-soft)] hover:underline underline-offset-2 transition">
                   Exchange Policy
                 </Link>
               </li>
               <li>
-                <Link to="/policies/shipping" className="hover:text-[var(--color-primary)] transition">
+                <Link to="/policies/shipping" className="hover:text-[var(--color-soft)] hover:underline underline-offset-2 transition">
                   Shipping Policy
                 </Link>
               </li>
               <li>
-                <Link to="/policies/cancellation" className="hover:text-[var(--color-primary)] transition">
+                <Link to="/policies/cancellation" className="hover:text-[var(--color-soft)] hover:underline underline-offset-2 transition">
                   Cancellation Policy
                 </Link>
               </li>
               <li>
-                <Link to="/policies/terms" className="hover:text-[var(--color-primary)] transition">
+                <Link to="/policies/terms" className="hover:text-[var(--color-soft)] hover:underline underline-offset-2 transition">
                   Terms &amp; Conditions
                 </Link>
               </li>
@@ -97,22 +97,22 @@ export const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-2.5 text-sm text-[var(--color-card)]/95">
               <li>
-                <Link to="/shop?tag=bestseller" className="hover:text-[var(--color-primary)] transition">
+                <Link to="/shop?tag=bestseller" className="hover:text-[var(--color-soft)] hover:underline underline-offset-2 transition">
                   Best Seller
                 </Link>
               </li>
               <li>
-                <Link to="/shop?inStock=1" className="hover:text-[var(--color-primary)] transition">
+                <Link to="/shop?inStock=1" className="hover:text-[var(--color-soft)] hover:underline underline-offset-2 transition">
                   All In Stock
                 </Link>
               </li>
-              {categories.slice(0, 4).map((cat) => (
-                <li key={cat.id}>
+              {sections.map((sec) => (
+                <li key={sec.id}>
                   <Link
-                    to={`/collections/${cat.slug}`}
-                    className="hover:text-[var(--color-primary)] transition"
+                    to={`/section/${sec.slug}`}
+                    className="hover:text-[var(--color-soft)] hover:underline underline-offset-2 transition"
                   >
-                    {cat.name}
+                    {sec.name}
                   </Link>
                 </li>
               ))}
@@ -126,17 +126,17 @@ export const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-3 text-sm text-[var(--color-card)]/95">
               <li className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-primary)]" />
+                <Phone className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-gold)]" />
                 <span>{settings?.contactPhone ?? '+91 00000 00000'}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-primary)]" />
+                <Mail className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-gold)]" />
                 <span className="break-all">
                   {settings?.contactEmail ?? 'care@kidsnmom-demo.example'}
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-primary)]" />
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-gold)]" />
                 <span>{settings?.address}</span>
               </li>
             </ul>

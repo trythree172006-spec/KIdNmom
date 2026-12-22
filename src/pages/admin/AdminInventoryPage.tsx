@@ -45,15 +45,39 @@ export const AdminInventoryPage: React.FC = () => {
   const [stockFilter, setStockFilter] = useState<StockFilter>('all');
   const [draftStocks, setDraftStocks] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
-    const [prods, cats] = await Promise.all([
-      getInventoryProducts(),
-      getCategories(true),
-    ]);
-    setProducts(prods);
-    setCategories(cats);
-    setLoading(false);
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const [prodsRes, catsRes] = await Promise.allSettled([
+        getInventoryProducts(),
+        getCategories(true),
+      ]);
+      const errors: string[] = [];
+      if (prodsRes.status === 'fulfilled') {
+        setProducts(prodsRes.value);
+      } else {
+        setProducts([]);
+        errors.push(
+          `Inventory: ${prodsRes.reason instanceof Error ? prodsRes.reason.message : 'Failed to load inventory.'}`
+        );
+      }
+      if (catsRes.status === 'fulfilled') {
+        setCategories(catsRes.value);
+      } else {
+        setCategories([]);
+        errors.push(
+          `Collections: ${catsRes.reason instanceof Error ? catsRes.reason.message : 'Failed to load collections.'}`
+        );
+      }
+      if (errors.length > 0) {
+        setLoadError(errors.join(' | '));
+      }
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -202,6 +226,25 @@ export const AdminInventoryPage: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Error Banner */}
+      {loadError && (
+        <div
+          role="alert"
+          className="rounded-2xl border border-[var(--color-accent)] bg-[var(--color-accent-soft)] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <p className="text-xs sm:text-sm font-semibold text-[var(--color-accent)]">
+            {loadError}
+          </p>
+          <button
+            type="button"
+            onClick={() => void loadData()}
+            className="self-start sm:self-auto px-4 py-1.5 rounded-full bg-[var(--color-card)] border border-[var(--color-accent)] text-xs font-semibold text-[var(--color-accent)] hover:opacity-90 cursor-pointer shrink-0"
+          >
+            Retry
+          </button>
+        </div>
+      )}
 
       {/* Summary Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">

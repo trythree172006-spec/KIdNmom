@@ -10,7 +10,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
   if (testimonials.length === 0) return null;
 
   return (
-    <section className="py-10 sm:py-14">
+    <section className="py-10 sm:py-14 bg-[var(--color-soft)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-xl mx-auto mb-8">
           <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--color-deep-muted)] mb-1">
@@ -28,7 +28,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
               className="rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)] p-6 flex flex-col justify-between gap-4 shadow-xs"
             >
               <div>
-                <div className="flex items-center gap-1 text-[var(--color-primary)] mb-3" aria-label={`${item.rating} out of 5 stars`}>
+                <div className="flex items-center gap-1 text-[var(--color-gold)] mb-3" aria-label={`${item.rating} out of 5 stars`}>
                   {Array.from({ length: item.rating }).map((_, idx) => (
                     <Star key={idx} className="w-4 h-4 fill-current" />
                   ))}

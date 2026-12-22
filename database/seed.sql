@@ -65,7 +65,8 @@ INSERT INTO settings (
   cod_enabled, online_payments_enabled, payment_methods_json,
   store_available, maintenance_mode, maintenance_message,
   seo_title, seo_description, social_links_json, footer_note,
-  announcements_json, theme_colors_json
+  announcements_json, theme_colors_json,
+  low_stock_message_threshold, free_shipping_label, tax_note, intro_enabled
 )
 VALUES (
   1,
@@ -101,7 +102,11 @@ VALUES (
     JSON_OBJECT('id', 'ann-1', 'text', 'Free Shipping above ₹1,499 | Cash on Delivery Available', 'link', '/shop'),
     JSON_OBJECT('id', 'ann-2', 'text', 'Buy 2 & Get 10% Off | Buy 3 & Get 15% Off — Applied Automatically in Bag', 'link', '/collections/sale')
   ),
-  JSON_OBJECT('bg', '#F2F2F4', 'primary', '#B39180', 'deep', '#5E4538', 'accent', '#B0413E', 'card', '#FFFFFF')
+  JSON_OBJECT('bg', '#FAF7F5', 'primary', '#D81B60', 'deep', '#2B2D42', 'accent', '#B3144F', 'card', '#FFFFFF', 'soft', '#F3E8EE', 'gold', '#F4B400'),
+  10,
+  'All India Free Shipping',
+  'Taxes included.',
+  1
 )
 ON DUPLICATE KEY UPDATE id = id;
 
@@ -144,3 +149,28 @@ VALUES
   ('exchange-policy', 'Exchange Policy', JSON_ARRAY(JSON_OBJECT('heading', 'Size & Product Exchanges', 'body', 'Publish exchange terms here.')), CURRENT_DATE()),
   ('cancellation-policy', 'Cancellation Policy', JSON_ARRAY(JSON_OBJECT('heading', 'Order Cancellations', 'body', 'Orders can be cancelled before dispatch.')), CURRENT_DATE())
 ON DUPLICATE KEY UPDATE title = VALUES(title);
+
+-- 7. Default Storefront Sections (idempotent, ordered 1..4 — never overwrites admin edits)
+INSERT IGNORE INTO sections (public_id, name, slug, description, image, banner, display_order, enabled)
+VALUES
+  ('sec-newborn-baby-clothes', 'Newborn Baby Clothes', 'newborn-baby-clothes', 'Cloud-soft organic muslin rompers, jhablas, and gentle essentials for newborns and infants.', '/placeholders/tiles/tile-baby.svg', '/placeholders/banners/cat-baby.svg', 1, 1),
+  ('sec-kids-clothing', 'Kids'' Clothing (Boys & Girls)', 'kids-clothing', 'Play-ready cotton dresses, linen shirts, co-ords, and breathable festive wear for boys and girls.', '/placeholders/tiles/tile-girls.svg', '/placeholders/banners/cat-girls.svg', 2, 1),
+  ('sec-maternity-wear', 'Maternity Wear (Pregnancy Clothing)', 'maternity-wear', 'Breathable, nursing-friendly silhouettes crafted for every trimester and postpartum comfort.', '/placeholders/tiles/tile-maternity.svg', '/placeholders/banners/cat-maternity.svg', 3, 1),
+  ('sec-ladies-clothing', 'Ladies'' Clothing (Women''s Wear)', 'ladies-clothing', 'Effortless everyday silhouettes, lounge coordinates, and coordinated Mom & Me styles.', '/placeholders/tiles/tile-twinning.svg', '/placeholders/banners/cat-twinning.svg', 4, 1);
+
+-- 8. Default "All ..." Collections (idempotent, one per default section)
+INSERT IGNORE INTO categories (public_id, section_id, name, slug, tagline, description, tile_image, banner_image, display_order, enabled)
+SELECT 'cat-all-newborn-baby-clothes', s.id, 'All Newborn Baby Clothes', 'all-newborn-baby-clothes', 'Every newborn essential in one collection', 'All products in Newborn Baby Clothes.', '/placeholders/tiles/tile-baby.svg', '/placeholders/banners/cat-baby.svg', 0, 1
+FROM sections s WHERE s.slug = 'newborn-baby-clothes';
+
+INSERT IGNORE INTO categories (public_id, section_id, name, slug, tagline, description, tile_image, banner_image, display_order, enabled)
+SELECT 'cat-all-kids-clothing', s.id, 'All Kids'' Clothing', 'all-kids-clothing', 'Every kids style for boys and girls', 'All products in Kids'' Clothing (Boys & Girls).', '/placeholders/tiles/tile-girls.svg', '/placeholders/banners/cat-girls.svg', 0, 1
+FROM sections s WHERE s.slug = 'kids-clothing';
+
+INSERT IGNORE INTO categories (public_id, section_id, name, slug, tagline, description, tile_image, banner_image, display_order, enabled)
+SELECT 'cat-all-maternity-wear', s.id, 'All Maternity Wear', 'all-maternity-wear', 'Every pregnancy and nursing silhouette', 'All products in Maternity Wear (Pregnancy Clothing).', '/placeholders/tiles/tile-maternity.svg', '/placeholders/banners/cat-maternity.svg', 0, 1
+FROM sections s WHERE s.slug = 'maternity-wear';
+
+INSERT IGNORE INTO categories (public_id, section_id, name, slug, tagline, description, tile_image, banner_image, display_order, enabled)
+SELECT 'cat-all-ladies-clothing', s.id, 'All Ladies'' Clothing', 'all-ladies-clothing', 'Every women''s wear style in one collection', 'All products in Ladies'' Clothing (Women''s Wear).', '/placeholders/tiles/tile-twinning.svg', '/placeholders/banners/cat-twinning.svg', 0, 1
+FROM sections s WHERE s.slug = 'ladies-clothing';

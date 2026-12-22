@@ -31,6 +31,8 @@ export interface ThemeColors {
   deep: string;
   accent: string;
   card: string;
+  soft?: string;
+  gold?: string;
 }
 
 export interface AnnouncementItem {
@@ -79,13 +81,35 @@ export interface StoreSettings {
     pinterest?: string;
   };
   footerNote?: string;
+  lowStockMessageThreshold?: number;
+  freeShippingLabel?: string;
+  taxNote?: string;
+  introEnabled?: boolean;
   announcements: AnnouncementItem[];
   colors: ThemeColors;
   updatedAt: string;
 }
 
+export interface Section {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  image: string;
+  banner: string;
+  displayOrder: number;
+  enabled: boolean;
+  collectionCount?: number;
+  collections?: Category[];
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Category {
   id: string;
+  sectionId?: string | null;
+  sectionSlug?: string | null;
+  sectionName?: string | null;
   name: string;
   slug: string;
   tagline: string;
@@ -137,10 +161,17 @@ export interface Product {
   id: string;
   slug: string;
   sku: string;
+  productCode?: string | null;
+  totalStock?: number;
   name: string;
   shortTagline: string;
   description: string;
   categoryId: string;
+  categorySlug?: string | null;
+  categoryName?: string | null;
+  sectionId?: string | null;
+  sectionSlug?: string | null;
+  sectionName?: string | null;
   subcategory: string;
   originalPrice: number;
   sellingPrice: number;
@@ -424,6 +455,7 @@ export interface BackInStockRequest {
 }
 
 export interface ProductFilterParams {
+  sectionSlug?: string;
   categorySlug?: string;
   subcategory?: string;
   search?: string;

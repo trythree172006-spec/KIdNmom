@@ -97,7 +97,7 @@ export const AdminRoutes: React.FC = () => {
         <Route
           path="products"
           element={
-            <GuardedAdminScreen moduleKey="products" title="Products">
+            <GuardedAdminScreen moduleKey="products" title="All Products">
               <AdminProductsPage />
             </GuardedAdminScreen>
           }
@@ -124,7 +124,7 @@ export const AdminRoutes: React.FC = () => {
         <Route
           path="offers"
           element={
-            <GuardedAdminScreen moduleKey="offers" title="Offers">
+            <GuardedAdminScreen moduleKey="offers" title="Offers & Discounts">
               <AdminOffersPage />
             </GuardedAdminScreen>
           }
@@ -160,7 +160,7 @@ export const AdminRoutes: React.FC = () => {
         <Route
           path="shipping"
           element={
-            <GuardedAdminScreen moduleKey="shipping" title="Shipping">
+            <GuardedAdminScreen moduleKey="shipping" title="Shipping & Print Labels">
               <AdminShippingPage />
             </GuardedAdminScreen>
           }

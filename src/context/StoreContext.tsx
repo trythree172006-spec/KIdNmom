@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { ApiError } from '@/api/client';
+import { normalizeThemeColors } from '@/data/settings';
 import {
   addCartItem,
   addToWishlist,
@@ -102,13 +103,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setCustomer(loadedCustomer);
 
     // Sync CSS theme variables & favicon with StoreSettings
-    if (loadedSettings?.colors && typeof document !== 'undefined') {
+    if (loadedSettings && typeof document !== 'undefined') {
       const root = document.documentElement;
-      root.style.setProperty('--color-bg', loadedSettings.colors.bg);
-      root.style.setProperty('--color-primary', loadedSettings.colors.primary);
-      root.style.setProperty('--color-deep', loadedSettings.colors.deep);
-      root.style.setProperty('--color-accent', loadedSettings.colors.accent);
-      root.style.setProperty('--color-card', loadedSettings.colors.card);
+      const safeColors = normalizeThemeColors(loadedSettings.colors);
+      root.style.setProperty('--color-bg', safeColors.bg);
+      root.style.setProperty('--color-primary', safeColors.primary);
+      root.style.setProperty('--color-deep', safeColors.deep);
+      root.style.setProperty('--color-accent', safeColors.accent);
+      root.style.setProperty('--color-card', safeColors.card);
+      root.style.setProperty('--color-soft', safeColors.soft);
+      root.style.setProperty('--color-gold', safeColors.gold);
     }
     if (loadedSettings?.faviconUrl && typeof document !== 'undefined') {
       let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');

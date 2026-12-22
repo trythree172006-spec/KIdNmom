@@ -13,9 +13,10 @@ import {
 import { ConfirmDialog } from '@/components/admin/ConfirmDialog';
 import { useAdminAuth } from '@/context/AdminAuthContext';
 import { useStore } from '@/context/StoreContext';
-import { DEFAULT_STORE_SETTINGS } from '@/data/settings';
+import { DEFAULT_STORE_SETTINGS, normalizeThemeColors } from '@/data/settings';
 import {
   ADMIN_MODULES,
+  canAccessModule,
   createAdminStaffUser,
   exportDemoBackupJson,
   getActivityLogs,
@@ -29,6 +30,12 @@ import {
   updateAdminUserPermissions,
   updateSettings,
 } from '@/services';
+import { AdminCategoriesPage } from './AdminCategoriesPage';
+import { AdminContentPage } from './AdminContentPage';
+import { AdminEnquiriesPage } from './AdminEnquiriesPage';
+import { AdminInventoryPage } from './AdminInventoryPage';
+import { AdminReportsPage } from './AdminReportsPage';
+import { AdminReviewsPage } from './AdminReviewsPage';
 import type {
   ActivityLogEntry,
   AdminModuleKey,
@@ -40,7 +47,19 @@ import { downloadCsv } from '@/utils/csvExport';
 import { compressUploadedImage } from '@/utils/imageUpload';
 import { usePageMeta } from '@/utils/usePageMeta';
 
-type SettingsTab = 'brand' | 'business' | 'store-payments' | 'staff' | 'logs-demo';
+type SettingsTab =
+  | 'brand'
+  | 'business'
+  | 'store-payments'
+  | 'staff'
+  | 'logs-demo'
+  | 'sections'
+  | 'collections'
+  | 'inventory'
+  | 'reviews'
+  | 'content'
+  | 'reports'
+  | 'enquiries';
 
 export const AdminSettingsPage: React.FC = () => {
   usePageMeta('Admin — Settings', 'Brand theme, business info, maintenance mode, staff roles, and activity logs.');
@@ -70,19 +89,26 @@ export const AdminSettingsPage: React.FC = () => {
   const [pendingImportJson, setPendingImportJson] = useState<string | null>(null);
 
   const loadAll = useCallback(async () => {
-    const [st, admUsers, actLogs] = await Promise.all([
-      getSettings(),
-      getAdminUsers(),
-      getActivityLogs(300),
-    ]);
-    setForm(st);
-    setUsers(admUsers);
-    setLogs(actLogs);
-    setSelectedStaffId((prev) =>
-      prev && admUsers.some((u) => u.id === prev)
-        ? prev
-        : admUsers.find((u) => u.role === 'staff')?.id ?? admUsers[0]?.id ?? ''
-    );
+    try {
+      const [stRes, usersRes, logsRes] = await Promise.allSettled([
+        getSettings(),
+        getAdminUsers(),
+        getActivityLogs(300),
+      ]);
+      const st = stRes.status === 'fulfilled' ? stRes.value : DEFAULT_STORE_SETTINGS;
+      const admUsers = usersRes.status === 'fulfilled' ? usersRes.value : [];
+      const actLogs = logsRes.status === 'fulfilled' ? logsRes.value : [];
+      setForm({ ...st, colors: normalizeThemeColors(st.colors) });
+      setUsers(admUsers);
+      setLogs(actLogs);
+      setSelectedStaffId((prev) =>
+        prev && admUsers.some((u) => u.id === prev)
+          ? prev
+          : admUsers.find((u) => u.role === 'staff')?.id ?? admUsers[0]?.id ?? ''
+      );
+    } catch {
+      setForm(DEFAULT_STORE_SETTINGS);
+    }
   }, []);
 
   useEffect(() => {
@@ -112,6 +138,8 @@ export const AdminSettingsPage: React.FC = () => {
     return <p className="p-6 text-sm text-[var(--color-deep-muted)]">Loading settings…</p>;
   }
 
+  const themeColors = normalizeThemeColors(form.colors);
+
   const handleUploadAsset = async (
     field: 'logoUrl' | 'faviconUrl',
     file: File | undefined
@@ -130,25 +158,24 @@ export const AdminSettingsPage: React.FC = () => {
   };
 
   const handleSaveSettings = async (sectionLabel: string) => {
-    const pm = form.paymentMethods ?? {
-      upi: form.onlinePaymentsEnabled,
-      card: form.onlinePaymentsEnabled,
-      netBanking: form.onlinePaymentsEnabled,
-      cod: form.codEnabled,
-    };
-    await updateSettings({
-      ...form,
-      paymentMethods: pm,
-      onlinePaymentsEnabled: pm.upi || pm.card || pm.netBanking,
-      codEnabled: pm.cod,
-    });
-    await logAdminActivity({
-      module: 'settings',
-      action: `Updated ${sectionLabel}`,
-      itemChanged: form.brandName,
-    });
-    await refreshStore();
-    showToast(`${sectionLabel} saved and applied across storefront`, 'success');
+    try {
+      const pm = form.paymentMethods ?? {
+        upi: form.onlinePaymentsEnabled,
+        card: form.onlinePaymentsEnabled,
+        netBanking: form.onlinePaymentsEnabled,
+        cod: form.codEnabled,
+      };
+      await updateSettings({
+        ...form,
+        paymentMethods: pm,
+        onlinePaymentsEnabled: pm.upi || pm.card || pm.netBanking,
+        codEnabled: pm.cod,
+      });
+      await refreshStore();
+      showToast(`${sectionLabel} saved and applied across storefront`, 'success');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Unable to save settings.', 'error');
+    }
   };
 
   const handleResetColors = async () => {
@@ -309,29 +336,63 @@ export const AdminSettingsPage: React.FC = () => {
       </div>
 
       {/* Sub Tabs */}
-      <div className="flex flex-wrap gap-1.5 bg-[var(--color-card)] rounded-2xl border border-[var(--color-border)] p-2">
-        {(
-          [
-            { id: 'brand', label: 'Brand & Theme' },
-            { id: 'business', label: 'Business & Tax' },
-            { id: 'store-payments', label: 'Maintenance, SEO & Payments' },
-            { id: 'staff', label: 'Staff & Permissions' },
-            { id: 'logs-demo', label: 'Activity Log & Demo Tools' },
-          ] as Array<{ id: SettingsTab; label: string }>
-        ).map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTab(t.id)}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-              tab === t.id
-                ? 'bg-[var(--color-primary)] text-[var(--color-card)]'
-                : 'text-[var(--color-deep)] hover:bg-[var(--color-bg)]'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
+      <div className="space-y-2 bg-[var(--color-card)] rounded-2xl border border-[var(--color-border)] p-2">
+        <div className="flex flex-wrap gap-1.5">
+          {(
+            [
+              { id: 'brand', label: 'Brand & Theme' },
+              { id: 'business', label: 'Business & Tax' },
+              { id: 'store-payments', label: 'Maintenance, SEO & Payments' },
+              { id: 'staff', label: 'Staff & Permissions' },
+              { id: 'logs-demo', label: 'Activity Log & Demo Tools' },
+            ] as Array<{ id: SettingsTab; label: string }>
+          ).map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setTab(t.id)}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                tab === t.id
+                  ? 'bg-[var(--color-primary)] text-[var(--color-card)]'
+                  : 'text-[var(--color-deep)] hover:bg-[var(--color-bg)]'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--color-border)]">
+          <span className="px-2 text-[10px] font-bold uppercase tracking-wider text-[var(--color-deep-muted)]">
+            Store Modules:
+          </span>
+          {(
+            [
+              { id: 'sections', label: 'Sections', module: 'categories' as AdminModuleKey },
+              { id: 'collections', label: 'Collections', module: 'categories' as AdminModuleKey },
+              { id: 'inventory', label: 'Inventory', module: 'inventory' as AdminModuleKey },
+              { id: 'reviews', label: 'Reviews', module: 'reviews' as AdminModuleKey },
+              { id: 'content', label: 'Website Content', module: 'content' as AdminModuleKey },
+              { id: 'reports', label: 'Reports', module: 'reports' as AdminModuleKey },
+              { id: 'enquiries', label: 'Enquiries', module: 'enquiries' as AdminModuleKey },
+            ] as Array<{ id: SettingsTab; label: string; module: AdminModuleKey }>
+          )
+            .filter((t) => canAccessModule(adminUser, t.module))
+            .map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTab(t.id)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                  tab === t.id
+                    ? 'bg-[var(--color-deep)] text-[var(--color-card)]'
+                    : 'bg-[var(--color-bg)] text-[var(--color-deep)] hover:bg-[var(--color-primary-soft)]'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+        </div>
       </div>
 
       {/* TAB 1: BRAND & THEME VARIABLES */}
@@ -459,11 +520,11 @@ export const AdminSettingsPage: React.FC = () => {
               </div>
             </div>
 
-            {/* 5 Theme Colour Variables */}
+            {/* Theme Colour Variables */}
             <div className="space-y-3 pt-2 border-t border-[var(--color-border)]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider">
-                  5 Theme Variables
+                  Theme Variables
                 </span>
                 <button
                   type="button"
@@ -479,38 +540,41 @@ export const AdminSettingsPage: React.FC = () => {
                 {(
                   [
                     { key: 'bg', label: '--color-bg (Page Background)' },
-                    { key: 'primary', label: '--color-primary (Buttons & Bar)' },
-                    { key: 'deep', label: '--color-deep (Text & Footer)' },
-                    { key: 'accent', label: '--color-accent (Prices & Badges)' },
-                    { key: 'card', label: '--color-card (Cards & Modals)' },
+                    { key: 'primary', label: '--color-primary (Buttons & Highlights)' },
+                    { key: 'deep', label: '--color-deep (Text, Bar & Footer)' },
+                    { key: 'accent', label: '--color-accent (Prices & Alerts)' },
+                    { key: 'card', label: '--color-card (Cards & Header)' },
+                    { key: 'soft', label: '--color-soft (Banners & Alternate Sections)' },
+                    { key: 'gold', label: '--color-gold (Badges & Stars)' },
                   ] as const
-                ).map((item) => (
-                  <div
-                    key={item.key}
-                    className="flex items-center justify-between gap-3 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] p-2.5"
-                  >
-                    <label htmlFor={`clr-${item.key}`} className="font-medium">
-                      {item.label}
-                    </label>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-[11px] font-mono">
-                        {form.colors[item.key]}
-                      </span>
-                      <input
-                        id={`clr-${item.key}`}
-                        type="color"
-                        value={form.colors[item.key]}
-                        onChange={(e) =>
-                          setForm({
-                            ...form,
-                            colors: { ...form.colors, [item.key]: e.target.value },
-                          })
-                        }
-                        className="w-8 h-8 rounded-lg border border-[var(--color-border)] cursor-pointer"
-                      />
+                ).map((item) => {
+                  const currentVal = themeColors[item.key];
+                  return (
+                    <div
+                      key={item.key}
+                      className="flex items-center justify-between gap-3 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] p-2.5"
+                    >
+                      <label htmlFor={`clr-${item.key}`} className="font-medium">
+                        {item.label}
+                      </label>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="text-[11px] font-mono">{currentVal}</span>
+                        <input
+                          id={`clr-${item.key}`}
+                          type="color"
+                          value={currentVal}
+                          onChange={(e) =>
+                            setForm({
+                              ...form,
+                              colors: { ...themeColors, [item.key]: e.target.value },
+                            })
+                          }
+                          className="w-8 h-8 rounded-lg border border-[var(--color-border)] cursor-pointer"
+                        />
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -520,25 +584,34 @@ export const AdminSettingsPage: React.FC = () => {
             <h3 className="font-display text-2xl font-semibold">Live Theme Preview</h3>
             <div
               className="rounded-2xl overflow-hidden border border-[var(--color-border)]"
-              style={{ backgroundColor: form.colors.bg, color: form.colors.deep }}
+              style={{ backgroundColor: themeColors.bg, color: themeColors.deep }}
             >
               <div
                 className="px-4 py-2 text-center text-[11px] font-semibold"
-                style={{ backgroundColor: form.colors.primary, color: form.colors.deep }}
+                style={{ backgroundColor: themeColors.deep, color: themeColors.card }}
               >
                 Free Shipping Available · {form.brandName}
               </div>
-              <div className="p-4 space-y-3">
+              <div
+                className="px-4 py-2.5 text-center border-b border-[var(--color-border)] font-display text-lg font-semibold"
+                style={{ backgroundColor: themeColors.card, color: themeColors.deep }}
+              >
+                {form.brandName}
+              </div>
+              <div
+                className="p-4 space-y-3"
+                style={{ backgroundColor: themeColors.soft }}
+              >
                 <div
                   className="rounded-xl p-4 space-y-2"
-                  style={{ backgroundColor: form.colors.card }}
+                  style={{ backgroundColor: themeColors.card }}
                 >
                   <p className="font-display text-xl font-semibold">{form.brandName}</p>
                   <p className="text-xs opacity-80">{form.tagline}</p>
                   <div className="flex items-center gap-2 pt-1">
                     <span
                       className="text-base font-bold"
-                      style={{ color: form.colors.accent }}
+                      style={{ color: themeColors.accent }}
                     >
                       {form.currencySymbol}1,299
                     </span>
@@ -546,8 +619,11 @@ export const AdminSettingsPage: React.FC = () => {
                       {form.currencySymbol}1,699
                     </span>
                     <span
-                      className="px-2 py-0.5 rounded text-[10px] font-bold"
-                      style={{ backgroundColor: form.colors.accent, color: form.colors.card }}
+                      className="px-2 py-0.5 rounded-full text-[10px] font-bold"
+                      style={{
+                        backgroundColor: themeColors.gold,
+                        color: themeColors.deep,
+                      }}
                     >
                       24% OFF
                     </span>
@@ -555,7 +631,7 @@ export const AdminSettingsPage: React.FC = () => {
                   <button
                     type="button"
                     className="mt-2 px-5 py-2 rounded-full text-xs font-bold"
-                    style={{ backgroundColor: form.colors.primary, color: form.colors.card }}
+                    style={{ backgroundColor: themeColors.primary, color: themeColors.card }}
                   >
                     Shop Collection
                   </button>
@@ -563,7 +639,7 @@ export const AdminSettingsPage: React.FC = () => {
               </div>
               <div
                 className="px-4 py-2.5 text-[11px] text-center"
-                style={{ backgroundColor: form.colors.deep, color: form.colors.card }}
+                style={{ backgroundColor: themeColors.deep, color: themeColors.card }}
               >
                 Footer Preview · {form.brandName}
               </div>
@@ -753,6 +829,21 @@ export const AdminSettingsPage: React.FC = () => {
                   className="w-4 h-4 accent-[var(--color-accent)]"
                 />
               </label>
+
+              <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] cursor-pointer sm:col-span-2">
+                <div>
+                  <p className="font-bold">Show Logo Intro Animation</p>
+                  <p className="text-[var(--color-deep-muted)]">
+                    Plays once per browser session on the homepage (respects reduced motion)
+                  </p>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={form.introEnabled !== false}
+                  onChange={(e) => setForm({ ...form, introEnabled: e.target.checked })}
+                  className="w-4 h-4 accent-[var(--color-primary)]"
+                />
+              </label>
             </div>
 
             <div className="space-y-3 text-xs sm:text-sm">
@@ -783,6 +874,50 @@ export const AdminSettingsPage: React.FC = () => {
                     type="text"
                     value={form.seoDescription ?? ''}
                     onChange={(e) => setForm({ ...form, seoDescription: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)]"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-[var(--color-border)]">
+                <div>
+                  <label className="block text-xs font-semibold mb-1.5">
+                    Low-Stock Message Threshold
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={9999}
+                    value={form.lowStockMessageThreshold ?? 10}
+                    onChange={(e) =>
+                      setForm({
+                        ...form,
+                        lowStockMessageThreshold: Math.max(0, Math.floor(Number(e.target.value) || 0)),
+                      })
+                    }
+                    className="w-full px-3.5 py-2 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1.5">
+                    Free Shipping Label
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={160}
+                    value={form.freeShippingLabel ?? 'All India Free Shipping'}
+                    onChange={(e) => setForm({ ...form, freeShippingLabel: e.target.value })}
+                    placeholder="All India Free Shipping"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1.5">Tax Note</label>
+                  <input
+                    type="text"
+                    maxLength={160}
+                    value={form.taxNote ?? 'Taxes included.'}
+                    onChange={(e) => setForm({ ...form, taxNote: e.target.value })}
+                    placeholder="Taxes included."
                     className="w-full px-3.5 py-2 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)]"
                   />
                 </div>
@@ -1143,6 +1278,15 @@ export const AdminSettingsPage: React.FC = () => {
           </section>
         </div>
       )}
+
+      {/* Embedded Store Module Tabs (existing pages & routes untouched) */}
+      {tab === 'sections' && <AdminCategoriesPage initialTab="sections" />}
+      {tab === 'collections' && <AdminCategoriesPage initialTab="collections" />}
+      {tab === 'inventory' && <AdminInventoryPage />}
+      {tab === 'reviews' && <AdminReviewsPage />}
+      {tab === 'content' && <AdminContentPage />}
+      {tab === 'reports' && <AdminReportsPage />}
+      {tab === 'enquiries' && <AdminEnquiriesPage />}
 
       <ConfirmDialog
         open={resetConfirmOpen}

@@ -31,9 +31,13 @@ export const AdminReviewsPage: React.FC = () => {
   const [deleteTarget, setDeleteTarget] = useState<FlatReviewRow | null>(null);
 
   const loadData = useCallback(async () => {
-    const prods = await getProducts({ includeDisabled: true });
-    setProducts(prods);
-  }, []);
+    try {
+      const prods = await getProducts({ includeDisabled: true });
+      setProducts(prods);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Unable to load reviews.', 'error');
+    }
+  }, [showToast]);
 
   useEffect(() => {
     void loadData();
@@ -45,7 +49,7 @@ export const AdminReviewsPage: React.FC = () => {
   const allReviews: FlatReviewRow[] = useMemo(() => {
     const rows: FlatReviewRow[] = [];
     for (const p of products) {
-      for (const r of p.reviews) {
+      for (const r of p.reviews ?? []) {
         rows.push({ product: p, review: r });
       }
     }
@@ -210,7 +214,7 @@ export const AdminReviewsPage: React.FC = () => {
                     </td>
 
                     <td className="py-3 px-3 whitespace-nowrap">
-                      <div className="flex items-center gap-0.5 text-[var(--color-primary)]">
+                      <div className="flex items-center gap-0.5 text-[var(--color-gold)]">
                         {[1, 2, 3, 4, 5].map((s) => (
                           <Star
                             key={s}

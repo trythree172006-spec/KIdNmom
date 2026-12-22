@@ -2,21 +2,21 @@ import React, { useEffect, useState } from 'react';
 import { Heart, Menu, Search, ShoppingBag, User } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { useStore } from '@/context/StoreContext';
-import { getCategories, STORE_UPDATED_EVENT } from '@/services';
-import type { Category } from '@/types/store';
+import { getSections, STORE_UPDATED_EVENT } from '@/services';
+import type { Section } from '@/types/store';
 import { AnnouncementBar } from './AnnouncementBar';
 import { MobileNavDrawer } from './MobileNavDrawer';
 import { SearchOverlay } from './SearchOverlay';
 
 export const Header: React.FC = () => {
   const { settings, cartCount, wishlist, setIsCartOpen } = useStore();
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [sections, setSections] = useState<Section[]>([]);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
     const load = () => {
-      void getCategories(false).then(setCategories);
+      void getSections(false).then(setSections);
     };
     load();
     window.addEventListener(STORE_UPDATED_EVENT, load);
@@ -43,7 +43,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden p-2 -ml-1.5 rounded-full hover:bg-[var(--color-bg)] text-[var(--color-deep)] transition cursor-pointer"
+              className="lg:hidden p-2 -ml-1.5 rounded-full hover:bg-[var(--color-soft)] text-[var(--color-deep)] transition cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -51,7 +51,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Open search"
-              className="p-2 rounded-full hover:bg-[var(--color-bg)] text-[var(--color-deep)] transition cursor-pointer flex items-center gap-1.5"
+              className="p-2 rounded-full hover:bg-[var(--color-soft)] text-[var(--color-deep)] transition cursor-pointer flex items-center gap-1.5"
             >
               <Search className="w-5 h-5" />
               <span className="hidden md:inline text-xs font-medium text-[var(--color-deep-muted)]">
@@ -64,7 +64,7 @@ export const Header: React.FC = () => {
           <div className="flex justify-center">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 font-display text-2xl sm:text-3xl font-semibold tracking-wider text-[var(--color-deep)] whitespace-nowrap"
+              className="inline-flex items-center gap-2 font-display text-xl sm:text-3xl font-semibold tracking-wider text-[var(--color-deep)] whitespace-nowrap"
             >
               {settings?.logoUrl ? (
                 <img
@@ -83,11 +83,11 @@ export const Header: React.FC = () => {
             <Link
               to="/wishlist"
               aria-label="Wishlist"
-              className="relative p-2 rounded-full hover:bg-[var(--color-bg)] text-[var(--color-deep)] transition"
+              className="relative p-2 rounded-full hover:bg-[var(--color-soft)] text-[var(--color-deep)] transition"
             >
               <Heart className="w-5 h-5" />
               {wishlist.length > 0 && (
-                <span className="absolute top-1 right-0.5 min-w-4 h-4 px-1 rounded-full bg-[var(--color-primary)] text-[var(--color-deep)] text-[10px] font-bold flex items-center justify-center">
+                <span className="absolute top-1 right-0.5 min-w-4 h-4 px-1 rounded-full bg-[var(--color-primary)] text-[var(--color-card)] text-[10px] font-bold flex items-center justify-center">
                   {wishlist.length}
                 </span>
               )}
@@ -96,7 +96,7 @@ export const Header: React.FC = () => {
             <Link
               to="/account"
               aria-label="My Account"
-              className="hidden sm:inline-flex p-2 rounded-full hover:bg-[var(--color-bg)] text-[var(--color-deep)] transition"
+              className="hidden sm:inline-flex p-2 rounded-full hover:bg-[var(--color-soft)] text-[var(--color-deep)] transition"
             >
               <User className="w-5 h-5" />
             </Link>
@@ -105,7 +105,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label="Open shopping bag"
-              className="relative p-2 rounded-full hover:bg-[var(--color-bg)] text-[var(--color-deep)] transition cursor-pointer"
+              className="relative p-2 rounded-full hover:bg-[var(--color-soft)] text-[var(--color-deep)] transition cursor-pointer"
             >
               <ShoppingBag className="w-5 h-5" />
               {cartCount > 0 && (
@@ -117,27 +117,27 @@ export const Header: React.FC = () => {
           </div>
         </div>
 
-        {/* Category Menu Row (Desktop) */}
+        {/* Section Menu Row (Desktop) */}
         <nav
-          aria-label="Primary categories"
+          aria-label="Primary sections"
           className="hidden lg:block border-t border-[var(--color-border)] bg-[var(--color-card)]"
         >
           <div className="max-w-7xl mx-auto px-6 h-10 flex items-center justify-center gap-6 xl:gap-8 overflow-x-auto no-scrollbar">
-            <NavLink to="/collections/best-sellers" className={navLinkClass}>
-              Bestsellers
-            </NavLink>
+            {sections.map((sec) => (
+              <NavLink
+                key={sec.id}
+                to={`/section/${sec.slug}`}
+                className={navLinkClass}
+              >
+                {sec.name}
+              </NavLink>
+            ))}
             <NavLink to="/collections/new-arrivals" className={navLinkClass}>
               New Arrivals
             </NavLink>
-            {categories.map((cat) => (
-              <NavLink
-                key={cat.id}
-                to={`/collections/${cat.slug}`}
-                className={navLinkClass}
-              >
-                {cat.name}
-              </NavLink>
-            ))}
+            <NavLink to="/collections/best-sellers" className={navLinkClass}>
+              Bestsellers
+            </NavLink>
             <NavLink to="/collections/sale-and-offers" className={navLinkClass}>
               Sale &amp; Offers
             </NavLink>
@@ -152,7 +152,7 @@ export const Header: React.FC = () => {
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
         onOpenSearch={() => setSearchOpen(true)}
-        categories={categories}
+        sections={sections}
       />
 
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />

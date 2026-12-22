@@ -284,7 +284,10 @@ export const ShopPage: React.FC = () => {
     };
   }, [isSearchRoute, searchQuery, activeCategory, specialCollection, effectiveTag, banners]);
 
-  usePageMeta(pageMeta.title, pageMeta.tagline);
+  usePageMeta(
+    pageMeta.title,
+    activeCategory ? activeCategory.description || activeCategory.tagline : pageMeta.tagline
+  );
 
   const activeFilterCount = useMemo(() => {
     let count = 0;
@@ -410,24 +413,33 @@ export const ShopPage: React.FC = () => {
           items={
             isSearchRoute
               ? [{ label: 'Home', to: '/' }, { label: 'Search' }]
-              : [
-                  { label: 'Home', to: '/' },
-                  { label: 'Collections', to: '/shop' },
-                  { label: pageMeta.breadcrumbLabel },
-                ]
+              : activeCategory?.sectionSlug && activeCategory.sectionName
+                ? [
+                    { label: 'Home', to: '/' },
+                    {
+                      label: activeCategory.sectionName,
+                      to: `/section/${activeCategory.sectionSlug}`,
+                    },
+                    { label: activeCategory.name },
+                  ]
+                : [
+                    { label: 'Home', to: '/' },
+                    { label: 'Collections', to: '/shop' },
+                    { label: pageMeta.breadcrumbLabel },
+                  ]
           }
         />
       </div>
 
       {/* Collection Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 sm:mb-8">
-        <div className="relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] min-h-[170px] sm:min-h-[220px] flex items-center">
+        <div className="relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-soft)] min-h-[170px] sm:min-h-[220px] flex items-center">
           <img
             src={pageMeta.bannerImage}
             alt={pageMeta.title}
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-card)]/94 via-[var(--color-card)]/78 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-soft)]/94 via-[var(--color-soft)]/78 to-transparent" />
           <div className="relative z-10 p-6 sm:p-10 max-w-2xl">
             <h1 className="font-display italic text-3xl sm:text-5xl font-semibold text-[var(--color-deep)]">
               {pageMeta.title}

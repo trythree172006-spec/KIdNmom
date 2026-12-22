@@ -21,12 +21,13 @@ function handleAdminUploadRoute(): never
         'products' => 'products',
         'size-charts' => 'products',
         'categories' => 'categories',
+        'sections' => 'categories',
         'banners' => 'content',
         'branding' => 'settings',
     ];
 
     if (!isset($bucketModuleMap[$bucket])) {
-        throw new HttpException('INVALID_BUCKET', 'Upload bucket must be products, size-charts, categories, banners, or branding.', 422);
+        throw new HttpException('INVALID_BUCKET', 'Upload bucket must be products, size-charts, categories, sections, banners, or branding.', 422);
     }
 
     $moduleKey = $bucketModuleMap[$bucket];

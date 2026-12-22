@@ -109,9 +109,13 @@ require_once __DIR__ . '/routes/auth.php';
 require_once __DIR__ . '/routes/admin_auth.php';
 require_once __DIR__ . '/routes/uploads.php';
 require_once __DIR__ . '/routes/catalog.php';
+require_once __DIR__ . '/routes/dashboard.php';
+require_once __DIR__ . '/routes/settings.php';
 require_once __DIR__ . '/routes/cart_wishlist.php';
 require_once __DIR__ . '/routes/offers.php';
 require_once __DIR__ . '/routes/orders.php';
+require_once __DIR__ . '/routes/customers.php';
+require_once __DIR__ . '/routes/payments.php';
 
 date_default_timezone_set('UTC');
 
@@ -191,7 +195,12 @@ try {
         handleCustomerAuthRoutes($method, $subPath);
     }
 
-    // 3. Public Catalog endpoints (/api/v1/categories*, /api/v1/products*)
+    // 3. Public Catalog & Settings endpoints (/api/v1/sections*, /api/v1/categories*, /api/v1/products*, /api/v1/settings)
+    if ($route === '/sections' || str_starts_with($route, '/sections/')) {
+        $subPath = substr($route, 9);
+        handlePublicSectionRoutes($method, $subPath === '' ? '/' : $subPath);
+    }
+
     if ($route === '/categories' || str_starts_with($route, '/categories/')) {
         $subPath = substr($route, 11);
         handlePublicCategoryRoutes($method, $subPath === '' ? '/' : $subPath);
@@ -200,6 +209,10 @@ try {
     if ($route === '/products' || str_starts_with($route, '/products/')) {
         $subPath = substr($route, 9);
         handlePublicProductRoutes($method, $subPath === '' ? '/' : $subPath);
+    }
+
+    if ($route === '/settings') {
+        handlePublicSettingsRoutes($method);
     }
 
     // 3b. Cart, wishlist, saved addresses, public offers & shipping settings
@@ -244,6 +257,7 @@ try {
         $moduleMap = [
             'dashboard' => 'dashboard',
             'products' => 'products',
+            'sections' => 'categories',
             'categories' => 'categories',
             'inventory' => 'inventory',
             'offers' => 'offers',
@@ -287,6 +301,16 @@ try {
             Csrf::verify($session['csrfToken'] ?? null);
         }
 
+        if ($moduleSegment === 'dashboard') {
+            $subPath = substr($route, 16);
+            handleAdminDashboardRoutes($method, $subPath === '' ? '/' : $subPath, $admin);
+        }
+
+        if ($moduleSegment === 'sections') {
+            $subPath = substr($route, 15);
+            handleAdminSectionRoutes($method, $subPath === '' ? '/' : $subPath, $admin);
+        }
+
         if ($moduleSegment === 'categories') {
             $subPath = substr($route, 17);
             handleAdminCategoryRoutes($method, $subPath === '' ? '/' : $subPath, $admin);
@@ -327,6 +351,21 @@ try {
             handleAdminReturnRoutes($method, $subPath === '' ? '/' : $subPath, $admin);
         }
 
+        if ($moduleSegment === 'customers') {
+            $subPath = substr($route, 16);
+            handleAdminCustomerRoutes($method, $subPath === '' ? '/' : $subPath, $admin);
+        }
+
+        if ($moduleSegment === 'payments') {
+            $subPath = substr($route, 15);
+            handleAdminPaymentRoutes($method, $subPath === '' ? '/' : $subPath, $admin);
+        }
+
+        if ($moduleSegment === 'settings') {
+            $subPath = substr($route, 15);
+            handleAdminSettingsRoutes($method, $subPath === '' ? '/' : $subPath, $admin);
+        }
+
         // Live Settings Activity Logs read route (owner-only verified)
         if ($method === 'GET' && $route === '/admin/activity-logs') {
             $limit = max(1, min(200, (int) ($_GET['limit'] ?? 50)));
@@ -354,5 +393,8 @@ try {
     Response::error($e->errorCode, $e->getMessage(), $e->statusCode, $e->fields);
 } catch (\Throwable $e) {
     Response::logError('Unhandled API exception', $e);
+    if (Env::isLocalContext()) {
+        Response::writeLocalStderr('[KNM API] ' . get_class($e) . ': ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    }
     Response::error('SERVER_ERROR', $diagnoseThrowable($e), 500);
 }

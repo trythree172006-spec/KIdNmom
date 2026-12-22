@@ -538,3 +538,77 @@ export async function getDashboardMetrics(): Promise<DashboardMetrics> {
     recentLogs,
   };
 }
+
+export type LiveDashboardPeriod = 'daily' | 'weekly' | 'monthly';
+
+export interface LiveRevenueTriplet {
+  grossSales: number;
+  refunds: number;
+  netSales: number;
+}
+
+export interface LiveSalesSeriesPoint extends LiveRevenueTriplet {
+  key: string;
+  label: string;
+  orders: number;
+}
+
+export interface LiveRecentOrderRow {
+  id: string;
+  orderNumber: string;
+  customerName: string;
+  customerMobile: string;
+  paymentMethod: string;
+  paymentStatus: string;
+  status: string;
+  total: number;
+  createdAt: string;
+}
+
+export interface LiveLowStockRow {
+  productId: string;
+  productName: string;
+  sku: string;
+  lowVariantCount: number;
+  outOfStockVariantCount: number;
+  minVariantStock: number;
+}
+
+export interface LiveDashboardData {
+  period: LiveDashboardPeriod;
+  range: { from: string; to: string };
+  kpis: {
+    today: LiveRevenueTriplet;
+    week: LiveRevenueTriplet;
+    month: LiveRevenueTriplet;
+  };
+  summary: LiveRevenueTriplet & {
+    pendingCodAmount: number;
+    pendingCodOrders: number;
+    ordersInRange: number;
+  };
+  counts: {
+    totalOrders: number;
+    pendingOrders: number;
+    deliveredOrders: number;
+    cancelledOrders: number;
+    totalCustomers: number;
+    totalProducts: number;
+    lowStockProductsCount: number;
+  };
+  series: LiveSalesSeriesPoint[];
+  recentOrders: LiveRecentOrderRow[];
+  lowStockProducts: LiveLowStockRow[];
+}
+
+export async function getLiveDashboardData(params: {
+  period: LiveDashboardPeriod;
+  from?: string;
+  to?: string;
+}): Promise<LiveDashboardData> {
+  const qs = new URLSearchParams();
+  qs.set('period', params.period);
+  if (params.from) qs.set('from', params.from);
+  if (params.to) qs.set('to', params.to);
+  return apiGet<LiveDashboardData>(`/admin/dashboard?${qs.toString()}`);
+}

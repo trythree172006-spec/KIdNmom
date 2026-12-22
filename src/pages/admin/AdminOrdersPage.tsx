@@ -12,6 +12,7 @@ import {
   Truck,
   XCircle,
 } from 'lucide-react';
+import { ConfirmDialog } from '@/components/admin/ConfirmDialog';
 import { OrderPrintModal, type PrintDocType } from '@/components/admin/OrderPrintModal';
 import { useAdminAuth } from '@/context/AdminAuthContext';
 import { useStore } from '@/context/StoreContext';
@@ -63,6 +64,7 @@ export const AdminOrdersPage: React.FC = () => {
   const [orders, setOrders] = useState<Order[]>([]);
   const [returnOrders, setReturnOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [pageTab, setPageTab] = useState<OrdersPageTab>('orders');
 
   // Orders filters
@@ -77,6 +79,7 @@ export const AdminOrdersPage: React.FC = () => {
   const [reasonMode, setReasonMode] = useState<'reject' | 'cancel' | null>(null);
   const [reasonText, setReasonText] = useState('');
   const [reasonError, setReasonError] = useState<string | null>(null);
+  const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
   const [courierChoice, setCourierChoice] = useState(SIMULATED_SHIPROCKET_COURIERS[0]);
 
   // Print modal
@@ -91,15 +94,24 @@ export const AdminOrdersPage: React.FC = () => {
   const [refundInputs, setRefundInputs] = useState<Record<string, string>>({});
 
   const loadOrders = useCallback(async () => {
-    const [data, retData] = await Promise.all([getOrders(), getAdminReturns()]);
-    setOrders(data);
-    setReturnOrders(retData);
-    setLoading(false);
-    setSelectedOrderNumber((prev) =>
-      prev && data.some((o) => o.orderNumber === prev)
-        ? prev
-        : data[0]?.orderNumber ?? null
-    );
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const [data, retData] = await Promise.all([getOrders(), getAdminReturns()]);
+      setOrders(data);
+      setReturnOrders(retData);
+      setSelectedOrderNumber((prev) =>
+        prev && data.some((o) => o.orderNumber === prev)
+          ? prev
+          : data[0]?.orderNumber ?? null
+      );
+    } catch (err) {
+      setOrders([]);
+      setReturnOrders([]);
+      setLoadError(err instanceof Error ? err.message : 'Unable to load orders.');
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -168,6 +180,7 @@ export const AdminOrdersPage: React.FC = () => {
     setReasonMode(null);
     setReasonText('');
     setReasonError(null);
+    setConfirmCancelOpen(false);
   }, [selectedOrder?.orderNumber]);
 
   const handleStatusChange = async (
@@ -204,13 +217,20 @@ export const AdminOrdersPage: React.FC = () => {
     }
   };
 
-  const handleConfirmReasonAction = async (e: React.FormEvent) => {
+  const handleConfirmReasonAction = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedOrder || !reasonMode) return;
     if (reasonText.trim().length < 4) {
       setReasonError('Please enter a reason (at least 4 characters).');
       return;
     }
+    setReasonError(null);
+    setConfirmCancelOpen(true);
+  };
+
+  const handleExecuteConfirmedCancel = async () => {
+    if (!selectedOrder || !reasonMode) return;
+    setConfirmCancelOpen(false);
     await handleStatusChange(
       selectedOrder,
       'Cancelled',
@@ -431,6 +451,22 @@ export const AdminOrdersPage: React.FC = () => {
         </div>
       )}
 
+      {loadError && (
+        <div
+          role="alert"
+          className="no-print rounded-2xl border border-[var(--color-accent)] bg-[var(--color-accent-soft)] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <p className="text-xs sm:text-sm font-semibold text-[var(--color-accent)]">{loadError}</p>
+          <button
+            type="button"
+            onClick={() => void loadOrders()}
+            className="self-start sm:self-auto px-4 py-1.5 rounded-full bg-[var(--color-card)] border border-[var(--color-accent)] text-xs font-semibold text-[var(--color-accent)] cursor-pointer shrink-0"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
       {/* TAB 1: ORDERS & DISPATCH */}
       {pageTab === 'orders' && (
         <div className="no-print space-y-5">
@@ -511,10 +547,10 @@ export const AdminOrdersPage: React.FC = () => {
             )}
           </div>
 
-          {/* Orders Master Table + Detail Workspace */}
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-            {/* Left: Orders List */}
-            <div className="xl:col-span-5 bg-[var(--color-card)] rounded-2xl border border-[var(--color-border)] overflow-hidden">
+          {/* Orders Full-Width Table + Selected Order Detail */}
+          <div className="space-y-6">
+            {/* Full-Width Orders List */}
+            <div className="bg-[var(--color-card)] rounded-2xl border border-[var(--color-border)] overflow-hidden">
               {loading ? (
                 <p className="p-6 text-sm text-[var(--color-deep-muted)]">Loading orders…</p>
               ) : filteredOrders.length === 0 ? (
@@ -522,14 +558,18 @@ export const AdminOrdersPage: React.FC = () => {
                   No orders match your current filters.
                 </p>
               ) : (
-                <div className="overflow-x-auto max-h-[680px] overflow-y-auto">
-                  <table className="w-full min-w-[420px] text-left border-collapse text-xs">
+                <div className="overflow-x-auto max-h-[520px] overflow-y-auto">
+                  <table className="w-full min-w-[1040px] text-left border-collapse text-xs">
                     <thead>
                       <tr className="bg-[var(--color-bg)] border-b border-[var(--color-border)] text-[11px] uppercase tracking-wider text-[var(--color-deep-muted)]">
-                        <th className="py-2.5 px-3 font-semibold">Order</th>
-                        <th className="py-2.5 px-3 font-semibold">Customer</th>
-                        <th className="py-2.5 px-3 font-semibold">Status</th>
-                        <th className="py-2.5 px-3 text-right font-semibold">Total</th>
+                        <th className="py-3 px-3 font-semibold">Order ID</th>
+                        <th className="py-3 px-3 font-semibold">Customer</th>
+                        <th className="py-3 px-3 font-semibold">Date</th>
+                        <th className="py-3 px-3 font-semibold">Items</th>
+                        <th className="py-3 px-3 text-right font-semibold">Total</th>
+                        <th className="py-3 px-3 font-semibold">Payment</th>
+                        <th className="py-3 px-3 font-semibold">Order Status</th>
+                        <th className="py-3 px-3 text-right font-semibold">Action</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--color-border)]">
@@ -545,32 +585,78 @@ export const AdminOrdersPage: React.FC = () => {
                                 : 'hover:bg-[var(--color-bg)]/60'
                             }`}
                           >
-                            <td className="py-3 px-3 whitespace-nowrap">
-                              <p className="font-bold text-[var(--color-deep)]">
-                                {ord.orderNumber}
-                              </p>
-                              <p className="text-[11px] text-[var(--color-deep-muted)]">
-                                {new Date(ord.createdAt).toLocaleDateString('en-IN', {
-                                  day: 'numeric',
-                                  month: 'short',
-                                })}{' '}
-                                · {ord.paymentMethod}
-                              </p>
+                            <td className="py-3 px-3 whitespace-nowrap font-bold text-[var(--color-deep)]">
+                              {ord.orderNumber}
                             </td>
-                            <td className="py-3 px-3">
-                              <p className="font-medium text-[var(--color-deep)]">
+                            <td className="py-3 px-3 whitespace-nowrap">
+                              <p className="font-semibold text-[var(--color-deep)]">
                                 {ord.customer.name}
                               </p>
                               <p className="text-[11px] text-[var(--color-deep-muted)]">
                                 {ord.customer.mobile}
                               </p>
                             </td>
+                            <td className="py-3 px-3 whitespace-nowrap text-[var(--color-deep-muted)]">
+                              <p>
+                                {new Date(ord.createdAt).toLocaleDateString('en-IN', {
+                                  day: 'numeric',
+                                  month: 'short',
+                                  year: 'numeric',
+                                })}
+                              </p>
+                              <p className="text-[11px]">
+                                {new Date(ord.createdAt).toLocaleTimeString('en-IN', {
+                                  hour: '2-digit',
+                                  minute: '2-digit',
+                                })}
+                              </p>
+                            </td>
+                            <td className="py-3 px-3 min-w-[220px] max-w-[300px]">
+                              <ul className="space-y-0.5 text-[11px] text-[var(--color-deep-muted)]">
+                                {ord.items.slice(0, 3).map((item, idx) => (
+                                  <li key={`${item.variantSku}-${idx}`} className="truncate">
+                                    <span className="font-medium text-[var(--color-deep)]">
+                                      {item.name}
+                                    </span>{' '}
+                                    · {item.colour}, {SIZE_DISPLAY_LABELS[item.size] ?? item.size} ×{' '}
+                                    {item.quantity}
+                                  </li>
+                                ))}
+                                {ord.items.length > 3 && (
+                                  <li className="font-semibold text-[var(--color-deep)]">
+                                    +{ord.items.length - 3} more item(s)
+                                  </li>
+                                )}
+                              </ul>
+                            </td>
+                            <td className="py-3 px-3 text-right font-bold text-[var(--color-accent)] whitespace-nowrap">
+                              {currency}
+                              {ord.total.toLocaleString('en-IN')}
+                            </td>
+                            <td className="py-3 px-3 whitespace-nowrap">
+                              <p className="font-semibold text-[var(--color-deep)]">
+                                {ord.paymentMethod}
+                              </p>
+                              <span
+                                className={`inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                  ord.paymentStatus === 'Paid'
+                                    ? 'bg-[var(--color-primary-soft)] text-[var(--color-deep)]'
+                                    : ord.paymentStatus === 'Failed' ||
+                                      ord.paymentStatus === 'Refunded'
+                                    ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)]'
+                                    : 'bg-[var(--color-bg)] text-[var(--color-deep-muted)] border border-[var(--color-border)]'
+                                }`}
+                              >
+                                {ord.paymentStatus}
+                              </span>
+                            </td>
                             <td className="py-3 px-3 whitespace-nowrap">
                               <span
-                                className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                                   ord.status === 'Pending' ||
                                   ord.status === 'Cancelled' ||
-                                  ord.status === 'Refunded'
+                                  ord.status === 'Refunded' ||
+                                  ord.status === 'Returned'
                                     ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)]'
                                     : 'bg-[var(--color-bg)] text-[var(--color-deep)] border border-[var(--color-border)]'
                                 }`}
@@ -578,9 +664,21 @@ export const AdminOrdersPage: React.FC = () => {
                                 {ord.status}
                               </span>
                             </td>
-                            <td className="py-3 px-3 text-right font-bold text-[var(--color-accent)] whitespace-nowrap">
-                              {currency}
-                              {ord.total.toLocaleString('en-IN')}
+                            <td className="py-3 px-3 text-right whitespace-nowrap">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedOrderNumber(ord.orderNumber);
+                                }}
+                                className={`px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-[var(--color-primary)] text-[var(--color-card)]'
+                                    : 'border border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-deep)] hover:border-[var(--color-primary)]'
+                                }`}
+                              >
+                                {isSelected ? 'Selected' : 'Manage'}
+                              </button>
                             </td>
                           </tr>
                         );
@@ -591,8 +689,8 @@ export const AdminOrdersPage: React.FC = () => {
               )}
             </div>
 
-            {/* Right: Selected Order Detail */}
-            <div className="xl:col-span-7">
+            {/* Selected Order Detail */}
+            <div>
               {!selectedOrder ? (
                 <div className="bg-[var(--color-card)] rounded-2xl border border-[var(--color-border)] p-10 text-center text-sm text-[var(--color-deep-muted)]">
                   Select an order from the list to inspect details, print slips, and update dispatch.
@@ -667,8 +765,52 @@ export const AdminOrdersPage: React.FC = () => {
                           Order Processing Actions
                         </span>
                         <span className="text-[11px] text-[var(--color-deep-muted)]">
-                          Flow enforced — impossible jumps are blocked
+                          Flow enforced — invalid status jumps are blocked
                         </span>
+                      </div>
+
+                      {/* Linear Flow Indicator */}
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
+                        {(
+                          [
+                            'Pending',
+                            'Confirmed',
+                            'Processing',
+                            'Packed',
+                            'Shipped',
+                            'Out for Delivery',
+                            'Delivered',
+                          ] as OrderStatus[]
+                        ).map((step, idx, arr) => {
+                          const currentIdx = arr.indexOf(selectedOrder.status);
+                          const isCurrent = step === selectedOrder.status;
+                          const isPast = currentIdx !== -1 && idx < currentIdx;
+                          return (
+                            <React.Fragment key={step}>
+                              <span
+                                className={`px-2 py-0.5 rounded-full ${
+                                  isCurrent
+                                    ? 'bg-[var(--color-primary)] text-[var(--color-card)]'
+                                    : isPast
+                                    ? 'bg-[var(--color-primary-soft)] text-[var(--color-deep)]'
+                                    : 'bg-[var(--color-card)] text-[var(--color-deep-muted)] border border-[var(--color-border)]'
+                                }`}
+                              >
+                                {step}
+                              </span>
+                              {idx < arr.length - 1 && (
+                                <span className="text-[var(--color-deep-muted)]">→</span>
+                              )}
+                            </React.Fragment>
+                          );
+                        })}
+                        {(selectedOrder.status === 'Cancelled' ||
+                          selectedOrder.status === 'Returned' ||
+                          selectedOrder.status === 'Refunded') && (
+                          <span className="px-2 py-0.5 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
+                            {selectedOrder.status}
+                          </span>
+                        )}
                       </div>
 
                       {selectedOrder.status === 'Pending' ? (
@@ -679,7 +821,7 @@ export const AdminOrdersPage: React.FC = () => {
                               void handleStatusChange(
                                 selectedOrder,
                                 'Confirmed',
-                                'Order accepted by admin (Demo)'
+                                'Order accepted by admin'
                               )
                             }
                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--color-primary)] text-[var(--color-card)] text-xs font-bold hover:bg-[var(--color-primary-hover)] cursor-pointer"
@@ -707,17 +849,25 @@ export const AdminOrdersPage: React.FC = () => {
                       ) : (
                         <div className="flex flex-wrap items-center gap-2">
                           {allowedNext
-                            .filter((st) => st !== 'Cancelled' && st !== 'Returned' && st !== 'Refunded')
-                            .map((nextSt) => (
-                              <button
-                                key={nextSt}
-                                type="button"
-                                onClick={() => void handleStatusChange(selectedOrder, nextSt)}
-                                className="px-4 py-2 rounded-full bg-[var(--color-primary)] text-[var(--color-card)] text-xs font-bold hover:bg-[var(--color-primary-hover)] cursor-pointer"
-                              >
-                                Mark {nextSt}
-                              </button>
-                            ))}
+                            .filter((st) => st !== 'Cancelled')
+                            .map((nextSt) => {
+                              const isReturnOrRefund =
+                                nextSt === 'Returned' || nextSt === 'Refunded';
+                              return (
+                                <button
+                                  key={nextSt}
+                                  type="button"
+                                  onClick={() => void handleStatusChange(selectedOrder, nextSt)}
+                                  className={`px-4 py-2 rounded-full text-xs font-bold cursor-pointer ${
+                                    isReturnOrRefund
+                                      ? 'border border-[var(--color-deep)] bg-[var(--color-card)] text-[var(--color-deep)] hover:bg-[var(--color-primary-soft)]'
+                                      : 'bg-[var(--color-primary)] text-[var(--color-card)] hover:bg-[var(--color-primary-hover)]'
+                                  }`}
+                                >
+                                  Mark {nextSt}
+                                </button>
+                              );
+                            })}
 
                           {allowedNext.includes('Cancelled') && (
                             <button
@@ -736,7 +886,7 @@ export const AdminOrdersPage: React.FC = () => {
 
                       {reasonMode && (
                         <form
-                          onSubmit={(e) => void handleConfirmReasonAction(e)}
+                          onSubmit={handleConfirmReasonAction}
                           className="pt-2 border-t border-[var(--color-border)] space-y-2"
                         >
                           <label className="block text-xs font-semibold text-[var(--color-accent)]">
@@ -754,11 +904,14 @@ export const AdminOrdersPage: React.FC = () => {
                               type="submit"
                               className="px-4 py-2 rounded-full bg-[var(--color-accent)] text-[var(--color-card)] text-xs font-bold cursor-pointer"
                             >
-                              Confirm {reasonMode === 'reject' ? 'Reject' : 'Cancel'}
+                              Review &amp; {reasonMode === 'reject' ? 'Reject' : 'Cancel'}
                             </button>
                             <button
                               type="button"
-                              onClick={() => setReasonMode(null)}
+                              onClick={() => {
+                                setReasonMode(null);
+                                setReasonError(null);
+                              }}
                               className="px-3 py-2 rounded-full border border-[var(--color-border)] text-xs font-semibold cursor-pointer"
                             >
                               Dismiss
@@ -1235,6 +1388,16 @@ export const AdminOrdersPage: React.FC = () => {
         order={selectedOrder}
         initialDoc={printState.doc}
         onClose={() => setPrintState((prev) => ({ ...prev, open: false }))}
+      />
+
+      {/* Cancel / Reject Confirmation Dialog */}
+      <ConfirmDialog
+        open={confirmCancelOpen && Boolean(selectedOrder) && Boolean(reasonMode)}
+        title={reasonMode === 'reject' ? 'Confirm Order Rejection' : 'Confirm Order Cancellation'}
+        message={`Are you sure you want to ${reasonMode === 'reject' ? 'reject' : 'cancel'} order ${selectedOrder?.orderNumber ?? ''}? Reason: "${reasonText.trim()}". Reserved stock will be restored automatically.`}
+        confirmLabel={reasonMode === 'reject' ? 'Reject Order' : 'Cancel Order'}
+        onConfirm={() => void handleExecuteConfirmedCancel()}
+        onCancel={() => setConfirmCancelOpen(false)}
       />
     </div>
   );

@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  /* Client Brand Palette — single source of truth for all UI colours */
-  --color-bg: #F2F2F4;
-  --color-primary: #B39180;
-  --color-deep: #5E4538;
-  --color-accent: #B0413E;
+  /* Soft Pastel Boutique Palette — single source of truth for all UI colours */
+  --color-bg: #FAF7F5;
+  --color-primary: #D81B60;
+  --color-deep: #2B2D42;
+  --color-accent: #B3144F;
   --color-card: #FFFFFF;
+  --color-soft: #F3E8EE;
+  --color-gold: #F4B400;
 
-  /* Derived opacity tokens from the 5 palette variables (no separate hex values) */
-  --color-primary-soft: color-mix(in srgb, var(--color-primary) 16%, var(--color-card));
-  --color-primary-hover: color-mix(in srgb, var(--color-primary) 86%, var(--color-deep));
-  --color-deep-muted: color-mix(in srgb, var(--color-deep) 72%, var(--color-card));
-  --color-border: color-mix(in srgb, var(--color-deep) 14%, var(--color-bg));
-  --color-accent-soft: color-mix(in srgb, var(--color-accent) 12%, var(--color-card));
+  /* Derived opacity tokens from the palette variables (no separate hex values) */
+  --color-primary-soft: color-mix(in srgb, var(--color-primary) 12%, var(--color-card));
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 82%, var(--color-deep));
+  --color-deep-muted: color-mix(in srgb, var(--color-deep) 68%, var(--color-card));
+  --color-border: color-mix(in srgb, var(--color-deep) 12%, var(--color-bg));
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 10%, var(--color-card));
 
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -90,11 +92,11 @@
   }
 }
 
-/* A4 Print Stylesheet for Packing Slips, Demo GST Invoices & Shipping Labels */
+/* A4 Print Stylesheet for Packing Slips, Tax Invoices & 4x6 Shipping Labels */
 @media print {
   @page {
     size: A4;
-    margin: 12mm;
+    margin: 10mm;
   }
 
   body {
@@ -116,12 +118,46 @@
     border: none !important;
     max-width: 100% !important;
     width: 100% !important;
+    overflow: visible !important;
+    display: block !important;
   }
 
   .print-sheet {
     box-shadow: none !important;
-    border: 1px solid #cccccc !important;
+    border: none !important;
+    border-radius: 0 !important;
     max-height: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
     overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-label-card {
+    width: 4in !important;
+    max-width: 4in !important;
+    min-height: 5.8in !important;
+    margin: 0 auto !important;
+    border: 1.5px solid #000000 !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-packing-slip {
+    width: 100% !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-page-break {
+    break-after: page !important;
+    page-break-after: always !important;
   }
 }

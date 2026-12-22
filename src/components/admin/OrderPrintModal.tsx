@@ -4,6 +4,11 @@ import { useStore } from '@/context/StoreContext';
 import { SIZE_DISPLAY_LABELS } from '@/data/products';
 import { getOrderPrintDocument, type OrderDocumentData } from '@/services';
 import type { Order } from '@/types/store';
+import {
+  PackingSlipSheet,
+  resolveSellerPrintInfo,
+  ShippingLabelSheet,
+} from './ShippingPrintSheets';
 
 export type PrintDocType = 'packing-slip' | 'invoice' | 'shipping-label';
 
@@ -13,33 +18,6 @@ interface OrderPrintModalProps {
   initialDoc: PrintDocType;
   onClose: () => void;
 }
-
-const SimulatedBarcodeSvg: React.FC<{ code: string }> = ({ code }) => {
-  const chars = code.split('');
-  let x = 8;
-  const bars: Array<{ x: number; w: number }> = [];
-  for (let i = 0; i < chars.length; i++) {
-    const val = chars[i].charCodeAt(0);
-    const w1 = (val % 3) + 1.5;
-    const w2 = ((val >> 2) % 2) + 1.5;
-    bars.push({ x, w: w1 });
-    x += w1 + 2.5;
-    bars.push({ x, w: w2 });
-    x += w2 + 3;
-  }
-
-  return (
-    <svg
-      viewBox={`0 0 ${Math.max(180, x + 8)} 48`}
-      className="w-56 h-12"
-      aria-label={`Simulated barcode for ${code}`}
-    >
-      {bars.map((b, idx) => (
-        <rect key={idx} x={b.x} y={4} width={b.w} height={36} fill="currentColor" />
-      ))}
-    </svg>
-  );
-};
 
 export const OrderPrintModal: React.FC<OrderPrintModalProps> = ({
   open,
@@ -94,7 +72,13 @@ export const OrderPrintModal: React.FC<OrderPrintModalProps> = ({
     currencySymbol: settings?.currencySymbol ?? '₹',
   };
   const currency = seller.currencySymbol || '₹';
-  const totalUnits = activeOrder.items.reduce((sum, i) => sum + i.quantity, 0);
+  const sellerPrintInfo = resolveSellerPrintInfo(settings, {
+    brandName: seller.brandName,
+    address: seller.address,
+    contactPhone: seller.contactPhone,
+    contactEmail: seller.contactEmail,
+    currencySymbol: seller.currencySymbol,
+  });
   const gstRate = docData?.taxBreakup.gstRatePercent ?? seller.gstRatePercent;
   const halfGst = docData?.taxBreakup.halfGstRatePercent ?? Number((gstRate / 2).toFixed(2));
   const hsnCode = seller.hsnCode || '6204 / 6111';
@@ -165,87 +149,9 @@ export const OrderPrintModal: React.FC<OrderPrintModalProps> = ({
 
         {/* Printable A4 Sheet Content */}
         <div className="p-6 sm:p-8 overflow-y-auto text-[var(--color-deep)] text-xs sm:text-sm space-y-6">
-          {/* 1. PACKING SLIP */}
+          {/* 1. PACKING SLIP (shared separate A4 layout) */}
           {docType === 'packing-slip' && (
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--color-border)] pb-4">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--color-deep-muted)]">
-                    Packing Slip
-                  </p>
-                  <h2 className="font-display text-3xl font-semibold mt-0.5">
-                    {seller.brandName}
-                  </h2>
-                  <p className="text-xs text-[var(--color-deep-muted)] mt-1">
-                    {seller.address}
-                  </p>
-                </div>
-                <div className="text-left sm:text-right text-xs space-y-1">
-                  <p className="font-bold text-sm">Order #{order.orderNumber}</p>
-                  <p>
-                    Date:{' '}
-                    {new Date(order.createdAt).toLocaleDateString('en-IN', {
-                      day: 'numeric',
-                      month: 'short',
-                      year: 'numeric',
-                    })}
-                  </p>
-                  <p>Payment: {order.paymentMethod}</p>
-                  <p>Total Qty: {totalUnits} units</p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[var(--color-bg)] rounded-xl p-4 text-xs">
-                <div className="space-y-1">
-                  <p className="font-bold uppercase tracking-wider text-[11px]">Deliver To</p>
-                  <p className="font-semibold">{order.shippingAddress.fullName}</p>
-                  <p>Mobile: {order.shippingAddress.mobile}</p>
-                  <p>{order.shippingAddress.houseFlat}</p>
-                  <p>{order.shippingAddress.streetArea}</p>
-                  {order.shippingAddress.landmark && (
-                    <p>Landmark: {order.shippingAddress.landmark}</p>
-                  )}
-                  <p>
-                    {order.shippingAddress.city}, {order.shippingAddress.district}
-                  </p>
-                  <p>
-                    {order.shippingAddress.state} — {order.shippingAddress.pinCode},{' '}
-                    {order.shippingAddress.country}
-                  </p>
-                </div>
-                <div className="space-y-1">
-                  <p className="font-bold uppercase tracking-wider text-[11px]">Dispatch Info</p>
-                  <p>Courier: {order.tracking.courierName}</p>
-                  <p>AWB: {order.tracking.awbNumber}</p>
-                  <p>Status: {order.status}</p>
-                </div>
-              </div>
-
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className="border-b border-[var(--color-border)] text-[11px] uppercase text-[var(--color-deep-muted)]">
-                    <th className="py-2 pr-2">SKU</th>
-                    <th className="py-2 px-2">Item</th>
-                    <th className="py-2 px-2">Colour / Size</th>
-                    <th className="py-2 px-2 text-center">Qty</th>
-                    <th className="py-2 pl-2 text-right">Packed</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--color-border)]">
-                  {order.items.map((item) => (
-                    <tr key={item.variantSku}>
-                      <td className="py-2.5 pr-2 font-medium">{item.variantSku}</td>
-                      <td className="py-2.5 px-2 font-semibold">{item.name}</td>
-                      <td className="py-2.5 px-2">
-                        {item.colour} · {SIZE_DISPLAY_LABELS[item.size] ?? item.size}
-                      </td>
-                      <td className="py-2.5 px-2 text-center font-bold">{item.quantity}</td>
-                      <td className="py-2.5 pl-2 text-right">[ ]</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <PackingSlipSheet order={activeOrder} seller={sellerPrintInfo} />
           )}
 
           {/* 2. GST TAX INVOICE */}
@@ -396,69 +302,9 @@ export const OrderPrintModal: React.FC<OrderPrintModalProps> = ({
             </div>
           )}
 
-          {/* 3. SHIPPING LABEL */}
+          {/* 3. SHIPPING LABEL (shared separate 4x6 layout — real AWB & barcode only) */}
           {docType === 'shipping-label' && (
-            <div className="max-w-lg mx-auto border-2 border-[var(--color-deep)] rounded-2xl p-5 space-y-4">
-              <div className="flex items-start justify-between gap-3 border-b border-[var(--color-border)] pb-3">
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--color-deep-muted)]">
-                    Shipping Label
-                  </p>
-                  <p className="font-display text-2xl font-semibold">
-                    {seller.brandName}
-                  </p>
-                </div>
-                <span className="px-3 py-1 rounded-full bg-[var(--color-deep)] text-[var(--color-card)] text-xs font-bold uppercase">
-                  {order.paymentMethod === 'COD'
-                    ? `COD · ${currency}${order.total.toLocaleString('en-IN')}`
-                    : 'PREPAID'}
-                </span>
-              </div>
-
-              <div className="space-y-1 text-xs">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-deep-muted)]">
-                  Ship To
-                </p>
-                <p className="text-sm font-bold">{order.shippingAddress.fullName}</p>
-                <p className="font-semibold">Mobile: {order.shippingAddress.mobile}</p>
-                <p>
-                  {order.shippingAddress.houseFlat}, {order.shippingAddress.streetArea}
-                </p>
-                {order.shippingAddress.landmark && (
-                  <p>Landmark: {order.shippingAddress.landmark}</p>
-                )}
-                <p>
-                  {order.shippingAddress.city}, {order.shippingAddress.district},{' '}
-                  {order.shippingAddress.state}
-                </p>
-                <p className="text-sm font-bold">
-                  PIN: {order.shippingAddress.pinCode} · {order.shippingAddress.country}
-                </p>
-              </div>
-
-              <div className="border-y border-[var(--color-border)] py-3 flex flex-col items-center gap-1">
-                <SimulatedBarcodeSvg
-                  code={
-                    order.tracking.awbNumber !== 'Pending'
-                      ? order.tracking.awbNumber
-                      : order.orderNumber
-                  }
-                />
-                <p className="text-xs font-bold tracking-widest">
-                  AWB: {order.tracking.awbNumber}
-                </p>
-                <p className="text-[11px] text-[var(--color-deep-muted)]">
-                  {order.tracking.courierName} · Order #{order.orderNumber}
-                </p>
-              </div>
-
-              <div className="text-[11px] text-[var(--color-deep-muted)] space-y-0.5">
-                <p className="font-semibold text-[var(--color-deep)]">
-                  Contents: {totalUnits} Apparel {totalUnits === 1 ? 'Item' : 'Items'}
-                </p>
-                <p>Return / From: {seller.address}</p>
-              </div>
-            </div>
+            <ShippingLabelSheet order={activeOrder} seller={sellerPrintInfo} />
           )}
         </div>
       </div>

@@ -9,6 +9,7 @@ import {
   ShoppingBag,
   Sparkles,
   Star,
+  X,
   Zap,
 } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -29,6 +30,7 @@ import {
   getProducts,
   getRecentlyViewed,
   getRelatedProducts,
+  getTotalProductStock,
   STORE_UPDATED_EVENT,
 } from '@/services';
 import type { Category, Coupon, PolicyPage, Product, ProductSize } from '@/types/store';
@@ -62,7 +64,7 @@ export const ProductDetailPage: React.FC = () => {
   const [selectedSize, setSelectedSize] = useState<ProductSize | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [selectionError, setSelectionError] = useState<string | null>(null);
-  const [openAccordions, setOpenAccordions] = useState<AccordionKey[]>(['description']);
+  const [openAccordions, setOpenAccordions] = useState<AccordionKey[]>(['fabric']);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [notifyModalOpen, setNotifyModalOpen] = useState(false);
 
@@ -260,6 +262,24 @@ export const ProductDetailPage: React.FC = () => {
     navigate('/checkout');
   };
 
+  const activeProductOffers = useMemo(() => {
+    if (!product) return [];
+    const now = Date.now();
+    return coupons.filter((c) => {
+      if (!c.enabled || c.showOnProductPage === false) return false;
+      const start = new Date(c.startDate).getTime();
+      const expiry = new Date(c.expiryDate).getTime();
+      if (now < start || now > expiry) return false;
+      const hasProd = Boolean(c.applicableProductIds && c.applicableProductIds.length > 0);
+      const hasCat = Boolean(c.applicableCategoryIds && c.applicableCategoryIds.length > 0);
+      if (!hasProd && !hasCat) return true;
+      return (
+        (hasProd && c.applicableProductIds!.includes(product.id)) ||
+        (hasCat && c.applicableCategoryIds!.includes(product.categoryId))
+      );
+    });
+  }, [coupons, product]);
+
   if (loading) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -284,37 +304,24 @@ export const ProductDetailPage: React.FC = () => {
   const currency = settings?.currencySymbol ?? '₹';
   const wishlisted = isWishlisted(product.id);
   const approvedReviews = product.reviews.filter((r) => r.status === 'approved');
-  const maxSelectableQty = selectedVariant ? selectedVariant.stock : 1;
+  const productTotalStock =
+    typeof product.totalStock === 'number'
+      ? product.totalStock
+      : getTotalProductStock(product);
+  const activeStockForUrgency = selectedVariant
+    ? selectedVariant.stock
+    : productTotalStock;
+  const lowStockThreshold = settings?.lowStockMessageThreshold ?? 10;
+  const hasDiscount = product.originalPrice > product.sellingPrice;
+  const hasMultipleColours = product.colours.length > 1;
+  const displayTitle = product.productCode
+    ? `${product.name} ${product.productCode}`
+    : product.name;
+  const maxSelectableQty = selectedVariant
+    ? Math.max(1, selectedVariant.stock)
+    : Math.max(1, productTotalStock);
   const isSelectedOutOfStock =
     colourTotalStock === 0 || (selectedVariant !== null && selectedVariant.stock <= 0);
-
-  const stockStatusText = (() => {
-    if (colourTotalStock === 0) return { label: 'Out of stock', tone: 'accent' as const };
-    if (!selectedVariant) return { label: 'Select a size to check availability', tone: 'muted' as const };
-    if (selectedVariant.stock <= 0) return { label: 'Out of stock', tone: 'accent' as const };
-    if (selectedVariant.stock <= 5) {
-      return { label: `Only ${selectedVariant.stock} left`, tone: 'accent' as const };
-    }
-    return { label: 'In stock', tone: 'deep' as const };
-  })();
-
-  const activeProductOffers = useMemo(() => {
-    if (!product) return [];
-    const now = Date.now();
-    return coupons.filter((c) => {
-      if (!c.enabled || c.showOnProductPage === false) return false;
-      const start = new Date(c.startDate).getTime();
-      const expiry = new Date(c.expiryDate).getTime();
-      if (now < start || now > expiry) return false;
-      const hasProd = Boolean(c.applicableProductIds && c.applicableProductIds.length > 0);
-      const hasCat = Boolean(c.applicableCategoryIds && c.applicableCategoryIds.length > 0);
-      if (!hasProd && !hasCat) return true;
-      return (
-        (hasProd && c.applicableProductIds!.includes(product.id)) ||
-        (hasCat && c.applicableCategoryIds!.includes(product.categoryId))
-      );
-    });
-  }, [coupons, product]);
 
   const notifyDefaultSize: ProductSize =
     outOfStockSizes[0] ?? product.sizes[0] ?? 'M';
@@ -324,13 +331,22 @@ export const ProductDetailPage: React.FC = () => {
       {/* Breadcrumb */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-4">
         <Breadcrumb
-          items={[
-            { label: 'Home', to: '/' },
-            category
-              ? { label: category.name, to: `/collections/${category.slug}` }
-              : { label: 'Shop', to: '/shop' },
-            { label: product.name },
-          ]}
+          items={
+            category?.sectionSlug && category.sectionName
+              ? [
+                  { label: 'Home', to: '/' },
+                  { label: category.sectionName, to: `/section/${category.sectionSlug}` },
+                  { label: category.name, to: `/collections/${category.slug}` },
+                  { label: product.name },
+                ]
+              : [
+                  { label: 'Home', to: '/' },
+                  category
+                    ? { label: category.name, to: `/collections/${category.slug}` }
+                    : { label: 'Shop', to: '/shop' },
+                  { label: product.name },
+                ]
+          }
         />
       </div>
 
@@ -346,16 +362,31 @@ export const ProductDetailPage: React.FC = () => {
             />
           </div>
 
-          {/* Right: Info, Variants & Actions */}
-          <div className="lg:col-span-5 bg-[var(--color-card)] rounded-2xl border border-[var(--color-border)] p-5 sm:p-7 space-y-5">
-            <div className="space-y-2">
+          {/* Right: Buy Box (exact specified order) */}
+          <div className="lg:col-span-5 bg-[var(--color-card)] rounded-2xl border border-[var(--color-border)] p-5 sm:p-7 space-y-4">
+            {/* 1. Urgency / Stock Line */}
+            {activeStockForUrgency <= 0 ? (
+              <p className="text-xs sm:text-sm font-semibold text-[var(--color-accent)]">
+                Sold out
+              </p>
+            ) : activeStockForUrgency <= lowStockThreshold ? (
+              <p className="text-xs sm:text-sm font-semibold text-[var(--color-accent)]">
+                🔥 Just {activeStockForUrgency} left. Order soon!
+              </p>
+            ) : null}
+
+            {/* 2. Name + Product Code */}
+            <div className="space-y-1.5">
+              <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--color-deep)] leading-tight">
+                {displayTitle}
+              </h1>
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-deep-muted)]">
                 <span>SKU: {selectedVariant?.sku ?? product.sku}</span>
                 <a
                   href="#reviews"
                   className="inline-flex items-center gap-1 text-[var(--color-deep)] hover:underline"
                 >
-                  <Star className="w-3.5 h-3.5 text-[var(--color-primary)] fill-current" />
+                  <Star className="w-3.5 h-3.5 text-[var(--color-gold)] fill-current" />
                   <span className="font-semibold">{product.ratingAvg.toFixed(1)}</span>
                   <span>
                     ({approvedReviews.length}{' '}
@@ -363,36 +394,54 @@ export const ProductDetailPage: React.FC = () => {
                   </span>
                 </a>
               </div>
-
-              <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--color-deep)] leading-tight">
-                {product.name}
-              </h1>
-              <p className="text-xs sm:text-sm text-[var(--color-deep-muted)]">
-                {product.shortTagline}
-              </p>
             </div>
 
-            {/* Pricing */}
-            <div className="flex flex-wrap items-baseline gap-2.5 pb-4 border-b border-[var(--color-border)]">
-              <span className="text-2xl sm:text-3xl font-bold text-[var(--color-accent)]">
-                {currency}
-                {product.sellingPrice.toLocaleString('en-IN')}
-              </span>
-              {product.originalPrice > product.sellingPrice && (
-                <span className="text-sm sm:text-base line-through text-[var(--color-deep-muted)]">
-                  {currency}
-                  {product.originalPrice.toLocaleString('en-IN')}
-                </span>
+            {/* 3. Regular price (struck through) and Sale price */}
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 pb-3 border-b border-[var(--color-border)]">
+              {hasDiscount && (
+                <div className="inline-flex items-baseline gap-1.5">
+                  <span className="text-xs text-[var(--color-deep-muted)]">Regular price</span>
+                  <span className="text-sm sm:text-base line-through text-[var(--color-deep-muted)]">
+                    {currency}
+                    {product.originalPrice.toLocaleString('en-IN')}
+                  </span>
+                </div>
               )}
+              <div className="inline-flex items-baseline gap-1.5">
+                <span className="text-xs text-[var(--color-deep-muted)]">Sale price</span>
+                <span className="text-2xl sm:text-3xl font-bold text-[var(--color-accent)]">
+                  {currency}
+                  {product.sellingPrice.toLocaleString('en-IN')}
+                </span>
+              </div>
               {product.discountPercent > 0 && (
-                <span className="px-2.5 py-0.5 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)] text-xs font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-[var(--color-gold)] text-[var(--color-deep)] text-xs font-bold">
                   {product.discountPercent}% OFF
                 </span>
               )}
-              <span className="w-full text-[11px] text-[var(--color-deep-muted)]">
-                Inclusive of all taxes (Demo Pricing)
-              </span>
+              {product.isNewArrival && (
+                <span className="px-2.5 py-0.5 rounded-full bg-[var(--color-gold)] text-[var(--color-deep)] text-xs font-bold uppercase tracking-wide">
+                  New
+                </span>
+              )}
             </div>
+
+            {/* 4. Description (only if non-empty) */}
+            {product.description.trim() !== '' && (
+              <p className="text-xs sm:text-sm text-[var(--color-deep-muted)] leading-relaxed">
+                {product.description}
+              </p>
+            )}
+
+            {/* 5. tax_note from settings */}
+            <p className="text-xs text-[var(--color-deep-muted)]">
+              {settings?.taxNote || 'Taxes included.'}
+            </p>
+
+            {/* 6. free_shipping_label from settings */}
+            <p className="text-xs font-semibold text-[var(--color-deep)]">
+              {settings?.freeShippingLabel || 'All India Free Shipping'}
+            </p>
 
             {activeProductOffers.length > 0 && (
               <div className="rounded-xl bg-[var(--color-primary-soft)] border border-[var(--color-primary)] p-3 space-y-1.5">
@@ -417,47 +466,49 @@ export const ProductDetailPage: React.FC = () => {
               </div>
             )}
 
-            {/* Colour Swatches */}
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold uppercase tracking-wider text-[var(--color-deep)]">
-                  Colour:{' '}
-                  <span className="font-normal normal-case text-[var(--color-deep-muted)]">
-                    {activeColourObj?.name}
+            {/* Colour Swatches: shown ONLY when more than one colour exists */}
+            {hasMultipleColours && (
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold uppercase tracking-wider text-[var(--color-deep)]">
+                    Colour:{' '}
+                    <span className="font-normal normal-case text-[var(--color-deep-muted)]">
+                      {activeColourObj?.name}
+                    </span>
                   </span>
-                </span>
+                </div>
+                <div className="flex flex-wrap gap-2.5">
+                  {product.colours.map((col) => {
+                    const selected = col.name === activeColourObj?.name;
+                    return (
+                      <button
+                        key={col.name}
+                        type="button"
+                        onClick={() => handleColourChange(col.name)}
+                        aria-pressed={selected}
+                        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs transition cursor-pointer ${
+                          selected
+                            ? 'border-[var(--color-deep)] bg-[var(--color-primary-soft)] font-semibold text-[var(--color-deep)]'
+                            : 'border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-deep)] hover:border-[var(--color-primary)]'
+                        }`}
+                      >
+                        <span
+                          className="w-4 h-4 rounded-full border border-[var(--color-deep)]/25"
+                          style={{ backgroundColor: col.hex }}
+                        />
+                        <span>{col.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2.5">
-                {product.colours.map((col) => {
-                  const selected = col.name === activeColourObj?.name;
-                  return (
-                    <button
-                      key={col.name}
-                      type="button"
-                      onClick={() => handleColourChange(col.name)}
-                      aria-pressed={selected}
-                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs transition cursor-pointer ${
-                        selected
-                          ? 'border-[var(--color-deep)] bg-[var(--color-primary-soft)] font-semibold text-[var(--color-deep)]'
-                          : 'border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-deep)] hover:border-[var(--color-primary)]'
-                      }`}
-                    >
-                      <span
-                        className="w-4 h-4 rounded-full border border-[var(--color-deep)]/25"
-                        style={{ backgroundColor: col.hex }}
-                      />
-                      <span>{col.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            )}
 
-            {/* Size Selector + Size Guide */}
+            {/* 7. Size Chips + Size Guide */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-deep)]">
-                  Select Size
+                  Size
                 </span>
                 <button
                   type="button"
@@ -469,11 +520,12 @@ export const ProductDetailPage: React.FC = () => {
                 </button>
               </div>
 
-              <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-3 gap-2">
+              <div className="flex flex-wrap gap-2">
                 {product.sizes.map((sz) => {
                   const variant = colourVariants.find((v) => v.size === sz);
                   const inStock = Boolean(variant && variant.stock > 0);
                   const selected = selectedSize === sz;
+                  const label = product.sizeLabels?.[sz] || SIZE_DISPLAY_LABELS[sz];
 
                   return (
                     <button
@@ -481,45 +533,36 @@ export const ProductDetailPage: React.FC = () => {
                       type="button"
                       disabled={!inStock}
                       onClick={() => handleSizeSelect(sz)}
-                      aria-pressed={selected}
-                      className={`py-2 px-2 rounded-xl border text-xs transition ${
+                      aria-pressed={inStock ? selected : undefined}
+                      className={`inline-flex items-center justify-center gap-1 min-w-[3.25rem] py-2 px-3 rounded-xl border text-xs transition ${
                         !inStock
-                          ? 'bg-[var(--color-bg)] border-[var(--color-border)] text-[var(--color-deep-muted)] line-through opacity-55 cursor-not-allowed'
+                          ? 'bg-[var(--color-bg)] border-[var(--color-border)] text-[var(--color-deep-muted)] line-through opacity-75 cursor-not-allowed'
                           : selected
-                          ? 'bg-[var(--color-primary)] text-[var(--color-card)] border-[var(--color-primary)] font-bold cursor-pointer'
-                          : 'bg-[var(--color-card)] text-[var(--color-deep)] border-[var(--color-border)] hover:border-[var(--color-primary)] font-medium cursor-pointer'
+                            ? 'bg-[var(--color-deep)] text-[var(--color-card)] border-[var(--color-deep)] font-bold cursor-pointer'
+                            : 'bg-[var(--color-card)] text-[var(--color-deep)] border-[var(--color-border)] hover:border-[var(--color-deep)] font-medium cursor-pointer'
                       }`}
                     >
-                      {product.sizeLabels?.[sz] || SIZE_DISPLAY_LABELS[sz]}
+                      <span>{label}</span>
+                      {!inStock && (
+                        <X
+                          aria-hidden="true"
+                          className="w-3 h-3 text-[var(--color-accent)] shrink-0"
+                        />
+                      )}
                     </button>
                   );
                 })}
               </div>
 
-              {/* Variant Stock Status + Partial OOS Notify link */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <p
-                  className={`text-xs font-semibold ${
-                    stockStatusText.tone === 'accent'
-                      ? 'text-[var(--color-accent)]'
-                      : stockStatusText.tone === 'deep'
-                      ? 'text-[var(--color-deep)]'
-                      : 'text-[var(--color-deep-muted)]'
-                  }`}
+              {outOfStockSizes.length > 0 && colourTotalStock > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setNotifyModalOpen(true)}
+                  className="text-[11px] font-medium text-[var(--color-deep-muted)] hover:text-[var(--color-deep)] underline underline-offset-2 cursor-pointer"
                 >
-                  {stockStatusText.label}
-                </p>
-
-                {outOfStockSizes.length > 0 && colourTotalStock > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setNotifyModalOpen(true)}
-                    className="text-[11px] font-medium text-[var(--color-deep-muted)] hover:text-[var(--color-deep)] underline underline-offset-2 cursor-pointer"
-                  >
-                    Size out of stock? Notify me
-                  </button>
-                )}
-              </div>
+                  Size out of stock? Notify me
+                </button>
+              )}
             </div>
 
             {selectionError && (
@@ -531,7 +574,7 @@ export const ProductDetailPage: React.FC = () => {
               </p>
             )}
 
-            {/* Quantity & CTA Buttons OR Notify Me */}
+            {/* 8. Quantity Stepper + 9. Add to cart & Buy it now (OR Notify Me) */}
             {isSelectedOutOfStock ? (
               <div className="space-y-3 pt-1">
                 <button
@@ -554,7 +597,7 @@ export const ProductDetailPage: React.FC = () => {
               </div>
             ) : (
               <div className="space-y-3 pt-1">
-                {/* Quantity + Wishlist row */}
+                {/* Quantity + Wishlist */}
                 <div className="flex items-center gap-3">
                   <div className="inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg)]">
                     <button
@@ -572,10 +615,10 @@ export const ProductDetailPage: React.FC = () => {
                     <button
                       type="button"
                       aria-label="Increase quantity"
-                      disabled={selectedVariant ? quantity >= maxSelectableQty : false}
+                      disabled={quantity >= maxSelectableQty}
                       onClick={() => {
-                        if (selectedVariant && quantity >= selectedVariant.stock) {
-                          showToast(`Only ${selectedVariant.stock} available in this variant`, 'info');
+                        if (quantity >= maxSelectableQty) {
+                          showToast(`Only ${maxSelectableQty} available`, 'info');
                           return;
                         }
                         setQuantity((q) => q + 1);
@@ -601,24 +644,24 @@ export const ProductDetailPage: React.FC = () => {
                   </button>
                 </div>
 
-                {/* Add to Cart + Buy Now */}
+                {/* Add to cart & Buy it now */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() => void handleAddToCart()}
-                    className="py-3.5 px-5 rounded-full bg-[var(--color-primary)] text-[var(--color-card)] text-sm font-bold flex items-center justify-center gap-2 hover:bg-[var(--color-primary-hover)] transition cursor-pointer"
+                    className="py-3.5 px-5 rounded-full bg-[var(--color-deep)] text-[var(--color-card)] text-sm font-bold flex items-center justify-center gap-2 hover:opacity-90 transition cursor-pointer"
                   >
                     <ShoppingBag className="w-4 h-4" />
-                    <span>Add to Cart</span>
+                    <span>Add to cart</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => void handleBuyNow()}
-                    className="py-3.5 px-5 rounded-full bg-[var(--color-deep)] text-[var(--color-card)] text-sm font-bold flex items-center justify-center gap-2 hover:opacity-90 transition cursor-pointer"
+                    className="py-3.5 px-5 rounded-full border border-[var(--color-deep)] bg-transparent text-[var(--color-deep)] text-sm font-bold flex items-center justify-center gap-2 hover:bg-[var(--color-bg)] transition cursor-pointer"
                   >
                     <Zap className="w-4 h-4" />
-                    <span>Buy Now</span>
+                    <span>Buy it now</span>
                   </button>
                 </div>
               </div>
@@ -626,27 +669,6 @@ export const ProductDetailPage: React.FC = () => {
 
             {/* Accordions */}
             <div className="pt-3 border-t border-[var(--color-border)] divide-y divide-[var(--color-border)]">
-              {/* Description */}
-              <div className="py-3">
-                <button
-                  type="button"
-                  aria-expanded={openAccordions.includes('description')}
-                  onClick={() => toggleAccordion('description')}
-                  className="w-full flex items-center justify-between text-left text-xs sm:text-sm font-semibold text-[var(--color-deep)] cursor-pointer"
-                >
-                  <span>Description</span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform ${
-                      openAccordions.includes('description') ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                {openAccordions.includes('description') && (
-                  <p className="mt-2.5 text-xs sm:text-sm text-[var(--color-deep-muted)] leading-relaxed">
-                    {product.description}
-                  </p>
-                )}
-              </div>
 
               {/* Fabric & Fit */}
               <div className="py-3">
@@ -790,8 +812,8 @@ export const ProductDetailPage: React.FC = () => {
             )}
           </div>
           <p className="text-[11px] text-[var(--color-deep-muted)] truncate">
-            {activeColourObj?.name}
-            {selectedSize ? ` · Size ${selectedSize}` : ' · Select a size'}
+            {hasMultipleColours && activeColourObj?.name ? `${activeColourObj.name} · ` : ''}
+            {selectedSize ? `Size ${selectedSize}` : 'Select a size'}
           </p>
         </div>
 
@@ -807,9 +829,9 @@ export const ProductDetailPage: React.FC = () => {
           <button
             type="button"
             onClick={() => void handleAddToCart()}
-            className="px-5 py-2.5 rounded-full bg-[var(--color-primary)] text-[var(--color-card)] text-xs font-bold shrink-0 cursor-pointer"
+            className="px-5 py-2.5 rounded-full bg-[var(--color-deep)] text-[var(--color-card)] text-xs font-bold shrink-0 cursor-pointer"
           >
-            Add to Cart
+            Add to cart
           </button>
         )}
       </div>

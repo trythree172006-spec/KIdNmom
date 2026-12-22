@@ -309,3 +309,93 @@ export async function issueSimulatedRefund(
 ): Promise<Order> {
   throw new Error('Razorpay payment & refund integration will be connected in the next backend step.');
 }
+
+export interface AdminPaymentRecord {
+  id: string;
+  transactionId: string;
+  orderNumber: string;
+  customerName: string;
+  customerMobile: string;
+  customerEmail: string;
+  gateway: string;
+  method: PaymentMethod;
+  amount: number;
+  currency: string;
+  rawStatus: string;
+  displayStatus: 'Successful' | 'Pending' | 'Failed' | 'Refunded' | 'Cancelled';
+  statusNote: string;
+  verified: boolean;
+  wasCollected: boolean;
+  orderStatus: OrderStatus;
+  orderPaymentStatus: string;
+  refundId: string | null;
+  refundAmount: number;
+  refundReason: string | null;
+  refundedAt: string | null;
+  createdAt: string;
+}
+
+export interface AdminPaymentMethodBreakdown {
+  method: string;
+  totalCount: number;
+  totalAmount: number;
+  collectedCount: number;
+  collectedAmount: number;
+  pendingCount: number;
+  pendingAmount: number;
+}
+
+export interface AdminPaymentsSummary {
+  totalRecords: number;
+  totalReceived: number;
+  pendingCount: number;
+  pendingAmount: number;
+  successfulCount: number;
+  successfulAmount: number;
+  failedCount: number;
+  failedAmount: number;
+  refundedCount: number;
+  refundsAmount: number;
+  cancelledCount: number;
+  cancelledAmount: number;
+  netCollectedRevenue: number;
+  breakdown: Record<string, AdminPaymentMethodBreakdown>;
+}
+
+export interface AdminPaymentsResponse {
+  razorpayConnected: boolean;
+  summary: AdminPaymentsSummary;
+  payments: AdminPaymentRecord[];
+}
+
+export interface AdminPaymentFilters {
+  status?: string;
+  method?: string;
+  dateFrom?: string;
+  dateTo?: string;
+  search?: string;
+}
+
+function buildPaymentQuery(filters?: AdminPaymentFilters): string {
+  const qs = new URLSearchParams();
+  if (filters?.status && filters.status !== 'all') qs.set('status', filters.status);
+  if (filters?.method && filters.method !== 'all') qs.set('method', filters.method);
+  if (filters?.dateFrom) qs.set('dateFrom', filters.dateFrom);
+  if (filters?.dateTo) qs.set('dateTo', filters.dateTo);
+  if (filters?.search?.trim()) qs.set('search', filters.search.trim());
+  const str = qs.toString();
+  return str ? `?${str}` : '';
+}
+
+export async function getAdminPayments(
+  filters?: AdminPaymentFilters
+): Promise<AdminPaymentsResponse> {
+  return apiGet<AdminPaymentsResponse>(`/admin/payments${buildPaymentQuery(filters)}`);
+}
+
+export async function exportPaymentsCsvFromApi(filters?: AdminPaymentFilters): Promise<void> {
+  await apiDownloadCsv(
+    `/admin/payments/export.csv${buildPaymentQuery(filters)}`,
+    `kids-n-mom-payments-${new Date().toISOString().slice(0, 10)}.csv`
+  );
+}

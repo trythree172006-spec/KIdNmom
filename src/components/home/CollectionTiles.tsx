@@ -17,7 +17,7 @@ export const CollectionTiles: React.FC<CollectionTilesProps> = ({ tiles }) => {
             <Link
               key={tile.id}
               to={tile.ctaLink}
-              className="group relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] aspect-[4/3] sm:aspect-[16/11] flex items-end"
+              className="group relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-soft)] aspect-[4/3] sm:aspect-[16/11] flex items-end"
             >
               <img
                 src={tile.image}
@@ -25,7 +25,7 @@ export const CollectionTiles: React.FC<CollectionTilesProps> = ({ tiles }) => {
                 loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-card)]/92 via-[var(--color-card)]/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-soft)]/94 via-[var(--color-soft)]/45 to-transparent" />
 
               <div className="relative z-10 p-5 sm:p-8 w-full flex flex-col items-start gap-2">
                 <h3 className="font-display italic text-2xl sm:text-4xl font-semibold text-[var(--color-deep)]">

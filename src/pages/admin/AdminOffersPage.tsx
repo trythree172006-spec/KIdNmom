@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Edit3, Plus, Save, Tag, Trash2, X } from 'lucide-react';
 import { ConfirmDialog } from '@/components/admin/ConfirmDialog';
 import { useAdminAuth } from '@/context/AdminAuthContext';
@@ -26,8 +26,19 @@ function toDateTimeLocal(iso: string): string {
   )}:${pad(d.getMinutes())}`;
 }
 
+type OfferTab = 'active' | 'scheduled' | 'expired' | 'inactive';
+
+function getOfferBucket(cpn: Coupon, nowMs: number): OfferTab {
+  const startMs = new Date(cpn.startDate).getTime();
+  const expiryMs = new Date(cpn.expiryDate).getTime();
+  if (!Number.isNaN(expiryMs) && expiryMs < nowMs) return 'expired';
+  if (!Number.isNaN(startMs) && startMs > nowMs) return 'scheduled';
+  if (!cpn.enabled) return 'inactive';
+  return 'active';
+}
+
 export const AdminOffersPage: React.FC = () => {
-  usePageMeta('Admin — Offers & Coupons', 'Manage coupons, BOGO rules, and tiered discounts.');
+  usePageMeta('Admin — Offers & Discounts', 'Manage percentage, fixed, coupon-code, BOGO, and tiered discounts.');
   const { adminUser } = useAdminAuth();
   const { settings, showToast } = useStore();
   const currency = settings?.currencySymbol ?? '₹';
@@ -37,6 +48,8 @@ export const AdminOffersPage: React.FC = () => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<OfferTab>('active');
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Coupon | null>(null);
@@ -64,16 +77,59 @@ export const AdminOffersPage: React.FC = () => {
   const [deleteTarget, setDeleteTarget] = useState<Coupon | null>(null);
 
   const loadData = useCallback(async () => {
-    const [cpns, cats, prods] = await Promise.all([
-      getCoupons(true),
-      getCategories(true),
-      getProducts({ includeDisabled: true }),
-    ]);
-    setCoupons(cpns);
-    setCategories(cats);
-    setProducts(prods);
-    setLoading(false);
+    setLoading(true);
+    setLoadError(null);
+    const errors: string[] = [];
+    try {
+      const [cpnsRes, catsRes, prodsRes] = await Promise.allSettled([
+        getCoupons(true),
+        getCategories(true),
+        getProducts({ includeDisabled: true }),
+      ]);
+      if (cpnsRes.status === 'fulfilled') {
+        setCoupons(cpnsRes.value);
+      } else {
+        setCoupons([]);
+        errors.push(
+          `Offers: ${cpnsRes.reason instanceof Error ? cpnsRes.reason.message : 'Failed to load offers.'}`
+        );
+      }
+      if (catsRes.status === 'fulfilled') {
+        setCategories(catsRes.value);
+      } else {
+        setCategories([]);
+      }
+      if (prodsRes.status === 'fulfilled') {
+        setProducts(prodsRes.value);
+      } else {
+        setProducts([]);
+      }
+      if (errors.length > 0) {
+        setLoadError(errors.join(' | '));
+      }
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  const nowMs = Date.now();
+  const tabCounts = useMemo(() => {
+    const counts: Record<OfferTab, number> = {
+      active: 0,
+      scheduled: 0,
+      expired: 0,
+      inactive: 0,
+    };
+    for (const cpn of coupons) {
+      counts[getOfferBucket(cpn, nowMs)] += 1;
+    }
+    return counts;
+  }, [coupons, nowMs]);
+
+  const visibleCoupons = useMemo(
+    () => coupons.filter((cpn) => getOfferBucket(cpn, nowMs) === activeTab),
+    [coupons, activeTab, nowMs]
+  );
 
   useEffect(() => {
     void loadData();
@@ -147,20 +203,65 @@ export const AdminOffersPage: React.FC = () => {
     setError(null);
 
     try {
-      const startIso = startDate ? new Date(startDate).toISOString() : '';
-      const expiryIso = expiryDate ? new Date(expiryDate).toISOString() : '';
+      const cleanCode = code.trim().toUpperCase();
+      const cleanTitle = title.trim();
+      const numVal = Number(value);
+      const numMin = Number(minOrderValue);
+      const numLimit = Math.floor(Number(usageLimit));
+
+      if (!cleanCode) {
+        setError('Offer / coupon code is required.');
+        return;
+      }
+      if (!cleanTitle) {
+        setError('Offer title is required.');
+        return;
+      }
+      if (!startDate || !expiryDate) {
+        setError('Both start date and expiry date are required.');
+        return;
+      }
+      const startMs = new Date(startDate).getTime();
+      const expiryMs = new Date(expiryDate).getTime();
+      if (Number.isNaN(startMs) || Number.isNaN(expiryMs)) {
+        setError('Please enter valid start and expiry dates.');
+        return;
+      }
+      if (expiryMs <= startMs) {
+        setError('Expiry date must be after the start date.');
+        return;
+      }
+      if (type === 'percentage' && (Number.isNaN(numVal) || numVal < 1 || numVal > 100)) {
+        setError('Percentage discount must be between 1 and 100.');
+        return;
+      }
+      if (type === 'fixed' && (Number.isNaN(numVal) || numVal <= 0)) {
+        setError('Fixed discount amount must be greater than 0.');
+        return;
+      }
+      if (Number.isNaN(numMin) || numMin < 0) {
+        setError('Minimum order value cannot be negative.');
+        return;
+      }
+      if (Number.isNaN(numLimit) || numLimit < 1) {
+        setError('Usage limit must be at least 1.');
+        return;
+      }
+
+      const startIso = new Date(startMs).toISOString();
+      const expiryIso = new Date(expiryMs).toISOString();
       const payload: Omit<Coupon, 'id'> = {
-        code: code.trim().toUpperCase(),
-        title: title.trim(),
-        description: description.trim() || title.trim(),
+        code: cleanCode,
+        title: cleanTitle,
+        description: description.trim() || cleanTitle,
         type,
-        value: Number(value) || 0,
-        minOrderValue: Math.max(0, Number(minOrderValue) || 0),
+        value: type === 'percentage' || type === 'fixed' ? numVal : 0,
+        minOrderValue: Math.max(0, numMin),
         maxDiscount:
           type === 'percentage' && maxDiscount.trim()
             ? Math.max(1, Number(maxDiscount))
             : undefined,
-        usageLimit: Math.max(1, Math.floor(Number(usageLimit) || 1)),
+        usageLimit: numLimit,
         usedCount: editing?.usedCount ?? 0,
         startDate: startIso,
         expiryDate: expiryIso,
@@ -242,11 +343,11 @@ export const AdminOffersPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--color-deep)]">
-            Offers &amp; Coupons
+            Offers &amp; Discounts
           </h1>
           <p className="text-xs sm:text-sm text-[var(--color-deep-muted)] mt-1">
-            Manage percentage/fixed coupons, product &amp; category Buy 1 Get 1 rules, and
-            automatic tiered bundle offers.
+            Manage percentage, fixed, and coupon-code offers with start/expiry windows, minimum order
+            values, and usage limits.
           </p>
         </div>
 
@@ -265,6 +366,22 @@ export const AdminOffersPage: React.FC = () => {
           </span>
         )}
       </div>
+
+      {loadError && (
+        <div
+          role="alert"
+          className="rounded-2xl border border-[var(--color-accent)] bg-[var(--color-accent-soft)] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <p className="text-xs sm:text-sm font-semibold text-[var(--color-accent)]">{loadError}</p>
+          <button
+            type="button"
+            onClick={() => void loadData()}
+            className="self-start sm:self-auto px-4 py-1.5 rounded-full bg-[var(--color-card)] border border-[var(--color-accent)] text-xs font-semibold text-[var(--color-accent)] cursor-pointer shrink-0"
+          >
+            Retry
+          </button>
+        </div>
+      )}
 
       {/* Add / Edit Form */}
       {formOpen && (
@@ -346,7 +463,7 @@ export const AdminOffersPage: React.FC = () => {
             />
           </div>
 
-          {type === 'tiered' ? (
+          {type === 'tiered' && (
             <div className="rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider">
@@ -416,65 +533,70 @@ export const AdminOffersPage: React.FC = () => {
                 </div>
               ))}
             </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-              {type !== 'bogo' && (
-                <div>
-                  <label className="block text-xs font-semibold mb-1.5">
-                    {type === 'percentage' ? 'Discount % (1–100) *' : `Discount Amount (${currency}) *`}
-                  </label>
-                  <input
-                    type="number"
-                    min={1}
-                    max={type === 'percentage' ? 100 : undefined}
-                    value={value}
-                    onChange={(e) => setValue(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] text-sm font-bold"
-                  />
-                </div>
-              )}
+          )}
 
+          {/* Discount Value, Min Order, Max Cap & Usage Limit (shown for all offer types) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {(type === 'percentage' || type === 'fixed') && (
               <div>
                 <label className="block text-xs font-semibold mb-1.5">
-                  Min Order Value ({currency})
+                  {type === 'percentage' ? 'Discount % (1–100) *' : `Discount Amount (${currency}) *`}
                 </label>
                 <input
                   type="number"
-                  min={0}
-                  value={minOrderValue}
-                  onChange={(e) => setMinOrderValue(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] text-sm"
+                  min={1}
+                  max={type === 'percentage' ? 100 : undefined}
+                  disabled={!canEdit}
+                  value={value}
+                  onChange={(e) => setValue(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] text-sm font-bold"
                 />
               </div>
+            )}
 
-              {type === 'percentage' && (
-                <div>
-                  <label className="block text-xs font-semibold mb-1.5">
-                    Max Discount Cap ({currency})
-                  </label>
-                  <input
-                    type="number"
-                    min={1}
-                    placeholder="No cap"
-                    value={maxDiscount}
-                    onChange={(e) => setMaxDiscount(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] text-sm"
-                  />
-                </div>
-              )}
+            <div>
+              <label className="block text-xs font-semibold mb-1.5">
+                Min Order Value ({currency})
+              </label>
+              <input
+                type="number"
+                min={0}
+                disabled={!canEdit}
+                value={minOrderValue}
+                onChange={(e) => setMinOrderValue(e.target.value)}
+                className="w-full px-3.5 py-2 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] text-sm"
+              />
+            </div>
 
+            {type === 'percentage' && (
               <div>
-                <label className="block text-xs font-semibold mb-1.5">Usage Limit *</label>
+                <label className="block text-xs font-semibold mb-1.5">
+                  Max Discount Cap ({currency})
+                </label>
                 <input
                   type="number"
                   min={1}
-                  value={usageLimit}
-                  onChange={(e) => setUsageLimit(e.target.value)}
+                  disabled={!canEdit}
+                  placeholder="No cap"
+                  value={maxDiscount}
+                  onChange={(e) => setMaxDiscount(e.target.value)}
                   className="w-full px-3.5 py-2 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] text-sm"
                 />
               </div>
+            )}
+
+            <div>
+              <label className="block text-xs font-semibold mb-1.5">Usage Limit *</label>
+              <input
+                type="number"
+                min={1}
+                disabled={!canEdit}
+                value={usageLimit}
+                onChange={(e) => setUsageLimit(e.target.value)}
+                className="w-full px-3.5 py-2 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] text-sm"
+              />
             </div>
-          )}
+          </div>
 
           {/* Start & Expiry Dates */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -608,10 +730,60 @@ export const AdminOffersPage: React.FC = () => {
         </form>
       )}
 
+      {/* Status Tabs */}
+      <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter offers by lifecycle">
+        {(
+          [
+            { key: 'active', label: 'Active' },
+            { key: 'scheduled', label: 'Scheduled' },
+            { key: 'expired', label: 'Expired' },
+            { key: 'inactive', label: 'Inactive' },
+          ] as Array<{ key: OfferTab; label: string }>
+        ).map((tab) => {
+          const isCurrent = activeTab === tab.key;
+          return (
+            <button
+              key={tab.key}
+              type="button"
+              role="tab"
+              aria-selected={isCurrent}
+              onClick={() => setActiveTab(tab.key)}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition cursor-pointer ${
+                isCurrent
+                  ? 'bg-[var(--color-primary)] text-[var(--color-card)]'
+                  : 'bg-[var(--color-card)] border border-[var(--color-border)] text-[var(--color-deep)] hover:border-[var(--color-primary)]'
+              }`}
+            >
+              <span>{tab.label}</span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  isCurrent
+                    ? 'bg-[var(--color-card)] text-[var(--color-deep)]'
+                    : 'bg-[var(--color-bg)] text-[var(--color-deep-muted)]'
+                }`}
+              >
+                {tabCounts[tab.key]}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       {/* Offers Table */}
       <div className="bg-[var(--color-card)] rounded-2xl border border-[var(--color-border)] overflow-hidden">
         {loading ? (
           <p className="p-6 text-sm text-[var(--color-deep-muted)]">Loading offers…</p>
+        ) : visibleCoupons.length === 0 ? (
+          <div className="p-10 text-center space-y-2">
+            <p className="font-display text-2xl font-semibold text-[var(--color-deep)]">
+              No {activeTab} offers
+            </p>
+            <p className="text-xs text-[var(--color-deep-muted)]">
+              {activeTab === 'active'
+                ? 'Create an offer or switch tabs to view scheduled, expired, or inactive offers.'
+                : `There are currently no ${activeTab} offers in the database.`}
+            </p>
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[820px] text-left border-collapse text-xs sm:text-sm">
@@ -627,10 +799,9 @@ export const AdminOffersPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--color-border)]">
-                {coupons.map((cpn) => {
-                  const now = Date.now();
-                  const startsFuture = now < new Date(cpn.startDate).getTime();
-                  const expired = now > new Date(cpn.expiryDate).getTime();
+                {visibleCoupons.map((cpn) => {
+                  const startsFuture = nowMs < new Date(cpn.startDate).getTime();
+                  const expired = nowMs > new Date(cpn.expiryDate).getTime();
 
                   return (
                     <tr key={cpn.id} className="hover:bg-[var(--color-bg)]/45">

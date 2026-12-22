@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ChevronLeft,
@@ -18,12 +18,14 @@ import type {
   ProductColour,
   ProductSize,
   ProductVariant,
+  Section,
   SizeChartRow,
 } from '@/types/store';
 import { slugifyText } from '@/utils/csvExport';
 
 interface ProductFormPanelProps {
   initialProduct: Product | null;
+  sections: Section[];
   categories: Category[];
   existingProducts: Product[];
   canEdit: boolean;
@@ -40,8 +42,19 @@ const DEFAULT_CHART_ROW = (size: ProductSize, label: string): SizeChartRow => ({
   ageOrFitNote: 'Standard Fit',
 });
 
+function pickDefaultCollection(secId: string, cats: Category[]): Category | undefined {
+  if (!secId) return undefined;
+  const matching = cats.filter((c) => c.sectionId === secId);
+  if (matching.length === 0) return undefined;
+  return (
+    matching.find((c) => c.slug.startsWith('all-') || c.name.toLowerCase().startsWith('all ')) ??
+    matching[0]
+  );
+}
+
 export const ProductFormPanel: React.FC<ProductFormPanelProps> = ({
   initialProduct,
+  sections,
   categories,
   existingProducts,
   canEdit,
@@ -51,7 +64,23 @@ export const ProductFormPanel: React.FC<ProductFormPanelProps> = ({
   const { showToast } = useStore();
   const isEditing = Boolean(initialProduct);
 
-  const defaultCategory = categories[0];
+  const initialCategory = initialProduct
+    ? categories.find((c) => c.id === initialProduct.categoryId)
+    : undefined;
+  const initialSectionId =
+    initialProduct?.sectionId ??
+    initialCategory?.sectionId ??
+    sections.find((s) => s.enabled && categories.some((c) => c.sectionId === s.id))?.id ??
+    sections.find((s) => s.enabled)?.id ??
+    '';
+  const selectableSections = useMemo(
+    () =>
+      sections.filter(
+        (s) => s.enabled || (isEditing && initialSectionId !== '' && s.id === initialSectionId)
+      ),
+    [sections, isEditing, initialSectionId]
+  );
+  const defaultCategory = initialCategory ?? pickDefaultCollection(initialSectionId, categories);
 
   const [name, setName] = useState(initialProduct?.name ?? '');
   const [slug, setSlug] = useState(initialProduct?.slug ?? '');
@@ -59,14 +88,14 @@ export const ProductFormPanel: React.FC<ProductFormPanelProps> = ({
   const [sku, setSku] = useState(
     initialProduct?.sku ?? `KNM-NEW-${String(Date.now()).slice(-4)}`
   );
+  const [productCode, setProductCode] = useState(initialProduct?.productCode ?? '');
   const [shortTagline, setShortTagline] = useState(initialProduct?.shortTagline ?? '');
   const [description, setDescription] = useState(initialProduct?.description ?? '');
+  const [sectionId, setSectionId] = useState(initialSectionId);
   const [categoryId, setCategoryId] = useState(
     initialProduct?.categoryId ?? defaultCategory?.id ?? ''
   );
-  const [subcategory, setSubcategory] = useState(
-    initialProduct?.subcategory ?? defaultCategory?.subcategories[0] ?? ''
-  );
+  const [subcategory, setSubcategory] = useState(initialProduct?.subcategory ?? '');
   const [fabric, setFabric] = useState(initialProduct?.fabric ?? '100% Organic Cotton');
   const [fitType, setFitType] = useState(initialProduct?.fitType ?? 'Relaxed Comfort Fit');
   const [careInstructions, setCareInstructions] = useState(
@@ -118,7 +147,7 @@ export const ProductFormPanel: React.FC<ProductFormPanelProps> = ({
   );
 
   const [newColourName, setNewColourName] = useState('');
-  const [newColourHex, setNewColourHex] = useState('#B39180');
+  const [newColourHex, setNewColourHex] = useState('#D81B60');
 
   // Stock map keyed by `${colour}::${size}`
   const [stockMap, setStockMap] = useState<Record<string, number>>(() => {
@@ -146,10 +175,38 @@ export const ProductFormPanel: React.FC<ProductFormPanelProps> = ({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const selectedCategory = useMemo(
-    () => categories.find((c) => c.id === categoryId) ?? categories[0],
-    [categories, categoryId]
+  const filteredCategories = useMemo(
+    () => (sectionId ? categories.filter((c) => c.sectionId === sectionId) : []),
+    [categories, sectionId]
   );
+
+  const selectedCategory = useMemo(
+    () => filteredCategories.find((c) => c.id === categoryId) ?? categories.find((c) => c.id === categoryId),
+    [filteredCategories, categories, categoryId]
+  );
+
+  // Sync defaults if sections/collections finish loading after the form mounts
+  useEffect(() => {
+    if (!sectionId && selectableSections.length > 0) {
+      const catSec = categoryId
+        ? categories.find((c) => c.id === categoryId)?.sectionId
+        : null;
+      const nextSec =
+        (catSec && selectableSections.some((s) => s.id === catSec) ? catSec : null) ??
+        selectableSections.find((s) => categories.some((c) => c.sectionId === s.id))?.id ??
+        selectableSections[0].id;
+      setSectionId(nextSec);
+    }
+  }, [sectionId, categoryId, selectableSections, categories]);
+
+  useEffect(() => {
+    if (sectionId && !categoryId) {
+      const defCol = pickDefaultCollection(sectionId, categories);
+      if (defCol) {
+        setCategoryId(defCol.id);
+      }
+    }
+  }, [sectionId, categoryId, categories]);
 
   // Two-way pricing sync
   const handleOriginalPriceChange = (raw: string) => {
@@ -189,12 +246,15 @@ export const ProductFormPanel: React.FC<ProductFormPanelProps> = ({
     }
   };
 
+  const handleSectionChange = (nextSecId: string) => {
+    setSectionId(nextSecId);
+    const defCol = pickDefaultCollection(nextSecId, categories);
+    setCategoryId(defCol?.id ?? '');
+    setSubcategory('');
+  };
+
   const handleCategoryChange = (nextCatId: string) => {
     setCategoryId(nextCatId);
-    const cat = categories.find((c) => c.id === nextCatId);
-    if (cat && cat.subcategories.length > 0 && !cat.subcategories.includes(subcategory)) {
-      setSubcategory(cat.subcategories[0]);
-    }
   };
 
   const toggleSize = (sz: ProductSize) => {
@@ -334,8 +394,12 @@ export const ProductFormPanel: React.FC<ProductFormPanelProps> = ({
       setError('Product name, slug, and SKU are required.');
       return;
     }
-    if (!categoryId) {
-      setError('Please select a category.');
+    if (!sectionId || !selectableSections.some((s) => s.id === sectionId)) {
+      setError('Please select an enabled section before saving.');
+      return;
+    }
+    if (!categoryId || !filteredCategories.some((c) => c.id === categoryId)) {
+      setError('Please select a collection within the chosen section.');
       return;
     }
     if (Number.isNaN(origNum) || origNum < 0 || Number.isNaN(sellNum) || sellNum < 0) {
@@ -403,11 +467,12 @@ export const ProductFormPanel: React.FC<ProductFormPanelProps> = ({
       const payload = {
         slug: cleanSlug,
         sku: cleanSku,
+        productCode: productCode.trim() || null,
         name: cleanName,
         shortTagline: shortTagline.trim() || `${fabric.trim()} · ${fitType.trim()}`,
         description: description.trim() || cleanName,
         categoryId,
-        subcategory: subcategory.trim() || selectedCategory?.subcategories[0] || 'General',
+        subcategory: subcategory.trim(),
         originalPrice: Math.round(origNum),
         sellingPrice: Math.round(sellNum),
         discountPercent:
@@ -540,28 +605,74 @@ export const ProductFormPanel: React.FC<ProductFormPanelProps> = ({
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold mb-1.5">Product SKU *</label>
-            <input
-              type="text"
-              disabled={!canEdit}
-              value={sku}
-              onChange={(e) => setSku(e.target.value.toUpperCase())}
-              placeholder="KNM-MAT-01"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] text-sm uppercase focus:outline-none focus:border-[var(--color-primary)] disabled:opacity-70"
-            />
-          </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold mb-1.5">Category *</label>
-              <select
+              <label className="block text-xs font-semibold mb-1.5">Product SKU *</label>
+              <input
+                type="text"
                 disabled={!canEdit}
+                value={sku}
+                onChange={(e) => setSku(e.target.value.toUpperCase())}
+                placeholder="KNM-MAT-01"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] text-sm uppercase focus:outline-none focus:border-[var(--color-primary)] disabled:opacity-70"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold mb-1.5">
+                Product Code (Optional)
+              </label>
+              <input
+                type="text"
+                maxLength={40}
+                disabled={!canEdit}
+                value={productCode}
+                onChange={(e) => setProductCode(e.target.value)}
+                placeholder="e.g. KNM-101"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] text-sm focus:outline-none focus:border-[var(--color-primary)] disabled:opacity-70"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:col-span-2">
+            <div>
+              <label className="block text-xs font-semibold mb-1.5">Section *</label>
+              <select
+                required
+                disabled={!canEdit || selectableSections.length === 0}
+                value={sectionId}
+                onChange={(e) => handleSectionChange(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] text-sm focus:outline-none focus:border-[var(--color-primary)] disabled:opacity-70"
+              >
+                <option value="">
+                  {selectableSections.length === 0 ? 'No enabled sections available' : 'Select a section…'}
+                </option>
+                {selectableSections.map((sec) => (
+                  <option key={sec.id} value={sec.id}>
+                    {sec.name}
+                    {!sec.enabled ? ' (Disabled)' : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold mb-1.5">Collection *</label>
+              <select
+                required
+                disabled={!canEdit || !sectionId || filteredCategories.length === 0}
                 value={categoryId}
                 onChange={(e) => handleCategoryChange(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] text-sm focus:outline-none focus:border-[var(--color-primary)] disabled:opacity-70"
               >
-                {categories.map((cat) => (
+                <option value="">
+                  {!sectionId
+                    ? 'Select a section first'
+                    : filteredCategories.length === 0
+                      ? 'No collections in this section'
+                      : 'Select a collection…'}
+                </option>
+                {filteredCategories.map((cat) => (
                   <option key={cat.id} value={cat.id}>
                     {cat.name}
                   </option>
@@ -570,14 +681,14 @@ export const ProductFormPanel: React.FC<ProductFormPanelProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold mb-1.5">Subcategory</label>
+              <label className="block text-xs font-semibold mb-1.5">Subcategory (Optional)</label>
               <input
                 type="text"
                 disabled={!canEdit}
                 list="knm-subcategory-list"
                 value={subcategory}
                 onChange={(e) => setSubcategory(e.target.value)}
-                placeholder="e.g. Maternity Dresses"
+                placeholder="Optional, e.g. Maternity Dresses"
                 className="w-full px-3 py-2.5 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] text-sm focus:outline-none focus:border-[var(--color-primary)] disabled:opacity-70"
               />
               <datalist id="knm-subcategory-list">

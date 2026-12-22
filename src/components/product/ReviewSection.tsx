@@ -100,7 +100,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({
             {avgScore}
             <span className="text-lg text-[var(--color-deep-muted)]"> / 5</span>
           </div>
-          <div className="flex items-center gap-1 text-[var(--color-primary)] my-2">
+          <div className="flex items-center gap-1 text-[var(--color-gold)] my-2">
             {[1, 2, 3, 4, 5].map((star) => (
               <Star
                 key={star}
@@ -124,7 +124,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({
                 <span className="w-10 text-[var(--color-deep)] font-medium">{stars} star</span>
                 <div className="flex-1 h-2 rounded-full bg-[var(--color-bg)] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[var(--color-primary)]"
+                    className="h-full rounded-full bg-[var(--color-gold)]"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -169,7 +169,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({
                     type="button"
                     onClick={() => setRating(star)}
                     aria-label={`Rate ${star} stars`}
-                    className="p-1 cursor-pointer text-[var(--color-primary)]"
+                    className="p-1 cursor-pointer text-[var(--color-gold)]"
                   >
                     <Star className={`w-5 h-5 ${star <= rating ? 'fill-current' : 'opacity-30'}`} />
                   </button>
@@ -231,7 +231,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center gap-0.5 text-[var(--color-primary)]">
+                  <div className="flex items-center gap-0.5 text-[var(--color-gold)]">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <Star
                         key={star}

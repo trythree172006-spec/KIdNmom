@@ -13,6 +13,7 @@ import type {
   Product,
   ProductFilterParams,
   ProductReview,
+  Section,
 } from '@/types/store';
 import { emitStoreUpdate, STORE_KEYS } from './db';
 
@@ -24,13 +25,74 @@ export function isProductInStock(product: Product): boolean {
   return getTotalProductStock(product) > 0;
 }
 
+export async function getSections(includeDisabled = false): Promise<Section[]> {
+  if (includeDisabled) {
+    try {
+      const res = await apiGet<{ sections: Section[] }>('/admin/sections');
+      return res.sections;
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 403) {
+        const pub = await apiGet<{ sections: Section[] }>('/sections');
+        return pub.sections;
+      }
+      throw err;
+    }
+  }
+
+  const res = await apiGet<{ sections: Section[] }>('/sections');
+  return res.sections;
+}
+
+export async function getSectionBySlug(slug: string): Promise<Section | null> {
+  try {
+    const res = await apiGet<{ section: Section }>(`/sections/${encodeURIComponent(slug)}`);
+    return res.section;
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 404) {
+      return null;
+    }
+    throw err;
+  }
+}
+
+export async function createSection(
+  input: Omit<Section, 'id' | 'createdAt' | 'updatedAt' | 'collections' | 'collectionCount'>
+): Promise<Section> {
+  const res = await apiPost<{ section: Section }>('/admin/sections', input);
+  emitStoreUpdate(STORE_KEYS.categories);
+  return res.section;
+}
+
+export async function updateSection(
+  id: string,
+  patch: Partial<Omit<Section, 'collections' | 'collectionCount'>>
+): Promise<Section> {
+  const res = await apiPut<{ section: Section }>(
+    `/admin/sections/${encodeURIComponent(id)}`,
+    patch
+  );
+  emitStoreUpdate(STORE_KEYS.categories);
+  return res.section;
+}
+
+export async function reorderSections(ids: string[]): Promise<Section[]> {
+  const res = await apiPut<{ sections: Section[] }>('/admin/sections/reorder', { ids });
+  emitStoreUpdate(STORE_KEYS.categories);
+  return res.sections;
+}
+
+export async function deleteSection(id: string): Promise<void> {
+  await apiDelete<{ deleted: boolean }>(`/admin/sections/${encodeURIComponent(id)}`);
+  emitStoreUpdate(STORE_KEYS.categories);
+}
+
 export async function getCategories(includeDisabled = false): Promise<Category[]> {
   if (includeDisabled) {
     try {
       const res = await apiGet<{ categories: Category[] }>('/admin/categories');
       return res.categories;
     } catch (err) {
-      if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
+      if (err instanceof ApiError && err.status === 403) {
         const pub = await apiGet<{ categories: Category[] }>('/categories');
         return pub.categories;
       }
@@ -78,6 +140,7 @@ export async function deleteCategory(id: string): Promise<void> {
 
 function buildProductQueryString(filters?: ProductFilterParams): string {
   const params = new URLSearchParams();
+  if (filters?.sectionSlug) params.set('sectionSlug', filters.sectionSlug);
   if (filters?.categorySlug) params.set('categorySlug', filters.categorySlug);
   if (filters?.subcategory) params.set('subcategory', filters.subcategory);
   if (filters?.search) params.set('search', filters.search);
@@ -104,7 +167,7 @@ export async function getProducts(filters?: ProductFilterParams): Promise<Produc
       const res = await apiGet<{ products: Product[] }>(`/admin/products${qs}`);
       return res.products;
     } catch (err) {
-      if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
+      if (err instanceof ApiError && err.status === 403) {
         try {
           const inv = await apiGet<{ products: Product[] }>('/admin/inventory');
           return inv.products;
@@ -209,7 +272,7 @@ export async function updateVariantStock(
 
 export async function uploadCatalogImage(
   file: File,
-  bucket: 'products' | 'size-charts' | 'categories' = 'products'
+  bucket: 'products' | 'size-charts' | 'categories' | 'sections' = 'products'
 ): Promise<string> {
   const allowed = ['image/jpeg', 'image/png', 'image/webp'];
   if (!allowed.includes(file.type)) {

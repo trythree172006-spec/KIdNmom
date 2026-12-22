@@ -1,4 +1,46 @@
 {
+  "sections": [
+    {
+      "id": "sec-newborn-baby-clothes",
+      "name": "Newborn Baby Clothes",
+      "slug": "newborn-baby-clothes",
+      "description": "Cloud-soft organic muslin rompers, jhablas, and gentle essentials for newborns and infants.",
+      "image": "/placeholders/tiles/tile-baby.svg",
+      "banner": "/placeholders/banners/cat-baby.svg",
+      "displayOrder": 1,
+      "enabled": true
+    },
+    {
+      "id": "sec-maternity-wear",
+      "name": "Maternity Wear",
+      "slug": "maternity-wear",
+      "description": "Breathable, nursing-friendly silhouettes crafted for every trimester and postpartum comfort.",
+      "image": "/placeholders/tiles/tile-maternity.svg",
+      "banner": "/placeholders/banners/cat-maternity.svg",
+      "displayOrder": 2,
+      "enabled": true
+    },
+    {
+      "id": "sec-kids-clothing",
+      "name": "Kids' Clothing",
+      "slug": "kids-clothing",
+      "description": "Play-ready cotton dresses, linen shirts, co-ords, and breathable festive wear for kids.",
+      "image": "/placeholders/tiles/tile-girls.svg",
+      "banner": "/placeholders/banners/cat-girls.svg",
+      "displayOrder": 3,
+      "enabled": true
+    },
+    {
+      "id": "sec-ladies-clothing",
+      "name": "Ladies' Clothing",
+      "slug": "ladies-clothing",
+      "description": "Effortless everyday silhouettes, lounge coordinates, and coordinated Mom & Me styles.",
+      "image": "/placeholders/tiles/tile-twinning.svg",
+      "banner": "/placeholders/banners/cat-twinning.svg",
+      "displayOrder": 4,
+      "enabled": true
+    }
+  ],
   "categories": [
     {
       "id": "cat-maternity",
@@ -17,7 +59,8 @@
       ],
       "enabled": true,
       "createdAt": "2026-11-01T10:00:00.000Z",
-      "updatedAt": "2026-12-01T10:00:00.000Z"
+      "updatedAt": "2026-12-01T10:00:00.000Z",
+      "sectionSlug": "maternity-wear"
     },
     {
       "id": "cat-baby",
@@ -27,7 +70,7 @@
       "description": "Thoughtfully crafted rompers, jhablas, and soft knit sets for newborns and toddlers.",
       "tileImage": "/placeholders/tiles/tile-baby.svg",
       "bannerImage": "/placeholders/banners/cat-baby.svg",
-      "displayOrder": 2,
+      "displayOrder": 1,
       "subcategories": [
         "Onesies & Rompers",
         "Muslin Sets",
@@ -36,7 +79,8 @@
       ],
       "enabled": true,
       "createdAt": "2026-11-01T10:00:00.000Z",
-      "updatedAt": "2026-12-01T10:00:00.000Z"
+      "updatedAt": "2026-12-01T10:00:00.000Z",
+      "sectionSlug": "newborn-baby-clothes"
     },
     {
       "id": "cat-girls",
@@ -46,7 +90,7 @@
       "description": "Lightweight everyday frocks, cotton co-ords, and breathable festive wear for ages 4–12.",
       "tileImage": "/placeholders/tiles/tile-girls.svg",
       "bannerImage": "/placeholders/banners/cat-girls.svg",
-      "displayOrder": 3,
+      "displayOrder": 1,
       "subcategories": [
         "Cotton Dresses",
         "Festive Ethnic",
@@ -55,7 +99,8 @@
       ],
       "enabled": true,
       "createdAt": "2026-11-01T10:00:00.000Z",
-      "updatedAt": "2026-12-01T10:00:00.000Z"
+      "updatedAt": "2026-12-01T10:00:00.000Z",
+      "sectionSlug": "kids-clothing"
     },
     {
       "id": "cat-boys",
@@ -65,7 +110,7 @@
       "description": "Durable, soft-washed cottons and linen blends made for curious explorers.",
       "tileImage": "/placeholders/tiles/tile-boys.svg",
       "bannerImage": "/placeholders/banners/cat-boys.svg",
-      "displayOrder": 4,
+      "displayOrder": 2,
       "subcategories": [
         "Linen Shirts",
         "Everyday Tees",
@@ -74,7 +119,8 @@
       ],
       "enabled": true,
       "createdAt": "2026-11-01T10:00:00.000Z",
-      "updatedAt": "2026-12-01T10:00:00.000Z"
+      "updatedAt": "2026-12-01T10:00:00.000Z",
+      "sectionSlug": "kids-clothing"
     },
     {
       "id": "cat-twinning",
@@ -84,7 +130,7 @@
       "description": "Matching mother-and-child dresses, ethnic sets, and weekend lounge coordinates.",
       "tileImage": "/placeholders/tiles/tile-twinning.svg",
       "bannerImage": "/placeholders/banners/cat-twinning.svg",
-      "displayOrder": 5,
+      "displayOrder": 1,
       "subcategories": [
         "Twin Dresses",
         "Ethnic Combos",
@@ -92,7 +138,8 @@
       ],
       "enabled": true,
       "createdAt": "2026-11-01T10:00:00.000Z",
-      "updatedAt": "2026-12-01T10:00:00.000Z"
+      "updatedAt": "2026-12-01T10:00:00.000Z",
+      "sectionSlug": "ladies-clothing"
     }
   ],
   "products": [
@@ -361,7 +408,8 @@
       "isTrending": true,
       "enabled": true,
       "createdAt": "2026-12-12T10:00:00.000Z",
-      "updatedAt": "2026-12-12T10:00:00.000Z"
+      "updatedAt": "2026-12-12T10:00:00.000Z",
+      "productCode": "KNM-101"
     },
     {
       "id": "prod-02",
@@ -582,7 +630,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-12-08T10:00:00.000Z",
-      "updatedAt": "2026-12-08T10:00:00.000Z"
+      "updatedAt": "2026-12-08T10:00:00.000Z",
+      "productCode": "KNM-102"
     },
     {
       "id": "prod-03",
@@ -838,7 +887,8 @@
       "isTrending": true,
       "enabled": true,
       "createdAt": "2026-12-11T10:00:00.000Z",
-      "updatedAt": "2026-12-11T10:00:00.000Z"
+      "updatedAt": "2026-12-11T10:00:00.000Z",
+      "productCode": "KNM-103"
     },
     {
       "id": "prod-04",
@@ -1048,7 +1098,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-12-03T10:00:00.000Z",
-      "updatedAt": "2026-12-03T10:00:00.000Z"
+      "updatedAt": "2026-12-03T10:00:00.000Z",
+      "productCode": "KNM-104"
     },
     {
       "id": "prod-05",
@@ -1258,7 +1309,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-11-28T10:00:00.000Z",
-      "updatedAt": "2026-11-28T10:00:00.000Z"
+      "updatedAt": "2026-11-28T10:00:00.000Z",
+      "productCode": "KNM-105"
     },
     {
       "id": "prod-06",
@@ -1514,7 +1566,8 @@
       "isTrending": true,
       "enabled": true,
       "createdAt": "2026-12-13T10:00:00.000Z",
-      "updatedAt": "2026-12-13T10:00:00.000Z"
+      "updatedAt": "2026-12-13T10:00:00.000Z",
+      "productCode": "KNM-106"
     },
     {
       "id": "prod-07",
@@ -1724,7 +1777,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-12-06T10:00:00.000Z",
-      "updatedAt": "2026-12-06T10:00:00.000Z"
+      "updatedAt": "2026-12-06T10:00:00.000Z",
+      "productCode": "KNM-107"
     },
     {
       "id": "prod-08",
@@ -1934,7 +1988,8 @@
       "isTrending": true,
       "enabled": true,
       "createdAt": "2026-12-04T10:00:00.000Z",
-      "updatedAt": "2026-12-04T10:00:00.000Z"
+      "updatedAt": "2026-12-04T10:00:00.000Z",
+      "productCode": "KNM-108"
     },
     {
       "id": "prod-09",
@@ -2190,7 +2245,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-12-10T10:00:00.000Z",
-      "updatedAt": "2026-12-10T10:00:00.000Z"
+      "updatedAt": "2026-12-10T10:00:00.000Z",
+      "productCode": "KNM-109"
     },
     {
       "id": "prod-10",
@@ -2400,7 +2456,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-11-20T10:00:00.000Z",
-      "updatedAt": "2026-11-20T10:00:00.000Z"
+      "updatedAt": "2026-11-20T10:00:00.000Z",
+      "productCode": "KNM-110"
     },
     {
       "id": "prod-11",
@@ -2656,7 +2713,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-12-12T08:00:00.000Z",
-      "updatedAt": "2026-12-12T08:00:00.000Z"
+      "updatedAt": "2026-12-12T08:00:00.000Z",
+      "productCode": "KNM-111"
     },
     {
       "id": "prod-12",
@@ -2866,7 +2924,8 @@
       "isTrending": true,
       "enabled": true,
       "createdAt": "2026-12-01T10:00:00.000Z",
-      "updatedAt": "2026-12-01T10:00:00.000Z"
+      "updatedAt": "2026-12-01T10:00:00.000Z",
+      "productCode": "KNM-112"
     },
     {
       "id": "prod-13",
@@ -3064,7 +3123,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-11-29T10:00:00.000Z",
-      "updatedAt": "2026-11-29T10:00:00.000Z"
+      "updatedAt": "2026-11-29T10:00:00.000Z",
+      "productCode": "KNM-113"
     },
     {
       "id": "prod-14",
@@ -3274,7 +3334,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-12-09T10:00:00.000Z",
-      "updatedAt": "2026-12-09T10:00:00.000Z"
+      "updatedAt": "2026-12-09T10:00:00.000Z",
+      "productCode": "KNM-114"
     },
     {
       "id": "prod-15",
@@ -3472,7 +3533,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-12-02T10:00:00.000Z",
-      "updatedAt": "2026-12-02T10:00:00.000Z"
+      "updatedAt": "2026-12-02T10:00:00.000Z",
+      "productCode": "KNM-115"
     },
     {
       "id": "prod-16",
@@ -3728,7 +3790,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-12-11T09:00:00.000Z",
-      "updatedAt": "2026-12-11T09:00:00.000Z"
+      "updatedAt": "2026-12-11T09:00:00.000Z",
+      "productCode": "KNM-116"
     },
     {
       "id": "prod-17",
@@ -3972,7 +4035,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-12-05T10:00:00.000Z",
-      "updatedAt": "2026-12-05T10:00:00.000Z"
+      "updatedAt": "2026-12-05T10:00:00.000Z",
+      "productCode": "KNM-117"
     },
     {
       "id": "prod-18",
@@ -4170,7 +4234,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-11-30T10:00:00.000Z",
-      "updatedAt": "2026-11-30T10:00:00.000Z"
+      "updatedAt": "2026-11-30T10:00:00.000Z",
+      "productCode": "KNM-118"
     },
     {
       "id": "prod-19",
@@ -4380,7 +4445,8 @@
       "isTrending": true,
       "enabled": true,
       "createdAt": "2026-12-07T10:00:00.000Z",
-      "updatedAt": "2026-12-07T10:00:00.000Z"
+      "updatedAt": "2026-12-07T10:00:00.000Z",
+      "productCode": "KNM-119"
     },
     {
       "id": "prod-20",
@@ -4578,7 +4644,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-11-26T10:00:00.000Z",
-      "updatedAt": "2026-11-26T10:00:00.000Z"
+      "updatedAt": "2026-11-26T10:00:00.000Z",
+      "productCode": "KNM-120"
     },
     {
       "id": "prod-21",
@@ -4834,7 +4901,8 @@
       "isTrending": true,
       "enabled": true,
       "createdAt": "2026-12-14T10:00:00.000Z",
-      "updatedAt": "2026-12-14T10:00:00.000Z"
+      "updatedAt": "2026-12-14T10:00:00.000Z",
+      "productCode": "KNM-121"
     },
     {
       "id": "prod-22",
@@ -5044,7 +5112,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-12-09T09:00:00.000Z",
-      "updatedAt": "2026-12-09T09:00:00.000Z"
+      "updatedAt": "2026-12-09T09:00:00.000Z",
+      "productCode": "KNM-122"
     },
     {
       "id": "prod-23",
@@ -5242,7 +5311,8 @@
       "isTrending": true,
       "enabled": true,
       "createdAt": "2026-12-10T11:00:00.000Z",
-      "updatedAt": "2026-12-10T11:00:00.000Z"
+      "updatedAt": "2026-12-10T11:00:00.000Z",
+      "productCode": "KNM-123"
     },
     {
       "id": "prod-24",
@@ -5440,7 +5510,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-12-03T12:00:00.000Z",
-      "updatedAt": "2026-12-03T12:00:00.000Z"
+      "updatedAt": "2026-12-03T12:00:00.000Z",
+      "productCode": "KNM-124"
     },
     {
       "id": "prod-25",
@@ -5650,7 +5721,8 @@
       "isTrending": false,
       "enabled": true,
       "createdAt": "2026-12-06T12:00:00.000Z",
-      "updatedAt": "2026-12-06T12:00:00.000Z"
+      "updatedAt": "2026-12-06T12:00:00.000Z",
+      "productCode": "KNM-125"
     }
   ]
 }

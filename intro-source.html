@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIDn mom – Logo Intro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Pacifico&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1b1b1f;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#eee}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}
+  #stage{width:min(100%,calc((100vh - 90px) * 16 / 9));aspect-ratio:16/9;border-radius:10px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#ddd}
+  canvas{width:100%;height:100%;display:block;cursor:pointer}
+  #bar{width:min(100%,calc((100vh - 90px) * 16 / 9));display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  button{background:#e91e63;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer;font-weight:600}
+  button:hover{filter:brightness(1.1)}
+  button.alt{background:#3a3a44}
+  #seek{flex:1;min-width:140px;accent-color:#e91e63}
+  label{font-size:13px;display:flex;align-items:center;gap:5px;user-select:none}
+  #time{font-variant-numeric:tabular-nums;font-size:13px;opacity:.8;min-width:78px;text-align:right}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1280" height="720"></canvas></div>
+<div id="bar">
+  <button id="play">Pause</button>
+  <button id="replay" class="alt">Replay</button>
+  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Timeline">
+  <span id="time">0.0 / 10.4s</span>
+  <label><input type="checkbox" id="loop" checked> Loop</label>
+  <button id="rec" class="alt">Record .webm</button>
+</div>
+
+<script>
+(() => {
+'use strict';
+/* ------------------------------------------------------------------ *
+ *  KIDn mom – logo intro (pure Canvas 2D, no dependencies)
+ *  Timeline (seconds):
+ *   0.1–1.8  sparkle comets draw the pink ring
+ *   1.7–2.8  "KID" flies in on a comet trail
+ *   2.8–3.3  "n" drops in
+ *   2.9–3.9  "mom" spins in on a comet trail
+ *   3.3–5.5  hearts, tagline letters, underline
+ *   5.0–6.5  sparkle swirl around the logo
+ *   5.6–8.8  twinkling stars
+ *   8.4–9.7  elements fly out, ring fades,  loop at 10.4
+ * ------------------------------------------------------------------ */
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const W = 1280, H = 720, CX = 640, CY = 350, R = 268, T = 10.4;
+
+/* ---------- helpers ---------- */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog  = (t, a, b) => clamp((t - a) / (b - a));
+const eOutC = x => 1 - Math.pow(1 - x, 3);
+const eInC  = x => x * x * x;
+const eIO   = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eBack = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const rnd   = (a, b) => a + Math.random() * (b - a);
+const pick  = arr => arr[(Math.random() * arr.length) | 0];
+const bez   = (p0, c, p1, e) => ({
+  x: (1 - e) * (1 - e) * p0.x + 2 * (1 - e) * e * c.x + e * e * p1.x,
+  y: (1 - e) * (1 - e) * p0.y + 2 * (1 - e) * e * c.y + e * e * p1.y });
+const DEG = Math.PI / 180;
+
+/* ---------- fonts (CDN with graceful fallbacks) ---------- */
+const F_KID = '"Lilita One","Fredoka One","Arial Rounded MT Bold","Trebuchet MS",Impact,sans-serif';
+const F_MOM = '"Pacifico","Lobster","Brush Script MT","Segoe Script",cursive';
+const F_TAG = '"Caveat","Segoe Script","Brush Script MT",cursive';
+
+/* ---------- glow sprites ---------- */
+function mkGlow(rgb) {
+  const s = 64, o = document.createElement('canvas'); o.width = o.height = s;
+  const g = o.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, `rgba(${rgb},1)`); gr.addColorStop(.25, `rgba(${rgb},.6)`); gr.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = gr; g.fillRect(0, 0, s, s); return o;
+}
+const SP = { pink: mkGlow('233,30,99'), hot: mkGlow('255,92,150'), white: mkGlow('255,255,255'),
+             blush: mkGlow('255,225,238'), gold: mkGlow('255,205,70') };
+const SPRITES = [SP.pink, SP.pink, SP.hot, SP.white, SP.blush, SP.gold];
+
+/* ---------- state ---------- */
+let time = 0, playing = true, loopOn = true, recording = false, mediaRec = null, chunks = [];
+let P = [];          // dust / burst particles
+let STARS = [];      // 4-point twinkle stars
+let trails = {};     // comet trails
+let headPos = {};    // current comet head positions
+let events = [];
+
+function spawn(x, y, vx, vy, life, size, sprite, grav = 0, drag = 1, a = 1) {
+  P.push({ x, y, vx, vy, life, age: 0, size, sprite, grav, drag, a });
+}
+function burst(x, y, n, speed) {
+  for (let i = 0; i < n; i++) {
+    const a = rnd(0, 6.283), s = rnd(.15, 1) * speed;
+    spawn(x, y, Math.cos(a) * s, Math.sin(a) * s, rnd(.7, 1.6), rnd(5, 15), pick(SPRITES), 30, .965);
+  }
+  for (let i = 0; i < 5; i++) STARS.push({ x: x + rnd(-60, 60), y: y + rnd(-60, 60), life: rnd(.6, 1.2), age: 0, size: rnd(10, 22), rot: rnd(0, 1) });
+}
+function head(id, x, y, on, maxLen = 38) {
+  const a = trails[id] || (trails[id] = []);
+  if (on) { a.push({ x, y }); headPos[id] = { x, y }; } else { a.shift(); if (!a.length) delete headPos[id]; }
+  while (a.length > maxLen) a.shift();
+}
+function trailSparks(x, y, n, spread = 30) {
+  for (let i = 0; i < n; i++)
+    spawn(x + rnd(-6, 6), y + rnd(-6, 6), rnd(-spread, spread), rnd(-spread, spread), rnd(.5, 1.2), rnd(4, 11), pick(SPRITES), 10, .96);
+}
+
+/* ---------- layout ---------- */
+const L = {
+  kid:  { x: 535, y: 292, size: 125 },
+  n:    { x: 692, y: 258, size: 48  },
+  mom:  { x: 695, y: 388, size: 150 },
+  tag:  { x: CX,  y: 524, size: 42  },
+  hearts: { sx: 336, ex: 944, y: 545 },
+  line: { y: 564, w: 150 }
+};
+const KID_FROM = { x: -140, y: -110 }, KID_CTRL = { x: 330, y: -80 };
+const MOM_FROM = { x: 1400, y: 820 },  MOM_CTRL = { x: 1050, y: 250 };
+
+/* ---------- timeline events ---------- */
+function resetEvents() {
+  events = [
+    { t: 1.75, fn: () => { burst(CX, CY + R, 70, 320); burst(CX, CY - R, 30, 220); } },
+    { t: 2.75, fn: () => burst(L.kid.x, L.kid.y, 60, 240) },
+    { t: 3.15, fn: () => burst(L.n.x, L.n.y, 22, 160) },
+    { t: 3.85, fn: () => burst(L.mom.x, L.mom.y, 70, 260) },
+    { t: 3.45, fn: () => { burst(L.hearts.sx, L.hearts.y, 18, 160); burst(L.hearts.ex, L.hearts.y, 18, 160); } },
+    { t: 5.4,  fn: () => burst(CX, L.line.y, 30, 200) },
+    { t: 8.5,  fn: () => { burst(L.kid.x, L.kid.y, 24, 200); burst(L.mom.x, L.mom.y, 24, 200); } }
+  ];
+}
+function reset() {
+  time = 0; P = []; STARS = []; trails = {}; headPos = {}; resetEvents();
+}
+
+/* ---------- simulation ---------- */
+function update(dt) {
+  const t = time;
+
+  // events
+  for (const e of events) if (!e.done && t >= e.t) { e.done = true; e.fn(); }
+
+  // ring comets (two, mirrored)
+  const rp = eIO(prog(t, .1, 1.75)), ringOn = t > .1 && t < 1.78;
+  [1, -1].forEach((dir, i) => {
+    const a = -Math.PI / 2 + dir * Math.PI * rp;
+    const x = CX + R * Math.cos(a), y = CY + R * Math.sin(a);
+    head('ring' + i, x, y, ringOn, 46);
+    if (ringOn) trailSparks(x, y, 3, 36);
+  });
+
+  // KID comet
+  const kp = prog(t, 1.7, 2.75), kOn = t > 1.7 && t < 2.8;
+  { const q = bez(KID_FROM, KID_CTRL, L.kid, eIO(kp)); head('kid', q.x, q.y, kOn);
+    if (kOn) trailSparks(q.x, q.y, 4, 50); }
+
+  // mom comet
+  const mp = prog(t, 2.9, 3.85), mOn = t > 2.9 && t < 3.9;
+  { const q = bez(MOM_FROM, MOM_CTRL, L.mom, eIO(mp)); head('mom', q.x, q.y, mOn);
+    if (mOn) trailSparks(q.x, q.y, 4, 50); }
+
+  // swirl ribbon
+  const sp = prog(t, 5.0, 6.5), sOn = t > 5.0 && t < 6.5;
+  { const a = -Math.PI * .9 + sp * Math.PI * 2.8, tilt = -9 * DEG;
+    const ex = 360 * Math.cos(a), ey = 125 * Math.sin(a);
+    const x = CX + 10 + ex * Math.cos(tilt) - ey * Math.sin(tilt);
+    const y = CY + 62 + ex * Math.sin(tilt) + ey * Math.cos(tilt);
+    head('swirl', x, y, sOn, 80);
+    if (sOn) trailSparks(x, y, 6, 70); }
+
+  // ambient dust
+  if (t > 1.8 && t < 8.7) {
+    const n = Math.round(dt * 38 + Math.random());
+    for (let i = 0; i < n; i++)
+      spawn(CX + rnd(-440, 440), CY + rnd(-300, 340), rnd(-6, 6), -rnd(6, 22), rnd(2, 4), rnd(5, 12), pick([SP.white, SP.white, SP.blush, SP.pink, SP.gold]), 0, 1, .8);
+  }
+  // twinkle stars
+  if (t > 5.6 && t < 8.8 && Math.random() < dt * 9)
+    STARS.push({ x: CX + rnd(-480, 480), y: CY + rnd(-300, 320), life: rnd(.8, 1.6), age: 0, size: rnd(9, 24), rot: rnd(0, 1) });
+
+  // integrate
+  for (const p of P) {
+    p.age += dt; p.vy += p.grav * dt; p.vx *= Math.pow(p.drag, dt * 60); p.vy *= Math.pow(p.drag, dt * 60);
+    p.x += p.vx * dt; p.y += p.vy * dt;
+  }
+  P = P.filter(p => p.age < p.life);
+  for (const s of STARS) s.age += dt;
+  STARS = STARS.filter(s => s.age < s.life);
+}
+
+/* ---------- drawing primitives ---------- */
+function drawSprite(sp, x, y, size, alpha) {
+  ctx.globalAlpha = alpha; ctx.drawImage(sp, x - size / 2, y - size / 2, size, size);
+}
+function sparkle(x, y, s, a, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot * Math.PI / 2); ctx.globalAlpha = a;
+  drawSprite(SP.gold, 0, 0, s * 2.4, a * .55); ctx.globalAlpha = a;
+  ctx.beginPath(); ctx.moveTo(0, -s); ctx.quadraticCurveTo(0, 0, s, 0); ctx.quadraticCurveTo(0, 0, 0, s);
+  ctx.quadraticCurveTo(0, 0, -s, 0); ctx.quadraticCurveTo(0, 0, 0, -s); ctx.closePath();
+  ctx.shadowColor = 'rgba(255,196,60,.9)'; ctx.shadowBlur = 10; ctx.fillStyle = '#fffbe8'; ctx.fill();
+  ctx.shadowBlur = 0; ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(240,190,80,.8)'; ctx.stroke();
+  ctx.restore();
+}
+function heart(x, y, s, rot, alpha) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = alpha;
+  ctx.beginPath(); ctx.moveTo(0, -s * .3);
+  ctx.bezierCurveTo(0, -s * .9, -s, -s * .9, -s, -s * .25);
+  ctx.bezierCurveTo(-s, s * .25, -s * .3, s * .55, 0, s * .95);
+  ctx.bezierCurveTo(s * .3, s * .55, s, s * .25, s, -s * .25);
+  ctx.bezierCurveTo(s, -s * .9, 0, -s * .9, 0, -s * .3); ctx.closePath();
+  const g = ctx.createLinearGradient(0, -s, 0, s); g.addColorStop(0, '#ff3d88'); g.addColorStop(1, '#d8115a');
+  ctx.fillStyle = g; ctx.shadowColor = 'rgba(180,0,70,.35)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3; ctx.fill();
+  ctx.restore();
+}
+function word(str, x, y, font, size, rot, scale, alpha, layers, fill) {
+  if (alpha <= 0 || scale <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(scale, scale); ctx.globalAlpha = clamp(alpha);
+  ctx.font = `${size}px ${font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.miterLimit = 2;
+  layers.forEach((l, i) => {
+    ctx.lineWidth = l.lw; ctx.strokeStyle = l.c;
+    if (i === 0) { ctx.shadowColor = 'rgba(60,0,30,.35)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 8; } else ctx.shadowColor = 'transparent';
+    ctx.strokeText(str, 0, 0);
+  });
+  ctx.shadowColor = 'transparent';
+  const g = ctx.createLinearGradient(0, -size * .5, 0, size * .5);
+  fill.forEach(([o, c]) => g.addColorStop(o, c));
+  ctx.fillStyle = g; ctx.fillText(str, 0, 0);
+  ctx.restore();
+}
+function drawTrail(id, w, strands = 1) {
+  const a = trails[id]; if (!a || a.length < 2) return;
+  for (let k = 0; k < strands; k++) {
+    const off = strands === 1 ? 0 : (k - (strands - 1) / 2) * 9;
+    for (let i = 1; i < a.length; i++) {
+      const f = i / a.length, wob = strands === 1 ? 0 : Math.sin(f * 7 + time * 9 + k * 2) * off;
+      ctx.globalAlpha = f * .95; ctx.lineCap = 'round';
+      ctx.strokeStyle = k % 2 ? 'rgba(255,120,170,.9)' : 'rgba(255,255,255,.98)';
+      ctx.shadowColor = 'rgba(255,60,130,.9)'; ctx.shadowBlur = 8;
+      ctx.lineWidth = f * w * (strands === 1 ? 1 : .55);
+      ctx.beginPath(); ctx.moveTo(a[i - 1].x + wob, a[i - 1].y + wob * .4); ctx.lineTo(a[i].x + wob, a[i].y + wob * .4); ctx.stroke();
+    }
+  }
+  ctx.shadowBlur = 0;
+}
+
+/* ---------- render ---------- */
+let tagW = 0, tagCharW = [];
+const TAG = 'Every day is new day';
+function measureTag() {
+  ctx.save(); ctx.font = `${L.tag.size}px ${F_TAG}`;
+  tagCharW = [...TAG].map(c => ctx.measureText(c).width); tagW = tagCharW.reduce((a, b) => a + b, 0); ctx.restore();
+}
+
+function render() {
+  const t = time;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+
+  // background
+  let g = ctx.createRadialGradient(CX, 300, 0, CX, 330, 860);
+  g.addColorStop(0, '#fdfdfd'); g.addColorStop(.55, '#e6e6e6'); g.addColorStop(1, '#bdbdbd');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  // opening bloom
+  const bloom = Math.max(0, Math.sin(Math.PI * prog(t, 0, 2.2))) * .9;
+  if (bloom > 0) { const b = ctx.createRadialGradient(CX, CY, 0, CX, CY, 520);
+    b.addColorStop(0, `rgba(255,235,245,${bloom})`); b.addColorStop(1, 'rgba(255,235,245,0)'); ctx.fillStyle = b; ctx.fillRect(0, 0, W, H); }
+
+  // ground shadow
+  const shA = clamp(prog(t, .4, 1.8) * (1 - prog(t, 9.5, 10.2)));
+  ctx.save(); ctx.translate(CX, 688); ctx.scale(1, .045); ctx.globalAlpha = shA * .75;
+  g = ctx.createRadialGradient(0, 0, 0, 0, 0, 380); g.addColorStop(0, 'rgba(0,0,0,.45)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 380, 0, 6.283); ctx.fill(); ctx.restore();
+
+  // faint corner diamond
+  sparkle(1156, 594, 11, .55 + .25 * Math.sin(t * 2.2), 0);
+
+  // ring
+  const rE = eIO(prog(t, .1, 1.75)), ringFade = 1 - prog(t, 9.5, 10.2);
+  if (rE > 0 && ringFade > 0) {
+    const pulse = 1 + .014 * Math.sin(Math.PI * prog(t, 1.75, 2.3));
+    ctx.save(); ctx.translate(CX, CY); ctx.scale(pulse, pulse); ctx.translate(-CX, -CY);
+    ctx.globalAlpha = ringFade; ctx.lineCap = 'round';
+    ctx.shadowColor = 'rgba(233,30,99,.45)'; ctx.shadowBlur = t < 1.9 ? 22 : 8;
+    ctx.strokeStyle = '#e0195f'; ctx.lineWidth = 13;
+    ctx.beginPath(); ctx.arc(CX, CY, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * rE); ctx.stroke();
+    ctx.beginPath(); ctx.arc(CX, CY, R, -Math.PI / 2, -Math.PI / 2 - Math.PI * rE, true); ctx.stroke();
+    ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,150,190,.65)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(CX, CY, R - 4.5, -Math.PI / 2, -Math.PI / 2 + Math.PI * rE); ctx.stroke();
+    ctx.beginPath(); ctx.arc(CX, CY, R - 4.5, -Math.PI / 2, -Math.PI / 2 - Math.PI * rE, true); ctx.stroke();
+    ctx.restore();
+  }
+
+  // swirl ribbon behind text
+  drawTrail('swirl', 5, 3);
+
+  // ---- logo elements ----
+  const ex = eInC(prog(t, 8.4, 9.7));
+  const bob = prog(t, 4, 8.4) > 0 ? Math.sin(t * 2.1) * 2.2 : 0;
+
+  // KID
+  { const p = prog(t, 1.7, 2.75), e = eIO(p), q = bez(KID_FROM, KID_CTRL, L.kid, e);
+    const sc = t < 2.75 ? .45 + .55 * eBack(clamp(p * 1.0)) : 1;
+    const rot = (-4 + (1 - eOutC(p)) * -38) * DEG;
+    let x = q.x, y = q.y + (p >= 1 ? bob : 0), r = rot, a = p > 0 ? 1 : 0, s = sc;
+    if (ex > 0) { x -= ex * 900; y -= ex * 260; r -= ex * 1.4; a = 1 - ex * .9; s = 1 - ex * .4; }
+    word('KID', x, y, F_KID, L.kid.size, r, s, a,
+      [{ lw: 26, c: '#f4b400' }, { lw: 17, c: '#ffffff' }],
+      [[0, '#ffe45e'], [.55, '#ffd21f'], [1, '#f7a900']]); }
+
+  // n
+  { const p = prog(t, 2.8, 3.3), s = eBack(p), y0 = L.n.y + (1 - eOutC(p)) * -70 + (p >= 1 ? bob : 0);
+    let x = L.n.x, y = y0, a = p > 0 ? 1 : 0, r = (1 - eOutC(p)) * 40 * DEG;
+    if (ex > 0) { x += ex * 560; y -= ex * 380; a = 1 - ex; r += ex * 3; }
+    word('n', x, y, F_MOM, L.n.size, r, s, a, [{ lw: 5, c: '#ffffff' }], [[0, '#161616'], [1, '#000']]); }
+
+  // mom
+  { const p = prog(t, 2.9, 3.85), e = eIO(p), q = bez(MOM_FROM, MOM_CTRL, L.mom, e);
+    const sc = t < 3.85 ? .4 + .6 * eBack(p) : 1, rot = (-6 - (1 - eOutC(p)) * 360) * DEG;
+    let x = q.x, y = q.y + (p >= 1 ? bob : 0), r = rot, a = p > 0 ? 1 : 0, s = sc;
+    if (ex > 0) { x += ex * 700; y += ex * 420; r += ex * 3.2; a = 1 - ex * .9; s = 1 - ex * .5; }
+    word('mom', x, y, F_MOM, L.mom.size, r, s, a,
+      [{ lw: 30, c: '#ffe9a0' }, { lw: 19, c: '#ffffff' }],
+      [[0, '#ff4d8d'], [.6, '#ea1a62'], [1, '#c70d52']]); }
+
+  // tagline (letter by letter)
+  if (!tagW) measureTag();
+  { const fade = 1 - clamp(ex * 1.5);
+    let cx0 = L.tag.x - tagW / 2;
+    ctx.save(); ctx.font = `${L.tag.size}px ${F_TAG}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    [...TAG].forEach((ch, i) => {
+      const p = prog(t, 3.7 + i * .05, 4.25 + i * .05), cw = tagCharW[i];
+      if (p > 0 && ch.trim()) {
+        const yy = L.tag.y + (1 - eOutC(p)) * -30 + bob * .6 + ex * 60;
+        ctx.save(); ctx.translate(cx0 + cw / 2, yy); ctx.rotate((1 - eOutC(p)) * 25 * DEG - 1.2 * DEG);
+        ctx.globalAlpha = p * fade; ctx.textAlign = 'center'; ctx.fillStyle = '#121212';
+        ctx.fillText(ch, 0, 0); ctx.restore();
+      }
+      cx0 += cw;
+    });
+    ctx.restore(); }
+
+  // underline + tiny heart
+  { const p = eOutC(prog(t, 4.9, 5.5)), fade = 1 - clamp(ex * 1.5), yy = L.line.y + bob * .6;
+    if (p > 0) { const w = L.line.w * p;
+      ctx.save(); ctx.globalAlpha = fade;
+      const lg = ctx.createLinearGradient(CX - w, 0, CX + w, 0);
+      lg.addColorStop(0, 'rgba(233,30,99,0)'); lg.addColorStop(.25, '#e91e63'); lg.addColorStop(.75, '#e91e63'); lg.addColorStop(1, 'rgba(233,30,99,0)');
+      ctx.strokeStyle = lg; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(CX - w, yy); ctx.quadraticCurveTo(CX, yy + 5, CX + w, yy); ctx.stroke(); ctx.restore();
+      heart(CX, yy + 2, 6 * p, 0, fade * p); } }
+
+  // side hearts: pop at ring edge, then glide next to the tagline
+  { const pop = eBack(prog(t, 3.3, 3.75)), mv = eIO(prog(t, 4.3, 5.0)), fade = 1 - clamp(ex * 1.5);
+    const tx = tagW / 2 + 30, yT = L.tag.y + 2 + bob * .6;
+    if (pop > 0) {
+      const sz = 22 - 11 * mv;
+      const lx = L.hearts.sx + (CX - tx - L.hearts.sx) * mv, rx = L.hearts.ex + (CX + tx - L.hearts.ex) * mv, yy = L.hearts.y + (yT - L.hearts.y) * mv;
+      const beat = 1 + (mv >= 1 ? .08 * Math.sin(t * 5) : 0);
+      heart(lx, yy, sz * pop * beat, -14 * DEG * (1 - mv), fade);
+      heart(rx, yy, sz * pop * beat,  14 * DEG * (1 - mv), fade); } }
+
+  // comet trails (ring / KID / mom)
+  drawTrail('ring0', 10); drawTrail('ring1', 10); drawTrail('kid', 12); drawTrail('mom', 12);
+
+  // particles
+  for (const p of P) {
+    const f = p.age / p.life, a = Math.sin(Math.PI * f) * p.a;
+    drawSprite(p.sprite, p.x, p.y, p.size * (1 + .4 * Math.sin(p.age * 14)), clamp(a));
+  }
+  // comet head flares
+  for (const id in headPos) {
+    const h = headPos[id], big = id === 'swirl' ? 70 : 90;
+    drawSprite(SP.white, h.x, h.y, big, .95); drawSprite(SP.blush, h.x, h.y, big * 1.8, .55); drawSprite(SP.pink, h.x, h.y, big * .6, .5);
+  }
+  // twinkle stars
+  for (const s of STARS) { const f = s.age / s.life, a = Math.sin(Math.PI * f);
+    sparkle(s.x, s.y, s.size * (.5 + .7 * a), a, s.rot + f * .3); }
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- control ---------- */
+const $ = id => document.getElementById(id);
+const btnPlay = $('play'), btnReplay = $('replay'), seekEl = $('seek'), timeEl = $('time'), loopEl = $('loop'), recEl = $('rec');
+
+function syncUI() {
+  btnPlay.textContent = playing ? 'Pause' : 'Play';
+  timeEl.textContent = `${time.toFixed(1)} / ${T.toFixed(1)}s`;
+  seekEl.value = Math.round(time / T * 1000);
+}
+function seek(target) {
+  reset();
+  while (time < target - 1e-6) { time += 1 / 60; update(1 / 60); }
+  render(); syncUI();
+}
+function step(dt) {
+  time += dt;
+  if (time >= T) {
+    if (recording) finishRec();
+    if (loopOn) { reset(); return; }
+    time = T; playing = false; return;
+  }
+  update(dt);
+}
+function finishRec() {
+  recording = false;
+  if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+  recEl.disabled = false; recEl.textContent = 'Record .webm';
+}
+function startRec() {
+  if (!cv.captureStream || !window.MediaRecorder) { alert('Recording is not supported in this browser.'); return; }
+  const mime = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m));
+  chunks = [];
+  mediaRec = new MediaRecorder(cv.captureStream(30), { mimeType: mime, videoBitsPerSecond: 8e6 });
+  mediaRec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  mediaRec.onstop = () => {
+    const url = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'kidnmom-logo-intro.webm'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  };
+  reset(); playing = true; recording = true; recEl.disabled = true; recEl.textContent = 'Recording…';
+  mediaRec.start();
+}
+
+btnPlay.onclick = () => { if (time >= T) reset(); playing = !playing; syncUI(); };
+btnReplay.onclick = () => { reset(); playing = true; syncUI(); };
+cv.onclick = btnReplay.onclick;
+loopEl.onchange = () => { loopOn = loopEl.checked; };
+recEl.onclick = startRec;
+seekEl.oninput = () => { playing = false; seek(seekEl.value / 1000 * T); };
+addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); btnPlay.click(); } if (e.key === 'r') btnReplay.click(); });
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (playing) { step(dt); syncUI(); }
+  render();
+  requestAnimationFrame(frame);
+}
+
+/* ---------- boot: wait (briefly) for web fonts, then go ---------- */
+reset();
+window.__seek = seek;      // handy for debugging / screenshots
+const fontLoads = [`125px "Lilita One"`, `150px "Pacifico"`, `42px "Caveat"`].map(f => document.fonts ? document.fonts.load(f) : Promise.resolve());
+Promise.race([Promise.all(fontLoads), new Promise(r => setTimeout(r, 2500))]).then(() => {
+  measureTag(); last = performance.now(); requestAnimationFrame(frame);
+});
+})();
+</script>
+</body>
+</html>

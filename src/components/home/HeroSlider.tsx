@@ -31,7 +31,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ banners }) => {
   };
 
   return (
-    <section aria-label="Featured promotions" className="relative w-full overflow-hidden bg-[var(--color-bg)]">
+    <section aria-label="Featured promotions" className="relative w-full overflow-hidden bg-[var(--color-soft)]">
       <div className="relative min-h-[360px] sm:min-h-[460px] lg:min-h-[540px] w-full flex items-center">
         <img
           src={active.image}
@@ -39,8 +39,8 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ banners }) => {
           className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
         />
 
-        {/* Soft gradient for clean text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-card)]/92 via-[var(--color-card)]/72 to-transparent sm:from-[var(--color-card)]/88 sm:via-[var(--color-card)]/55 sm:to-transparent" />
+        {/* Soft pastel gradient for clean navy text legibility */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-soft)]/94 via-[var(--color-soft)]/78 to-transparent sm:from-[var(--color-soft)]/92 sm:via-[var(--color-soft)]/65 sm:to-transparent" />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
           <div className="max-w-xl space-y-3 sm:space-y-4">

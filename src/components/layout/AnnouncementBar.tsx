@@ -60,14 +60,14 @@ export const AnnouncementBar: React.FC = () => {
   };
 
   return (
-    <div className="bg-[var(--color-primary)] text-[var(--color-deep)] h-8 sm:h-9 px-3 flex items-center justify-between text-[11px] sm:text-xs font-semibold">
+    <div className="bg-[var(--color-deep)] text-[var(--color-card)] h-8 sm:h-9 px-3 flex items-center justify-between text-[11px] sm:text-xs font-semibold">
       <button
         type="button"
         onClick={handlePrev}
         aria-label="Previous announcement"
-        className="p-1 rounded hover:bg-[var(--color-card)]/20 transition cursor-pointer shrink-0"
+        className="p-1 rounded hover:bg-[var(--color-card)]/15 transition cursor-pointer shrink-0"
       >
-        <ChevronLeft className="w-3.5 h-3.5 text-[var(--color-deep)]" />
+        <ChevronLeft className="w-3.5 h-3.5 text-[var(--color-card)]" />
       </button>
 
       <div className="flex-1 text-center truncate px-2">
@@ -84,9 +84,9 @@ export const AnnouncementBar: React.FC = () => {
         type="button"
         onClick={handleNext}
         aria-label="Next announcement"
-        className="p-1 rounded hover:bg-[var(--color-card)]/20 transition cursor-pointer shrink-0"
+        className="p-1 rounded hover:bg-[var(--color-card)]/15 transition cursor-pointer shrink-0"
       >
-        <ChevronRight className="w-3.5 h-3.5 text-[var(--color-deep)]" />
+        <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card)]" />
       </button>
     </div>
   );

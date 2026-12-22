@@ -1,7 +1,7 @@
 import { apiDelete, ApiError, apiGet, apiPatch, apiPost, apiPut } from '@/api/client';
 import { DEFAULT_HERO_BANNERS, DEFAULT_HOME_CONTENT } from '@/data/banners';
 import { DEFAULT_FAQS, DEFAULT_POLICY_PAGES } from '@/data/pages';
-import { DEFAULT_STORE_SETTINGS } from '@/data/settings';
+import { DEFAULT_STORE_SETTINGS, normalizeThemeColors } from '@/data/settings';
 import type {
   Coupon,
   CouponValidationResult,
@@ -35,38 +35,34 @@ export async function updateShippingSettings(
 }
 
 export async function getSettings(): Promise<StoreSettings> {
-  const local = readStore<StoreSettings>(STORE_KEYS.settings, DEFAULT_STORE_SETTINGS);
   try {
-    const shipping = await getShippingSettings();
+    const res = await apiGet<{ settings: StoreSettings }>('/settings');
     return {
-      ...local,
-      shippingCharge: shipping.shippingCharge,
-      freeShippingThreshold: shipping.freeShippingThreshold,
-      estimatedDeliveryText: shipping.estimatedDeliveryText || local.estimatedDeliveryText,
-      serviceableLocations: shipping.serviceableLocations || local.serviceableLocations,
-      shippingRules: shipping.shippingRules || local.shippingRules,
+      ...DEFAULT_STORE_SETTINGS,
+      ...res.settings,
+      colors: normalizeThemeColors(res.settings?.colors),
+      socialLinks: {
+        ...DEFAULT_STORE_SETTINGS.socialLinks,
+        ...(res.settings?.socialLinks ?? {}),
+      },
     };
   } catch {
-    return local;
+    return DEFAULT_STORE_SETTINGS;
   }
 }
 
 export async function updateSettings(patch: Partial<StoreSettings>): Promise<StoreSettings> {
-  const current = await getSettings();
-  const updated: StoreSettings = {
-    ...current,
-    ...patch,
-    colors: {
-      ...current.colors,
-      ...(patch.colors ?? {}),
-    },
+  const res = await apiPut<{ settings: StoreSettings }>('/admin/settings', patch);
+  emitStoreUpdate(STORE_KEYS.settings);
+  return {
+    ...DEFAULT_STORE_SETTINGS,
+    ...res.settings,
+    colors: normalizeThemeColors(res.settings?.colors),
     socialLinks: {
-      ...current.socialLinks,
-      ...(patch.socialLinks ?? {}),
+      ...DEFAULT_STORE_SETTINGS.socialLinks,
+      ...(res.settings?.socialLinks ?? {}),
     },
-    updatedAt: new Date().toISOString(),
   };
-  return asyncResult(writeStore(STORE_KEYS.settings, updated));
 }
 
 export async function getBanners(includeDisabled = false): Promise<HeroBanner[]> {
